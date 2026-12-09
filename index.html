@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf6e3">
+<title>101%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#fdf6e3; --grid:#d5e3ee; --fox:#f28c28; --fox-d:#c4621a;
+  --board:#2e5e46; --red:#d6362f; --gold:#ffd23f; --green:#2e8b57; --blue:#3a7bd5;
+  --hand:255px 12px 225px 12px/12px 225px 12px 255px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:'Patrick Hand','Comic Sans MS',cursive;color:var(--ink);font-size:19px;line-height:1.25;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+
+/* nagłówek */
+header{padding:8px 12px 6px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--ink);background:var(--paper)}
+.wiedza{flex:1;min-width:0}
+.wiedza .n{font-size:30px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiedza .s{font-size:16px;opacity:.75}
+.exam{text-align:center;border:3px solid var(--ink);border-radius:var(--hand);padding:2px 10px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:15px;line-height:1.05}
+.exam b{display:block;font-size:24px;color:var(--red);font-weight:normal}
+
+/* scena */
+#stage{position:relative;height:30vh;min-height:200px;overflow:hidden;border-bottom:3px solid var(--ink);user-select:none;-webkit-user-select:none}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#stageName{position:absolute;left:10px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:var(--hand);padding:0 8px;font-size:15px;z-index:2}
+#meter{position:absolute;right:10px;top:8px;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:var(--hand);padding:2px 8px;font-size:15px;width:120px}
+#meter .bar{height:9px;border:2px solid var(--ink);border-radius:6px;margin-top:2px;position:relative;overflow:hidden;background:#fff}
+#meter .fill{position:absolute;left:0;top:0;bottom:0;background:var(--fox)}
+#clicker{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(58%,260px);border:none;background:none;padding:0;touch-action:manipulation;z-index:2}
+#clicker svg{width:100%;display:block;transition:transform .06s}
+#clicker.hit svg{transform:scale(.94) rotate(-1deg)}
+#buff{position:absolute;left:10px;bottom:10px;z-index:3;background:var(--gold);border:2px solid var(--ink);border-radius:var(--hand);padding:0 8px;font-size:16px;display:none}
+.float{position:absolute;pointer-events:none;font-size:22px;color:var(--ink);text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff;animation:up .9s ease-out forwards;z-index:5;white-space:nowrap}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+
+/* panel */
+#panel{flex:1;overflow-y:auto;padding:10px 12px 90px;-webkit-overflow-scrolling:touch}
+h2{font-size:24px;margin:6px 0 8px;font-weight:normal}
+h3{font-size:20px;margin:12px 0 6px;font-weight:normal}
+.hint{font-size:16px;opacity:.75;margin:2px 0 8px}
+.box{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:10px}
+.gen{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 10px;margin:0 0 10px}
+.gen:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.gen.off{opacity:.5}
+.gen .ic{width:46px;height:46px;flex:none}
+.gen .t{flex:1;min-width:0}
+.gen .nm{font-size:20px}
+.gen .ds{font-size:15px;opacity:.7}
+.gen .cnt{font-size:30px;min-width:36px;text-align:right}
+.cost{font-size:16px}
+.cost.no{color:var(--red)}
+.locked{opacity:.45;border-style:dashed;box-shadow:none}
+.card{width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 10px;margin:0 0 10px;display:block}
+.card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tag{display:inline-block;font-size:14px;color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.t-mat{background:var(--blue)} .t-pol{background:var(--red)} .t-ang{background:var(--green)}
+.eff{font-size:15px;opacity:.75}
+.owned{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:2px dashed #bbb;font-size:17px}
+.owned:last-child{border-bottom:none}
+.owned .oil{margin-left:auto;font-size:14px;white-space:nowrap}
+.fresh{color:var(--green)} .rusty{color:#a0702a}
+.btn{display:inline-block;background:var(--fox);color:var(--ink);border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:6px 14px;font-size:19px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sec{background:#fff}
+.btn:disabled{opacity:.45}
+.btn.wide{display:block;width:100%;text-align:center}
+
+/* zakładki */
+nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--paper);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;padding:6px 0 8px;font-size:16px;position:relative;opacity:.6}
+nav button.on{opacity:1}
+nav button.on::after{content:'';position:absolute;left:22%;right:22%;bottom:3px;height:4px;background:var(--fox);border-radius:3px}
+nav svg{width:28px;height:28px;display:block;margin:0 auto 1px}
+.badge{position:absolute;top:2px;right:24%;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:10px;font-size:13px;min-width:20px;padding:0 4px;line-height:16px}
+
+/* złoty arkusz */
+#golden{position:fixed;z-index:20;width:64px;height:76px;border:none;background:none;padding:0;display:none;touch-action:manipulation}
+#golden svg{width:100%;height:100%;animation:wob 1s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(26,26,26,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}
+#modal .sheet{background:var(--paper);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-top:3px solid var(--ink);border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.concept{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);padding:10px 12px;margin:6px 0 12px;font-size:18px}
+.q{font-size:21px;margin:8px 0 10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:9px 12px;margin:0 0 9px;font-size:19px}
+.opt.ok{background:#c9f2d6}
+.opt.bad{background:#ffd0cc}
+.fb{border-left:5px solid var(--ink);padding:4px 10px;margin:8px 0 12px;font-size:18px}
+.fb.ok{border-color:var(--green)} .fb.bad{border-color:var(--red)}
+.report{background:none;border:none;font-size:15px;text-decoration:underline;opacity:.6;padding:6px 0;margin-top:6px}
+.close{float:right;background:none;border:none;font-size:26px;line-height:1;padding:0 4px}
+
+/* dymek liska */
+#toast{position:absolute;left:10px;right:10px;bottom:72px;z-index:25;display:none;gap:8px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 10px;font-size:17px}
+#toast.show{display:flex;animation:pop .25s ease-out}
+#toast svg{width:44px;height:44px;flex:none}
+@keyframes pop{from{transform:translateY(20px);opacity:0}}
+.msg{display:flex;gap:10px;margin:0 0 12px}
+.msg .av{width:46px;height:46px;flex:none}
+.msg .bd{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);padding:8px 10px;font-size:18px;flex:1}
+.msg .fr{font-size:15px;opacity:.65}
+.anon .bd{background:#222;color:#f4f4f4}
+label{display:block;margin:6px 0}
+select,input[type=text],textarea{font:inherit;border:3px solid var(--ink);border-radius:8px;padding:4px 8px;background:#fff;width:100%}
+input[type=range]{width:100%;accent-color:var(--fox)}
+.pts{font-size:34px;text-align:center;margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.school h3{margin-top:2px}
+.school p{margin:4px 0;font-size:17px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  </defs>
+</svg>
+<div id="app">
+  <header>
+    <div class="wiedza"><div class="n" id="wN">0</div><div class="s"><span id="wS">0</span> wiedzy/s</div></div>
+    <div class="exam">do egzaminu<b id="days">–</b>dni</div>
+  </header>
+  <div id="stage">
+    <svg id="scene" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"></svg>
+    <div id="stageName">Ławka</div>
+    <div id="meter">opanowanie: <span id="mP">0%</span><div class="bar"><div class="fill" id="mF"></div></div></div>
+    <button id="clicker" aria-label="Kliknij zeszyt"></button>
+    <div id="buff"></div>
+  </div>
+  <div id="panel"></div>
+  <div id="toast"></div>
+  <nav id="nav"></nav>
+</div>
+<button id="golden" aria-label="Złoty arkusz"></button>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+'use strict';
+/* =========================================================
+   101% – prototyp. Wszystko w jednym pliku, zapis lokalny.
+   Warstwa zapisu (Store) jest wydzielona, żeby później
+   podpiąć konta na serwerze bez ruszania reszty gry.
+   ========================================================= */
+
+const EXAM_DATE = new Date(2027, 4, 10, 9, 0, 0); // 10 maja 2027, polski
+const FRESH_MS = 20 * 3600 * 1000;               // po tylu godzinach pojęcie „rdzewieje”
+const BREAK_MS = 40 * 60 * 1000;                 // przypomnienie o przerwie
+const OFFLINE_CAP_S = 8 * 3600;                  // maks. 8 h produkcji offline
+const OFFLINE_RATE = 0.5;                        // offline maszyny pracują na pół gwizdka
+const PROBNY_AT = 1e6;
+
+/* ---------- maszyny ---------- */
+const GENS = [
+  {id:'zeszyt',  name:'Zeszyt w kratkę', desc:'Notuje sam. Prawie.',                 base:15,     rate:0.1,   scene:'Ławka'},
+  {id:'fiszki',  name:'Ściąga',          desc:'Okazuje się, że to fiszka. Działa.',   base:100,    rate:1,     scene:'Twój pokój'},
+  {id:'kolega',  name:'Kolega z ławki',  desc:'Tłumaczy po ludzku.',                  base:1100,   rate:8,     scene:'Szkoła'},
+  {id:'kolko',   name:'Kółko',           desc:'Pięć głów, jeden problem.',            base:12000,  rate:47,    scene:'Kółko przedmiotowe'},
+  {id:'biblio',  name:'Biblioteka',      desc:'Ktoś to już kiedyś wyjaśnił.',         base:130000, rate:260,   scene:'Biblioteka'},
+  {id:'fabryka', name:'Fabryka arkuszy', desc:'Taśma zadań z każdego działu.',        base:1.4e6,  rate:1400,  scene:'Fabryka arkuszy'},
+  {id:'siec',    name:'Sieć miejska',    desc:'Tysiące ósmoklasistów online.',        base:2e7,    rate:7800,  scene:'Miasto'},
+  {id:'orbita',  name:'Stacja orbitalna',desc:'Wiedza w stanie nieważkości.',         base:3.3e8,  rate:44000, scene:'Orbita'},
+];
+
+/* ---------- treści: pojęcia (pierwsza odpowiedź = poprawna) ---------- */
+const CARDS_RAW = {
+mat:[
+ {t:"Kolejność działań", x:"Najpierw nawiasy, potem potęgi i pierwiastki, potem mnożenie i dzielenie, na końcu dodawanie i odejmowanie. Kalkulator to wie. Człowiek w pośpiechu – nie zawsze.", q:"Ile to 2 + 3 · 4?", o:["14","20","24","9"], w:"Najpierw 3 · 4 = 12, potem 2 + 12 = 14."},
+ {t:"Procenty w pamięci", x:"10% to jedna dziesiąta – przesuwasz przecinek o jedno miejsce w lewo. 10% ze 150 to 15. Z tego zbudujesz resztę: 20% to dwa razy 10%, a 5% to połowa 10%.", q:"Ile to 20% ze 150?", o:["30","15","20","35"], w:"10% ze 150 to 15, a 20% to 2 · 15 = 30."},
+ {t:"Ułamki: wspólny mianownik", x:"Ułamki dodajesz dopiero wtedy, gdy mają ten sam mianownik (liczbę na dole). 1/2 to tyle samo co 3/6, a 1/3 to 2/6.", q:"Ile to 1/2 + 1/3?", o:["5/6","2/5","2/6","1/6"], w:"3/6 + 2/6 = 5/6. Dodawanie osobno góry i dołu (2/5) to najczęstsza pułapka."},
+ {t:"Średnia", x:"Średnia arytmetyczna: dodajesz wszystkie liczby i dzielisz przez to, ile ich jest.", q:"Oceny: 4, 5, 3, 6, 2. Jaka jest średnia?", o:["4","5","3,5","20"], w:"Suma to 20, liczb jest 5, a 20 : 5 = 4."},
+ {t:"Kąty w trójkącie", x:"Suma kątów wewnętrznych każdego trójkąta to 180°. Każdego. Zawsze.", q:"Dwa kąty trójkąta mają 50° i 60°. Ile ma trzeci?", o:["70°","90°","110°","80°"], w:"180 − 50 − 60 = 70."},
+ {t:"Pole trójkąta", x:"P = a · h : 2. Trójkąt to połowa prostokąta o tej samej podstawie i wysokości – dlatego dzielimy przez 2.", q:"Podstawa ma 10 cm, wysokość 6 cm. Jakie jest pole?", o:["30 cm²","60 cm²","16 cm²","32 cm²"], w:"10 · 6 = 60, połowa to 30 cm²."},
+ {t:"Prędkość", x:"Prędkość = droga : czas. Zadania z prędkością to po prostu dzielenie w przebraniu.", q:"Autobus przejechał 120 km w 1,5 godziny. Jaka była jego średnia prędkość?", o:["80 km/h","180 km/h","60 km/h","90 km/h"], w:"120 : 1,5 = 80."},
+ {t:"Potęgi", x:"Mnożysz potęgi o tej samej podstawie? Dodaj wykładniki: aⁿ · aᵐ = aⁿ⁺ᵐ. Dzielisz? Odejmij je.", q:"Ile to 2³ · 2²?", o:["2⁵","2⁶","4⁵","2¹"], w:"3 + 2 = 5, więc 2⁵, czyli 32."},
+ {t:"Pierwiastki", x:"√49 to nieujemna liczba, która podniesiona do kwadratu daje 49 – czyli 7. Uwaga: √(a + b) to nie to samo co √a + √b.", q:"Ile to √49 + √16?", o:["11","√65","13","9"], w:"7 + 4 = 11."},
+ {t:"Równania", x:"Równanie to waga. Co zrobisz z jedną stroną, zrób z drugą – wtedy waga zostaje w równowadze.", q:"Rozwiąż: 3x − 5 = 10.", o:["x = 5","x = 15","x = 3","x = 25"], w:"Dodaj 5 do obu stron: 3x = 15. Podziel przez 3: x = 5."},
+ {t:"Twierdzenie Pitagorasa", x:"W trójkącie prostokątnym a² + b² = c², gdzie c to najdłuższy bok, leżący naprzeciw kąta prostego (przeciwprostokątna).", q:"Przyprostokątne mają 6 i 8. Ile ma przeciwprostokątna?", o:["10","14","12","48"], w:"36 + 64 = 100, a √100 = 10."},
+ {t:"Prawdopodobieństwo", x:"Prawdopodobieństwo = liczba wyników, które ci pasują : liczba wszystkich możliwych wyników.", q:"Rzucasz zwykłą kostką. Jakie jest prawdopodobieństwo wyrzucenia liczby parzystej?", o:["1/2","1/6","1/3","2/3"], w:"Parzyste to 2, 4 i 6, czyli 3 z 6. A 3/6 = 1/2."},
+],
+pol:[
+ {t:"Ó wymienne", x:"Piszesz „ó”, gdy w innej formie wyrazu słychać „o”: mróz – mrozy, wóz – wozy, stół – stoły. Ten test robisz w głowie w sekundę.", q:"Jak poprawnie zapisać?", o:["mróz","mruz","mrós","mrus"], w:"Mróz – bo mrozy."},
+ {t:"Rz po spółgłoskach", x:"Po b, p, d, t, g, k, ch, j, w zwykle piszemy „rz”: brzeg, przed, drzewo, trzy, grzyb, krzesło. Wyjątki da się policzyć na palcach, np. pszenica, kształt.", q:"Wybierz poprawny zapis.", o:["krzesło","kżesło","kszesło"], w:"Po „k” piszemy „rz”: krzesło."},
+ {t:"„Nie” z czasownikami", x:"„Nie” z czasownikami piszemy osobno: nie wiem, nie lubię, nie mogę. Wyjątki to czasowniki, które bez „nie” nie istnieją: nienawidzić, niepokoić się.", q:"Który zapis jest poprawny?", o:["nie lubię","nielubię","nie-lubię"], w:"Czasownik + „nie” = osobno."},
+ {t:"Części mowy: czasownik", x:"Czasownik mówi, co ktoś robi albo co się dzieje. Odmienia się przez osoby: biegnę, biegniesz, biegnie.", q:"Jaką częścią mowy jest „biegniesz”?", o:["czasownik","rzeczownik","przymiotnik","przysłówek"], w:"Odpowiada na pytanie „co robisz?”."},
+ {t:"Epitet", x:"Epitet to określenie rzeczownika, które opisuje jego cechę: zielony las, smutny wieczór. Najczęściej jest przymiotnikiem.", q:"Czym jest słowo „zielony” w wyrażeniu „zielony las”?", o:["epitetem","porównaniem","uosobieniem","wykrzyknieniem"], w:"Opisuje cechę lasu, więc to epitet."},
+ {t:"Przecinek przed „że”", x:"Przecinek stawiamy przed spójnikami, które otwierają nową część zdania: że, bo, ponieważ, który, gdy, aby. To szew między dwoma zdaniami.", q:"Gdzie brakuje przecinka: „Wiem że jutro jest sprawdzian.”?", o:["przed „że”","po „że”","przed „jest”","nigdzie"], w:"Wiem, że jutro jest sprawdzian."},
+ {t:"„Nie” z przymiotnikami", x:"„Nie” z przymiotnikami i przysłówkami w stopniu równym piszemy razem: nieładny, niedobry, niedaleko. W stopniu wyższym i najwyższym – osobno: nie lepszy, nie najgorszy.", q:"Który zapis jest poprawny?", o:["nieładny obrazek","nie ładny obrazek","nie-ładny obrazek"], w:"Przymiotnik w stopniu równym – razem."},
+ {t:"Porównanie", x:"Porównanie zestawia dwie rzeczy za pomocą słów: jak, niczym, jakby, podobny do. „Oczy jak gwiazdy” – to porównanie.", q:"Jaki środek stylistyczny jest w zwrocie „biały jak śnieg”?", o:["porównanie","epitet","uosobienie","neologizm"], w:"Jest słowo „jak” – porównanie."},
+ {t:"Podmiot", x:"Podmiot to ten, kto wykonuje czynność. Pytasz: kto? co? – i odpowiedź musi pasować do orzeczenia.", q:"Co jest podmiotem w zdaniu „Lisek szybko przeskoczył płot.”?", o:["Lisek","płot","przeskoczył","szybko"], w:"Kto przeskoczył? Lisek."},
+ {t:"Przecinek a „i”", x:"Przed pojedynczym „i”, „oraz”, „lub” zwykle NIE stawiamy przecinka. Wyjątek: gdy „i” się powtarza (i ty, i ja) albo przecinek zamyka wtrącenie.", q:"Które zdanie jest zapisane poprawnie?", o:["Kupiliśmy chleb i mleko.","Kupiliśmy chleb, i mleko.","Kupiliśmy, chleb i mleko."], w:"Przed pojedynczym „i” nie ma przecinka."},
+ {t:"Uosobienie", x:"Uosobienie nadaje rzeczom, zjawiskom albo zwierzętom cechy ludzkie: „wiatr śpiewał”, „miasto zasnęło”.", q:"Co jest w zdaniu „Deszcz płakał za oknem.”?", o:["uosobienie","porównanie","epitet","pytanie retoryczne"], w:"Płacz to ludzka czynność, a deszcz to zjawisko."},
+ {t:"Zdanie złożone", x:"Ile orzeczeń, tyle zdań składowych. Jedno orzeczenie – zdanie pojedyncze. Dwa albo więcej – zdanie złożone.", q:"Jakie jest zdanie „Gdy zadzwonił dzwonek, wybiegliśmy z klasy.”?", o:["złożone","pojedyncze","równoważnik zdania"], w:"Dwa orzeczenia: zadzwonił, wybiegliśmy."},
+],
+ang:[
+ {t:"Present Simple: he/she/it", x:"W Present Simple (rzeczy, które robisz regularnie) przy he, she, it dodajesz -s albo -es: I go → she goes, I watch → he watches.", q:"She ___ to school every day.", o:["goes","go","going","is go"], w:"She → goes."},
+ {t:"there is / there are", x:"There is + jedna rzecz. There are + kilka rzeczy.", q:"There ___ two cats in the garden.", o:["are","is","be","am"], w:"Dwa koty, więc there are."},
+ {t:"Przyimki czasu", x:"ON z dniami i datami: on Monday. IN z miesiącami, latami, porami roku: in May, in 2027. AT z godzinami: at 7 o'clock.", q:"The exam is ___ Monday.", o:["on","in","at","by"], w:"Dzień tygodnia → on."},
+ {t:"Present Continuous", x:"Present Continuous to „właśnie teraz”: am/is/are + czasownik z -ing. Słówka-sygnały: now, look!, listen!", q:"Look! It ___.", o:["is raining","rains","rain","raining"], w:"Look! = teraz, więc is raining."},
+ {t:"some / any", x:"Some w zdaniach twierdzących, any w pytaniach i przeczeniach: I have some apples. / Do you have any apples?", q:"Are there ___ apples in the fridge?", o:["any","some","a","much"], w:"Pytanie → any."},
+ {t:"Past Simple: nieregularne", x:"Część czasowników ma w przeszłości własną formę, której nie da się wyliczyć: go → went, buy → bought, see → saw. Na egzaminie wraca kilkadziesiąt tych samych.", q:"Yesterday I ___ to the cinema.", o:["went","goed","go","gone"], w:"go → went."},
+ {t:"Stopień wyższy", x:"Krótkie przymiotniki dostają -er: big → bigger, cheap → cheaper. Długie dostają more: more interesting.", q:"An elephant is ___ than a dog.", o:["bigger","more big","biggest","big"], w:"big → bigger (podwajamy „g”)."},
+ {t:"much / many", x:"Many – z rzeczami, które da się policzyć (many books). Much – z niepoliczalnymi (much money, much water).", q:"How ___ money do you have?", o:["much","many","lot","few"], w:"Pieniędzy (money) nie liczymy po sztuce → much."},
+ {t:"Pytanie o drogę", x:"Na egzaminie są zadania typu „co powiesz w tej sytuacji”. Pytanie o drogę: How can I get to…? albo Could you tell me the way to…?", q:"Chcesz zapytać o drogę na dworzec. Co powiesz?", o:["How can I get to the station?","Where do you live?","How much is the station?","What time is the station?"], w:"How can I get to…? = Jak dotrę do…?"},
+ {t:"Stopień najwyższy: wyjątki", x:"Kilka przymiotników odmienia się po swojemu: good → better → the best, bad → worse → the worst.", q:"This is ___ pizza in town!", o:["the best","the goodest","the better","best"], w:"good → better → the best."},
+ {t:"be going to", x:"Be going to + czasownik – mówisz o planach i zamiarach: I'm going to visit my grandma.", q:"Tomorrow I ___ visit my grandma. It's my plan.", o:["am going to","going to","am go to","will going"], w:"Plan → am going to."},
+ {t:"Present Perfect", x:"Present Perfect: have/has + trzecia forma czasownika. Używasz go, gdy mówisz o doświadczeniach (ever, never) albo o czymś, co ma skutek teraz.", q:"I have never ___ sushi.", o:["eaten","ate","eat","eating"], w:"have + 3. forma: eat → ate → eaten."},
+]};
+
+/* ---------- treści: luźne zadania do złotych arkuszy ---------- */
+const EXTRA = [
+ {s:"mat", q:"Ile to 0,25 jako ułamek zwykły?", o:["1/4","1/25","2/5","25/10"], w:"0,25 = 25/100 = 1/4."},
+ {s:"mat", q:"Kwadrat ma bok 7 cm. Jaki ma obwód?", o:["28 cm","49 cm","14 cm","21 cm"], w:"4 · 7 = 28. Liczba 49 to pole."},
+ {s:"mat", q:"Bluza kosztowała 80 zł i potaniała o 25%. Ile kosztuje teraz?", o:["60 zł","55 zł","20 zł","75 zł"], w:"25% z 80 to 20, a 80 − 20 = 60."},
+ {s:"mat", q:"Ile to (−3) · (−4)?", o:["12","−12","−7","7"], w:"Minus razy minus daje plus."},
+ {s:"mat", q:"Jaka jest objętość sześcianu o krawędzi 3 cm?", o:["27 cm³","9 cm³","18 cm³","12 cm³"], w:"3 · 3 · 3 = 27."},
+ {s:"mat", q:"Ile minut to 2,5 godziny?", o:["150","250","130","25"], w:"2 · 60 + 30 = 150."},
+ {s:"mat", q:"Jaką liczbę oznacza XIV?", o:["14","16","9","104"], w:"X = 10, IV = 4."},
+ {s:"mat", q:"Zaokrąglij 3,46 do części dziesiątych.", o:["3,5","3,4","3,0","4"], w:"Cyfra setnych to 6, więc zaokrąglamy w górę."},
+ {s:"mat", q:"Który ułamek jest największy?", o:["3/4","2/3","3/5","1/2"], w:"0,75 > 0,67 > 0,6 > 0,5."},
+ {s:"pol", q:"Kto jest autorem „Zemsty”?", o:["Aleksander Fredro","Adam Mickiewicz","Juliusz Słowacki","Henryk Sienkiewicz"], w:"„Zemsta” to komedia Aleksandra Fredry."},
+ {s:"pol", q:"Kto napisał „Opowieść wigilijną”?", o:["Charles Dickens","Antoine de Saint-Exupéry","J.R.R. Tolkien","Mark Twain"], w:"Charles Dickens, Anglik, XIX wiek."},
+ {s:"pol", q:"Kto napisał „Kamienie na szaniec”?", o:["Aleksander Kamiński","Bolesław Prus","Stefan Żeromski","Henryk Sienkiewicz"], w:"Aleksander Kamiński."},
+ {s:"pol", q:"Jak zapisać zdrobnienie od „droga”?", o:["dróżka","drórzka","drużka"], w:"droga → dróżka: „o” zmienia się w „ó”, a „g” w „ż”."},
+ {s:"pol", q:"Co znaczy „wziąć nogi za pas”?", o:["uciec","zacząć ćwiczyć","kupić nowe buty","zasnąć"], w:"To frazeologizm – znaczy „uciec”."},
+ {s:"pol", q:"Ile sylab ma wyraz „szkoła”?", o:["2","3","1","6"], w:"szko-ła."},
+ {s:"pol", q:"Jaką częścią mowy jest „szybko”?", o:["przysłówek","przymiotnik","czasownik","rzeczownik"], w:"Odpowiada na pytanie „jak?” i określa czasownik."},
+ {s:"pol", q:"Który wyraz jest zapisany poprawnie?", o:["bohater","bochater","bohatyr"], w:"Bohater – przez „h”. To trzeba po prostu zapamiętać."},
+ {s:"pol", q:"Jakie to zdanie: „Zamknij okno!”?", o:["rozkazujące","pytające","oznajmujące"], w:"Wydaje polecenie, więc jest rozkazujące."},
+ {s:"ang", q:"Jaka jest forma przeszła czasownika „buy”?", o:["bought","buyed","brought","buy"], w:"buy → bought. Uwaga: brought to forma od bring."},
+ {s:"ang", q:"He ___ like fish.", o:["doesn't","don't","isn't","not"], w:"He/she/it → doesn't."},
+ {s:"ang", q:"If it rains, we ___ at home.", o:["will stay","stayed","stays","would stayed"], w:"If + Present Simple, potem will + czasownik."},
+ {s:"ang", q:"Co znaczy „expensive”?", o:["drogi","tani","wygodny","ciężki"], w:"expensive = drogi, cheap = tani."},
+ {s:"ang", q:"Ktoś mówi „Thank you!”. Co odpowiesz?", o:["You're welcome.","Me too.","Yes, please.","Excuse me."], w:"You're welcome = Nie ma za co."},
+ {s:"ang", q:"I usually get up ___ 7 o'clock.", o:["at","on","in","to"], w:"Godzina → at."},
+ {s:"ang", q:"Jak po angielsku jest „kuchnia”?", o:["kitchen","chicken","kitten","bathroom"], w:"kitchen = kuchnia, chicken = kurczak, kitten = kociak."},
+ {s:"ang", q:"She is good ___ maths.", o:["at","in","on","with"], w:"good at = dobry w czymś."},
+ {s:"ang", q:"Jak zapytasz o cenę?", o:["How much is it?","How many is it?","What cost?","How is it?"], w:"How much is it? = Ile to kosztuje?"},
+];
+
+const SUBJ = {mat:'Matma', pol:'Polski', ang:'Angielski'};
+
+/* ---------- budowa pojęć: każde pojęcie to ulepszenie ---------- */
+const CARDS = (() => {
+  const slots = [];
+  [100, 1000, 5e4, 5e6].forEach((c, t) => slots.push({target:'click', tier:t, cost:c}));
+  GENS.forEach(g => [10, 50, 500, 50000].forEach((m, t) =>
+    slots.push({target:g.id, tier:t, cost:g.base * m, req:[1, 5, 25, 50][t]})));
+  slots.sort((a, b) => a.cost - b.cost);
+  const order = ['mat', 'pol', 'ang'], idx = {mat:0, pol:0, ang:0};
+  return slots.map((sl, i) => {
+    const s = order[i % 3];
+    const c = CARDS_RAW[s][idx[s]++];
+    return Object.assign({id: s + idx[s], s}, c, sl);
+  });
+})();
+const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const EXTRA_Q = EXTRA.map((e, i) => Object.assign({id:'x' + i}, e));
+
+/* ---------- wiadomości fabularne ---------- */
+const MSGS = [
+ {id:'start',  from:'???',   anon:true, c:() => true,
+  text:"Hej. Mam przeciek. Arkusze egzaminu ósmoklasisty. Prawdziwe zadania. Interesuje cię? Płacisz wiedzą. Klikaj zeszyt, a potem kupuj rzeczy, które klikają za ciebie. Odezwę się."},
+ {id:'lis1',   from:'Lisek', c:() => S.clicks >= 15,
+  text:"Cześć, jestem Lisek. Pomogę ci przechytrzyć ten egzamin. Maksymalny wynik to 100%. My idziemy po 101%. Brzmi jak oszustwo? Zobaczysz."},
+ {id:'card1',  from:'Lisek', c:() => ownedCount() >= 1,
+  text:"Widzisz? Jedno pojęcie, trzy zdania, jedno pytanie. Cały egzamin to kilkaset takich kawałków. To nie jest jedna wielka góra. To schody."},
+ {id:'gold1',  from:'Lisek', c:() => S.goldSeen >= 1,
+  text:"Te latające kartki to strzępki przecieku. Złap, odpowiedz – i przez 77 sekund wszystko pracuje siedem razy szybciej. Nie wiesz? Nic się nie dzieje. Przyleci następna."},
+ {id:'kolega', from:'Lisek', c:() => S.gens.kolega >= 1,
+  text:"Kolega z ławki nie wie wszystkiego. Szczerze? Nikt nie wie wszystkiego – dorośli i nauczyciele też nie. Dlatego niczego nie bierzemy na słowo. Sprawdzamy."},
+ {id:'reveal', from:'???',   anon:true, c:() => S.allTime >= 1e5,
+  text:"Dobra, czas na prawdę o przecieku. Wszystkie te zadania od lat leżą na stronie Centralnej Komisji Egzaminacyjnej: cke.gov.pl. Stare arkusze, odpowiedzi, a nawet instrukcje, jak egzaminatorzy przyznają punkty. Za darmo. Dla każdego."},
+ {id:'reveal2',from:'Lisek', c:() => S.allTime >= 2.5e5,
+  text:"Rozumiesz, co to znaczy? System nie jest tajny. Egzamin co roku sprawdza te same umiejętności w podobny sposób. Kto zna reguły gry, gra lepiej. To jest nasz hack."},
+ {id:'mapa',   from:'Lisek', c:() => ownedCount() >= 6,
+  text:"Pytanie kontrolne: czym się różni liceum od technikum? Jeśli nie wiesz – spoko, większość ósmoklasistów nie wie. Zajrzyj do zakładki Przyszłość. Tam liczymy, do czego są te wszystkie procenty."},
+ {id:'probny', from:'Lisek', c:() => S.total >= PROBNY_AT,
+  text:"Odblokował się próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus. Z nauką naprawdę jest dokładnie tak samo."},
+ {id:'siec',   from:'Lisek', c:() => S.gens.siec >= 1,
+  text:"W tej chwili kilkaset tysięcy ósmoklasistów w całej Polsce szykuje się do tego samego egzaminu. Nie walczysz w pojedynkę."},
+ {id:'orbita', from:'Lisek', c:() => S.gens.orbita >= 1,
+  text:"Z orbity widać, że świat jest dużo większy niż twoja szkoła, twoje miasto i ten egzamin. Egzamin to drzwi, nie cel. Ale warto samemu wybrać, które drzwi."},
+ {id:'sto',    from:'Lisek', c:() => ownedCount() === CARDS.length,
+  text:"Licznik stanął na 100%. Dalej się nie da – tak mówi system. Ale 101. procent nie stoi w żadnym arkuszu. Szukamy go dalej. Wkrótce."},
+];
+
+/* ---------- zapis ---------- */
+const Store = {
+  KEY:'gra101_v1',
+  load(){ try { return JSON.parse(localStorage.getItem(this.KEY)); } catch(e){ return null; } },
+  save(s){ try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch(e){} },
+  wipe(){ localStorage.removeItem(this.KEY); },
+  // TODO: konta – synchronizacja z serwerem po kodzie odzyskiwania
+};
+
+function fresh(){
+  return {
+    v:1, wiedza:0, total:0, allTime:0, clicks:0,
+    gens:Object.fromEntries(GENS.map(g => [g.id, 0])),
+    cards:{},           // id: {at: czas ostatniej powtórki}
+    prestige:{runs:0, bonus:0, best:0},
+    msgs:[], unread:0, goldSeen:0, goldHit:0,
+    buffUntil:0, lastSave:Date.now(),
+    grades:{pol:'14', mat:'14', p1:'14', p2:'14', wyr:false, wol:false},
+    reports:[], nick:randomNick(),
+  };
+}
+function randomNick(){
+  const a = ['Rudy','Sprytny','Cichy','Szybki','Nocny','Bystry','Zielony','Złoty','Kosmiczny','Kratkowy'];
+  const b = ['Szperacz','Lis','Kompas','Ołówek','Radar','Zeszyt','Kalkulator','Kometa','Detektyw','Cyrkiel'];
+  return a[Math.random()*a.length|0] + ' ' + b[Math.random()*b.length|0] + ' ' + (10 + Math.random()*90|0);
+}
+
+let S = Object.assign(fresh(), Store.load() || {});
+S.gens = Object.assign(fresh().gens, S.gens);
+S.grades = Object.assign(fresh().grades, S.grades);
+
+/* ---------- liczby po polsku ---------- */
+const NAMES = [[1e18,'tln'],[1e15,'bld'],[1e12,'bln'],[1e9,'mld'],[1e6,'mln']];
+function fmt(n){
+  if (!isFinite(n)) return '∞';
+  for (const [v, nm] of NAMES) if (n >= v) return (n / v).toLocaleString('pl-PL', {maximumFractionDigits:2}) + ' ' + nm;
+  if (n >= 1000) return Math.floor(n).toLocaleString('pl-PL');
+  if (n < 10 && n % 1) return n.toLocaleString('pl-PL', {maximumFractionDigits:1});
+  return Math.floor(n).toLocaleString('pl-PL');
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- ekonomia ---------- */
+const owned = id => !!S.cards[id];
+const ownedCount = () => Object.keys(S.cards).length;
+function cardsFor(target){ return CARDS.filter(c => c.target === target && owned(c.id)).length; }
+function genCost(g){ return Math.ceil(g.base * Math.pow(1.15, S.gens[g.id])); }
+function nadbieg(){
+  const ids = Object.keys(S.cards); if (!ids.length) return 1;
+  const now = Date.now();
+  const f = ids.filter(id => now - S.cards[id].at < FRESH_MS).length / ids.length;
+  return 1 + 0.5 * f;
+}
+const buffOn = () => Date.now() < S.buffUntil;
+function globalMult(){ return (1 + S.prestige.bonus) * nadbieg() * (buffOn() ? 7 : 1); }
+function genRate(g){ return g.rate * Math.pow(2, cardsFor(g.id)); }
+function baseCps(){ return GENS.reduce((a, g) => a + genRate(g) * S.gens[g.id], 0); }
+function cps(){ return baseCps() * globalMult(); }
+function clickPower(){
+  const k = cardsFor('click');
+  return Math.pow(2, k) * globalMult() + cps() * 0.01 * k;
+}
+function cardUnlocked(c){
+  if (c.target === 'click') return S.allTime >= c.cost * 0.4;
+  return S.gens[c.target] >= c.req;
+}
+function mastery(s){
+  const all = CARDS.filter(c => c.s === s);
+  return Math.round(all.filter(c => owned(c.id)).length / all.length * 100);
+}
+function masteryAll(){ return Math.round((mastery('mat') + mastery('pol') + mastery('ang')) / 3); }
+function earn(n){ S.wiedza += n; S.total += n; S.allTime += n; }
+
+/* ---------- rysunki ---------- */
+function foxHead(extra=''){
+  return `<g ${extra} stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M48 78 L58 16 L98 56 Z" fill="#f28c28"/><path d="M60 62 L63 32 L84 54 Z" fill="#5a2d0c" stroke-width="3"/>
+    <path d="M152 78 L142 16 L102 56 Z" fill="#f28c28"/><path d="M140 62 L137 32 L116 54 Z" fill="#5a2d0c" stroke-width="3"/>
+    <path d="M38 80 Q100 34 162 80 Q172 112 100 165 Q28 112 38 80 Z" fill="#f28c28"/>
+    <path d="M44 98 Q78 112 100 165 Q54 134 44 98 Z" fill="#fff"/><path d="M156 98 Q122 112 100 165 Q146 134 156 98 Z" fill="#fff"/>
+    <path d="M64 92 Q78 84 90 94" fill="none"/><path d="M110 94 Q122 84 136 92" fill="none"/>
+    <circle cx="80" cy="97" r="5" fill="#1a1a1a"/><circle cx="122" cy="97" r="5" fill="#1a1a1a"/>
+    <ellipse cx="100" cy="152" rx="9" ry="6" fill="#1a1a1a"/>
+  </g>`;
+}
+const FOX_ICON = `<svg viewBox="20 0 160 175" filter="url(#wob)">${foxHead()}</svg>`;
+const ANON_ICON = `<svg viewBox="0 0 100 100" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="5" fill="#333"><circle cx="50" cy="50" r="42"/></g><text x="50" y="66" text-anchor="middle" font-size="48" fill="#fff" font-family="Patrick Hand">?</text></svg>`;
+
+const CLICKER_SVG = `<svg viewBox="0 0 300 215" filter="url(#wob)">
+  ${foxHead('transform="translate(80,0) scale(0.7)"')}
+  <g stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round">
+    <path d="M18 98 Q80 86 150 104 Q220 86 282 98 L274 206 Q212 194 150 210 Q88 194 26 206 Z" fill="#fff"/>
+    <path d="M150 104 L150 210" fill="none"/>
+    <ellipse cx="118" cy="98" rx="14" ry="9" fill="#f28c28"/><ellipse cx="182" cy="98" rx="14" ry="9" fill="#f28c28"/>
+  </g>
+  <g stroke="#9cc0dd" stroke-width="1.6" fill="none">
+    ${[0,1,2,3,4,5,6].map(i=>`<path d="M30 ${122+i*12} Q88 ${112+i*12} 146 ${126+i*12}"/><path d="M154 ${126+i*12} Q212 ${112+i*12} 270 ${122+i*12}"/>`).join('')}
+    ${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${40+i*12} 108 L${38+i*12} 200"/><path d="M${164+i*12} 110 L${166+i*12} 200"/>`).join('')}
+  </g>
+  <g font-family="Patrick Hand" font-size="20" fill="#d6362f"><text x="52" y="150">a²+b²</text><text x="176" y="160">ó / u</text></g>
+  <path d="M232 60 L268 120" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round"/><path d="M232 60 L268 120" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
+
+const GEN_ICON = {
+ zeszyt:`<rect x="10" y="6" width="28" height="36" rx="3" fill="#fff"/><path d="M15 14h18M15 21h18M15 28h18M15 35h12" fill="none" stroke-width="2"/>`,
+ fiszki:`<rect x="6" y="14" width="26" height="20" rx="3" fill="#ffd23f"/><rect x="14" y="8" width="26" height="20" rx="3" fill="#fff"/><path d="M19 16h16M19 21h10" stroke-width="2"/>`,
+ kolega:`<circle cx="24" cy="18" r="10" fill="#ffe0bd"/><path d="M8 44 Q24 22 40 44 Z" fill="#3a7bd5"/><path d="M14 14 Q24 2 34 14" fill="#5a2d0c"/>`,
+ kolko:`<circle cx="24" cy="24" r="16" fill="#2e5e46"/><circle cx="24" cy="8" r="5" fill="#ffe0bd"/><circle cx="40" cy="24" r="5" fill="#ffe0bd"/><circle cx="24" cy="40" r="5" fill="#ffe0bd"/><circle cx="8" cy="24" r="5" fill="#ffe0bd"/>`,
+ biblio:`<rect x="5" y="10" width="8" height="30" fill="#d6362f"/><rect x="14" y="6" width="8" height="34" fill="#3a7bd5"/><rect x="23" y="12" width="8" height="28" fill="#ffd23f"/><rect x="31" y="9" width="9" height="31" fill="#2e8b57" transform="rotate(8 35 24)"/><path d="M3 42h42" stroke-width="3"/>`,
+ fabryka:`<path d="M4 42 V22 L16 30 V22 L28 30 V22 L40 30 V42 Z" fill="#bbb"/><rect x="32" y="6" width="7" height="20" fill="#d6362f"/><rect x="10" y="34" width="6" height="6" fill="#ffd23f"/><rect x="22" y="34" width="6" height="6" fill="#ffd23f"/>`,
+ siec:`<rect x="4" y="20" width="10" height="22" fill="#ddd"/><rect x="16" y="8" width="12" height="34" fill="#3a7bd5"/><rect x="30" y="16" width="12" height="26" fill="#ddd"/><path d="M8 26h3M8 32h3M20 14h4M20 22h4M20 30h4M34 22h4M34 30h4" stroke-width="2"/>`,
+ orbita:`<circle cx="24" cy="24" r="10" fill="#f28c28"/><ellipse cx="24" cy="24" rx="21" ry="7" fill="none" transform="rotate(-20 24 24)"/><circle cx="42" cy="12" r="3" fill="#ffd23f"/>`,
+};
+const genIcon = id => `<svg class="ic" viewBox="0 0 48 48" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round">${GEN_ICON[id]}</g></svg>`;
+
+function sceneSvg(k){
+  const desk = `<path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#b5835a" stroke="#1a1a1a" stroke-width="5"/>`;
+  const board = (txt) => `<path d="M60 22 L340 18 L344 140 L56 144 Z" fill="#2e5e46" stroke="#1a1a1a" stroke-width="6"/><text x="200" y="70" fill="#fff" opacity=".85" font-size="28" text-anchor="middle" font-family="Patrick Hand">${txt}</text>`;
+  const stars = n => Array.from({length:n},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*53)%240}" r="${1+(i%3)}" fill="#fff"/>`).join('');
+  switch(k){
+    case 0: return `<rect width="400" height="260" fill="none"/>${desk}`;
+    case 1: return `<rect x="0" y="0" width="400" height="260" fill="#f1e1c6"/><path d="M40 30 L140 28 L142 120 L38 122 Z" fill="#bfe3f7" stroke="#1a1a1a" stroke-width="5"/><path d="M90 29 V121 M39 75 H141" stroke="#1a1a1a" stroke-width="4"/><path d="M300 40 L360 40 L356 150 L304 150 Z" fill="#f28c28" stroke="#1a1a1a" stroke-width="5" opacity=".9"/>${desk}`;
+    case 2: return `<rect width="400" height="260" fill="#e9eef0"/>${board('E8 = ?')}${desk}`;
+    case 3: return `<rect width="400" height="260" fill="#e9eef0"/>${board('razem szybciej')}${[40,110,290,360].map(x=>`<circle cx="${x}" cy="190" r="22" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="5"/>`).join('')}${desk}`;
+    case 4: return `<rect width="400" height="260" fill="#f3e6cf"/>${[30,90,150].map(y=>`<path d="M0 ${y} H400" stroke="#1a1a1a" stroke-width="6"/>`+Array.from({length:22},(_,i)=>`<rect x="${4+i*18}" y="${y-48+(i%3)*4}" width="14" height="${46-(i%3)*4}" fill="${['#d6362f','#3a7bd5','#ffd23f','#2e8b57','#f28c28'][i%5]}" stroke="#1a1a1a" stroke-width="3"/>`).join('')).join('')}${desk}`;
+    case 5: return `<rect width="400" height="260" fill="#d9d9d9"/><path d="M0 170 V90 L60 130 V90 L120 130 V90 L180 130 V170 Z" fill="#aaa" stroke="#1a1a1a" stroke-width="5"/><rect x="300" y="20" width="34" height="150" fill="#d6362f" stroke="#1a1a1a" stroke-width="5"/><circle cx="330" cy="14" r="16" fill="#fff" stroke="#1a1a1a" stroke-width="4"/><circle cx="352" cy="0" r="12" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>${desk}`;
+    case 6: return `<rect width="400" height="260" fill="#ffd9a8"/>${[[0,90,60],[55,50,50],[110,110,45],[160,30,60],[225,80,55],[285,60,50],[340,100,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${260-y}" fill="${x%2?'#3a7bd5':'#eee'}" stroke="#1a1a1a" stroke-width="5"/>`).join('')}${desk}`;
+    default: return `<rect width="400" height="260" fill="#14183a"/>${stars(60)}<circle cx="330" cy="60" r="40" fill="#f28c28" stroke="#1a1a1a" stroke-width="5"/><ellipse cx="330" cy="60" rx="70" ry="16" fill="none" stroke="#ffd23f" stroke-width="5" transform="rotate(-18 330 60)"/><path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#8f99b8" stroke="#1a1a1a" stroke-width="5"/>`;
+  }
+}
+const GOLD_SVG = `<svg viewBox="0 0 64 76" filter="url(#wob)"><path d="M6 4 L48 4 L60 16 L58 72 L4 72 Z" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/><path d="M48 4 L48 16 L60 16" fill="none" stroke="#1a1a1a" stroke-width="4"/><path d="M12 28h36M12 38h36M12 48h28" stroke="#1a1a1a" stroke-width="3"/><text x="32" y="66" text-anchor="middle" font-size="14" font-family="Patrick Hand">E8</text></svg>`;
+
+const TABS = [
+ {id:'fab', name:'Fabryka',   ic:`<path d="M4 26 V14 L11 18 V14 L18 18 V14 L25 18 V26 Z" fill="#fff"/><rect x="20" y="4" width="5" height="12" fill="#d6362f"/>`},
+ {id:'poj', name:'Pojęcia',   ic:`<rect x="5" y="6" width="20" height="20" rx="2" fill="#ffd23f"/><path d="M10 12h10M10 17h10M10 22h6" stroke-width="2"/>`},
+ {id:'prz', name:'Przyszłość',ic:`<path d="M15 3 L18 11 L27 11 L20 17 L23 26 L15 20 L7 26 L10 17 L3 11 L12 11 Z" fill="#fff"/>`},
+ {id:'lis', name:'Lisek',     ic:`<path d="M6 12 L9 3 L14 9 L16 9 L21 3 L24 12 Q26 20 15 27 Q4 20 6 12 Z" fill="#f28c28"/>`},
+];
+
+/* ---------- DOM ---------- */
+const $ = id => document.getElementById(id);
+let tab = 'fab';
+
+function renderNav(){
+  $('nav').innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="${t.id===tab?'on':''}">
+    <svg viewBox="0 0 30 30"><g stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round">${t.ic}</g></svg>${t.name}
+    ${t.id==='lis' && S.unread ? `<span class="badge">${S.unread}</span>` : ''}</button>`).join('');
+}
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  tab = b.dataset.tab;
+  if (tab === 'lis') S.unread = 0;
+  renderNav(); renderPanel(); $('panel').scrollTop = 0;
+});
+
+let sceneK = -1;
+function renderScene(){
+  let k = 0;
+  GENS.forEach((g, i) => { if (S.gens[g.id] > 0) k = i; });
+  if (!GENS.some(g => S.gens[g.id] > 0)) k = 0;
+  if (k === sceneK) return;
+  sceneK = k;
+  $('scene').innerHTML = `<g filter="url(#wob)">${sceneSvg(k)}</g>`;
+  $('stageName').textContent = GENS[k].scene;
+}
+
+/* --- panel: Fabryka --- */
+function renderFab(){
+  const vis = GENS.filter((g, i) => i === 0 || S.gens[GENS[i-1].id] > 0 || S.allTime >= g.base * 0.3);
+  const next = GENS[vis.length];
+  let h = '';
+  if (S.total >= PROBNY_AT) h += `<div class="box" style="background:#fff7d1"><b style="font-weight:normal;font-size:21px">Próbny egzamin jest gotowy</b>
+    <div class="hint">Wiedza i maszyny się wyzerują. Pojęcia zostają. Za wynik dostajesz stały bonus do wszystkiego.</div>
+    <button class="btn" data-act="probny">Zacznij próbny egzamin</button></div>`;
+  if (S.prestige.runs) h += `<div class="hint">Bonus z próbnych egzaminów: +${Math.round(S.prestige.bonus*100)}% (podejścia: ${S.prestige.runs})</div>`;
+  h += `<h2>Maszyny do wiedzy</h2>`;
+  h += vis.map(g => `<button class="gen" data-gen="${g.id}">${genIcon(g.id)}
+      <div class="t"><div class="nm">${g.name}</div><div class="ds">${g.desc}</div>
+      <div class="cost" data-cost="${g.id}"></div></div><div class="cnt" data-cnt="${g.id}">${S.gens[g.id]}</div></button>`).join('');
+  if (next) h += `<div class="gen locked"><svg class="ic" viewBox="0 0 48 48"><text x="24" y="34" text-anchor="middle" font-size="30" font-family="Patrick Hand">?</text></svg><div class="t"><div class="nm">???</div><div class="ds">Zbieraj dalej, a coś się pojawi.</div></div></div>`;
+  $('panel').innerHTML = h;
+  refreshFab();
+}
+function refreshFab(){
+  GENS.forEach(g => {
+    const c = document.querySelector(`[data-cost="${g.id}"]`); if (!c) return;
+    const cost = genCost(g), ok = S.wiedza >= cost;
+    c.className = 'cost' + (ok ? '' : ' no');
+    c.textContent = `koszt: ${fmt(cost)} · daje ${fmt(genRate(g) * globalMult())}/s`;
+    c.closest('.gen').classList.toggle('off', !ok);
+    document.querySelector(`[data-cnt="${g.id}"]`).textContent = S.gens[g.id];
+  });
+}
+
+/* --- panel: Pojęcia --- */
+function effText(c){
+  if (c.target === 'click') return 'Kliknięcie ×2';
+  return GENS.find(g => g.id === c.target).name + ' ×2';
+}
+function renderPoj(){
+  const avail = CARDS.filter(c => !owned(c.id) && cardUnlocked(c)).sort((a,b) => a.cost - b.cost);
+  const mine = CARDS.filter(c => owned(c.id)).sort((a,b) => S.cards[a.id].at - S.cards[b.id].at);
+  const nb = nadbieg();
+  let h = `<h2>Pojęcia</h2><div class="hint">Każde pojęcie to jeden mały kawałek egzaminu. Kupujesz je wiedzą i jedną dobrą odpowiedzią. Zła odpowiedź nic nie kosztuje.</div>`;
+  h += avail.length ? avail.slice(0, 8).map(c => `<button class="card" data-card="${c.id}">
+      <span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}
+      <div class="eff">${effText(c)} · <span class="cost" data-ccost="${c.id}">koszt: ${fmt(c.cost)}</span></div></button>`).join('')
+    : `<div class="box hint">Na razie nic nowego. Nowe pojęcia odblokowują maszyny – kup kolejne.</div>`;
+  h += `<h3>Smarowanie maszyn</h3><div class="box">
+     <div>Nadbieg: <b style="font-weight:normal;font-size:22px">×${nb.toLocaleString('pl-PL',{maximumFractionDigits:2})}</b></div>
+     <div class="hint">Pojęcie powtórzone w ciągu ostatnich 20 godzin jest „naoliwione” i daje maszynom kopa. Nic nie tracisz, gdy zardzewieje – po prostu nadbieg słabnie. Tak działa pamięć: powtórka po przerwie utrwala najlepiej.</div>
+     <button class="btn" data-act="review" ${mine.length?'':'disabled'}>Powtórka (1 pytanie)</button></div>`;
+  if (mine.length) h += `<h3>Twoje pojęcia (${mine.length}/${CARDS.length})</h3><div class="box">` + mine.map(c => {
+      const fr = Date.now() - S.cards[c.id].at < FRESH_MS;
+      return `<div class="owned"><span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}<span class="oil ${fr?'fresh':'rusty'}">${fr?'naoliwione':'rdzewieje'}</span></div>`;
+    }).join('') + `</div>`;
+  $('panel').innerHTML = h;
+  refreshPoj();
+}
+function refreshPoj(){
+  document.querySelectorAll('[data-ccost]').forEach(el => {
+    const c = CARD[el.dataset.ccost];
+    el.className = 'cost' + (S.wiedza >= c.cost ? '' : ' no');
+  });
+}
+
+/* --- panel: Przyszłość --- */
+const GRADE_PTS = {'18':'celujący (18 pkt)','17':'bardzo dobry (17 pkt)','14':'dobry (14 pkt)','8':'dostateczny (8 pkt)','2':'dopuszczający (2 pkt)'};
+let sliders = null;
+function renderPrz(){
+  if (!sliders) sliders = {pol:mastery('pol'), mat:mastery('mat'), ang:mastery('ang')};
+  const sel = k => `<select data-grade="${k}">${Object.entries(GRADE_PTS).map(([v,l]) => `<option value="${v}" ${S.grades[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
+  let h = `<h2>Po co te procenty?</h2>
+  <div class="hint">Po ósmej klasie wybierasz szkołę. Do szkoły dostajesz się za punkty – maksymalnie 200. Połowa to egzamin, połowa to świadectwo. Każda szkoła i każda klasa ma swój próg: ile punktów miała osoba, która dostała się jako ostatnia.</div>
+  <div class="box"><h3 style="margin-top:0">Kalkulator punktów</h3>
+   <div class="hint">Suwaki startują od twojego opanowania w grze. Przesuń je i zobacz, co się zmienia.</div>
+   ${['pol','mat','ang'].map(k => `<label>${SUBJ[k] === 'Matma' ? 'Matematyka' : SUBJ[k]} na egzaminie: <span data-sv="${k}">${sliders[k]}</span>%<input type="range" min="0" max="100" value="${sliders[k]}" data-sl="${k}"></label>`).join('')}
+   <h3>Świadectwo</h3>
+   <div class="grid2"><label>Polski ${sel('pol')}</label><label>Matematyka ${sel('mat')}</label><label>Przedmiot 1 ${sel('p1')}</label><label>Przedmiot 2 ${sel('p2')}</label></div>
+   <label><input type="checkbox" data-chk="wyr" ${S.grades.wyr?'checked':''}> świadectwo z czerwonym paskiem (+7)</label>
+   <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat (+3)</label>
+   <div class="pts" id="pts"></div><div class="hint" id="ptsD"></div>
+   <div class="hint">Jak to się liczy: wynik z polskiego i matematyki × 0,35, z angielskiego × 0,3. Za konkursy można dostać jeszcze do 18 punktów – tu ich nie liczymy. „Przedmiot 1 i 2” wybiera szkoła, do której idziesz.</div>
+  </div>
+  <h2>Trzy drogi</h2>
+  <div class="hint">Żadna nie jest „dla gorszych”. Gorzej jest tylko wtedy, gdy trafiasz gdzieś przypadkiem, bo nikt ci nie powiedział, że można wybrać.</div>
+  <div class="box school"><h3>Liceum ogólnokształcące</h3><p><b style="font-weight:normal">4 lata · kończysz maturą</b></p><p>Uczysz się ogólnie, z rozszerzeniami z wybranych przedmiotów (to jest twój „profil”). Nie dostajesz zawodu. To najprostsza droga na studia.</p><p>Dla kogo: jeśli chcesz iść na studia albo jeszcze nie wiesz, co dalej – i chcesz mieć czas, żeby to sprawdzić.</p></div>
+  <div class="box school"><h3>Technikum</h3><p><b style="font-weight:normal">5 lat · matura + zawód</b></p><p>Rok dłużej, ale wychodzisz z dwoma rzeczami: maturą (możesz iść na studia) i tytułem technika – np. informatyka, mechatronika, logistyka, technika weterynarii. Po drodze zdajesz egzaminy zawodowe i masz praktyki.</p><p>Dla kogo: jeśli coś cię konkretnie kręci i chcesz mieć zawód w ręku, nie zamykając sobie studiów.</p></div>
+  <div class="box school"><h3>Szkoła branżowa I stopnia</h3><p><b style="font-weight:normal">3 lata · zawód</b></p><p>Najszybciej do zawodu: elektryk, fryzjer, mechanik, kucharz. Dużo praktyki, często u pracodawcy. Potem możesz pójść do branżowej szkoły II stopnia i zdać maturę – droga na studia nie jest zamknięta, jest po prostu dłuższa.</p><p>Dla kogo: jeśli chcesz szybko robić coś konkretnego rękami i zarabiać.</p></div>
+  <div class="box" style="border-style:dashed;box-shadow:none"><h3 style="margin-top:0">Wkrótce: wypracowanie</h3><div class="hint">Pokażemy, za co egzaminator daje punkty w wypracowaniu – i jak zbierać je po kolei, element po elemencie.</div></div>`;
+  $('panel').innerHTML = h;
+  calcPts();
+}
+function calcPts(){
+  const ex = sliders.pol * 0.35 + sliders.mat * 0.35 + sliders.ang * 0.3;
+  const g = S.grades;
+  const sw = +g.pol + +g.mat + +g.p1 + +g.p2 + (g.wyr ? 7 : 0) + (g.wol ? 3 : 0);
+  const el = $('pts'); if (!el) return;
+  el.textContent = `${(ex + sw).toLocaleString('pl-PL',{maximumFractionDigits:2})} / 200 pkt`;
+  $('ptsD').textContent = `egzamin: ${ex.toLocaleString('pl-PL',{maximumFractionDigits:2})} / 100 · świadectwo: ${sw} / 100`;
+}
+$('panel').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.sl){ sliders[t.dataset.sl] = +t.value; document.querySelector(`[data-sv="${t.dataset.sl}"]`).textContent = t.value; calcPts(); }
+  if (t.dataset.grade){ S.grades[t.dataset.grade] = t.value; calcPts(); }
+  if (t.dataset.chk){ S.grades[t.dataset.chk] = t.checked; calcPts(); }
+});
+
+/* --- panel: Lisek --- */
+function renderLis(){
+  let h = `<h2>Wiadomości</h2>`;
+  h += [...S.msgs].reverse().map(id => {
+    const m = MSGS.find(x => x.id === id); if (!m) return '';
+    return `<div class="msg ${m.anon?'anon':''}"><div class="av">${m.anon?ANON_ICON:FOX_ICON}</div><div class="bd"><div class="fr">${m.from}</div>${esc(m.text)}</div></div>`;
+  }).join('');
+  h += `<h2>Twoje konto</h2><div class="box">
+    <div>Twój pseudonim: <b style="font-weight:normal;font-size:21px">${esc(S.nick)}</b></div>
+    <div class="hint">Nie zbieramy imienia, nazwiska ani maila. Wkrótce dostaniesz kod z czterech słów, którym przeniesiesz grę na inny telefon. Na razie postęp zapisuje się tylko w tej przeglądarce.</div>
+    <button class="btn sec" data-act="export">Skopiuj kod zapisu</button> <button class="btn sec" data-act="import">Wczytaj kod</button></div>
+  <h2>Co nie gra?</h2><div class="box"><div class="hint">Nudzi? Za trudne? Coś się zepsuło? Zadanie ma błąd? Napisz. Nie podpisuj się imieniem.</div>
+    <textarea id="fbText" rows="3" maxlength="600"></textarea><div style="margin-top:8px"><button class="btn" data-act="fb">Wyślij</button></div>
+    ${S.reports.length ? `<div class="hint" style="margin-top:8px">Zapisane uwagi: ${S.reports.length}. Na razie zostają w tym telefonie – trafią do nas, gdy gra dostanie serwer. <button class="report" data-act="showreports">pokaż</button></div>` : ''}</div>
+  <div class="hint" style="text-align:center;margin-top:20px">101% · prototyp · <button class="report" data-act="reset">zacznij od zera</button></div>`;
+  $('panel').innerHTML = h;
+}
+
+function renderPanel(){
+  ({fab:renderFab, poj:renderPoj, prz:renderPrz, lis:renderLis})[tab]();
+}
+function refreshPanel(){
+  if (tab === 'fab') refreshFab();
+  if (tab === 'poj') refreshPoj();
+}
+
+/* --- akcje w panelu --- */
+$('panel').addEventListener('click', e => {
+  const g = e.target.closest('[data-gen]');
+  if (g){ buyGen(g.dataset.gen); return; }
+  const c = e.target.closest('[data-card]');
+  if (c){ openCard(CARD[c.dataset.card]); return; }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'review') review();
+  if (act === 'probny') probny();
+  if (act === 'export') exportSave();
+  if (act === 'import') importSave();
+  if (act === 'fb'){
+    const t = $('fbText').value.trim(); if (!t) return;
+    S.reports.push({at:Date.now(), text:t, stage:sceneK, cards:ownedCount()}); save();
+    toast('Dzięki! Zapisane. Każda uwaga coś zmienia.'); renderLis();
+  }
+  if (act === 'showreports') openSheet(`<button class="close" data-close>×</button><h2>Zapisane uwagi</h2>` +
+    S.reports.map(r => `<div class="box" style="font-size:16px">${new Date(r.at).toLocaleString('pl-PL')}${r.q?' · zadanie '+esc(r.q):''}<br>${esc(r.text)}</div>`).join(''));
+  if (act === 'reset'){
+    openSheet(`<h2>Na pewno od zera?</h2><div class="hint">Stracisz całą wiedzę, maszyny i pojęcia w tej przeglądarce.</div>
+      <button class="btn" data-sheet="doreset">Tak, od zera</button> <button class="btn sec" data-close>Nie</button>`);
+  }
+});
+
+function buyGen(id){
+  const g = GENS.find(x => x.id === id), cost = genCost(g);
+  if (S.wiedza < cost) return;
+  S.wiedza -= cost; S.gens[id]++;
+  renderScene(); renderFab(); checkMsgs(); save();
+}
+
+/* ---------- pytania ---------- */
+let modalOpen = false;
+function openSheet(html){ $('sheet').innerHTML = html; $('modal').classList.add('open'); modalOpen = true; $('sheet').scrollTop = 0; }
+function closeSheet(){ $('modal').classList.remove('open'); modalOpen = false; }
+$('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal' && !qLock) closeSheet();
+  if (e.target.closest('[data-close]')) closeSheet();
+  const s = e.target.closest('[data-sheet]');
+  if (s && s.dataset.sheet === 'doreset'){ Store.wipe(); S = fresh(); sceneK = -1; sliders = null; closeSheet(); boot(); }
+});
+let qLock = false;
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* opts: {title, concept, onResult(ok), cooldown, nextLabel, noClose} */
+function ask(q, opts){
+  const correct = q.o[0];
+  const order = shuffle(q.o);
+  qLock = !!opts.noClose;
+  openSheet(`${opts.noClose?'':'<button class="close" data-close>×</button>'}
+    <h2>${opts.title}</h2>
+    ${opts.concept ? `<div class="concept">${esc(opts.concept)}</div>` : ''}
+    <div class="q">${esc(q.q)}</div>
+    <div id="opts">${order.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <div id="after"></div>
+    <button class="report" id="rep">To zadanie ma błąd? Zgłoś</button>`);
+  $('rep').onclick = () => {
+    S.reports.push({at:Date.now(), q:q.id, text:'Zgłoszony błąd w zadaniu: ' + q.q}); save();
+    $('rep').textContent = 'Zgłoszone. Dzięki!'; $('rep').disabled = true;
+  };
+  $('opts').onclick = e => {
+    const b = e.target.closest('.opt'); if (!b || $('opts').dataset.done) return;
+    $('opts').dataset.done = 1;
+    const ok = order[+b.dataset.i] === correct;
+    document.querySelectorAll('.opt').forEach((x, i) => { if (order[i] === correct) x.classList.add('ok'); });
+    if (!ok) b.classList.add('bad');
+    const res = opts.onResult(ok) || {};
+    $('after').innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? (res.msg || 'Dobrze!') : 'Nie tym razem.'} ${esc(q.w || '')}</div>
+      <button class="btn wide" id="nx">${res.next || 'Dalej'}</button>`;
+    $('nx').onclick = () => { qLock = false; (res.then || closeSheet)(); };
+  };
+}
+
+const cooldown = {};
+function openCard(c){
+  if (cooldown[c.id] && Date.now() < cooldown[c.id]){
+    const s = Math.ceil((cooldown[c.id] - Date.now()) / 1000);
+    toast(`Przeczytaj jeszcze raz wyjaśnienie i spróbuj za ${s} s.`); return;
+  }
+  const can = S.wiedza >= c.cost;
+  if (!can){
+    openSheet(`<button class="close" data-close>×</button><h2><span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}</h2>
+      <div class="concept">${esc(c.x)}</div>
+      <div class="hint">Brakuje ci ${fmt(c.cost - S.wiedza)} wiedzy. Ale przeczytać możesz już teraz – za darmo.</div>
+      <button class="btn sec wide" data-close>Wracam do klikania</button>`);
+    return;
+  }
+  ask(c, {title:`<span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}`, concept:c.x,
+    onResult: ok => {
+      if (ok){
+        if (S.wiedza < c.cost) return {msg:'Dobrze! Ale w międzyczasie zabrakło wiedzy.'};
+        S.wiedza -= c.cost; S.cards[c.id] = {at:Date.now()};
+        save(); checkMsgs();
+        return {msg:`Twoje! ${effText(c)}.`, then:() => { closeSheet(); renderPanel(); }};
+      }
+      cooldown[c.id] = Date.now() + 10000;
+      return {next:'Okej', then:() => { closeSheet(); }};
+    }});
+}
+
+function review(){
+  const mine = Object.keys(S.cards); if (!mine.length) return;
+  mine.sort((a, b) => S.cards[a].at - S.cards[b].at);
+  const c = CARD[mine[Math.random() * Math.min(3, mine.length) | 0]];
+  ask(c, {title:'Powtórka: ' + esc(c.t), onResult: ok => {
+    if (ok){ S.cards[c.id].at = Date.now(); save(); return {msg:'Naoliwione!', then:() => { closeSheet(); renderPanel(); }}; }
+    return {msg:'', next:'Okej', then:() => { openSheet(`<button class="close" data-close>×</button><h2>${esc(c.t)}</h2><div class="concept">${esc(c.x)}</div><button class="btn wide" data-close>Jasne</button>`); }};
+  }});
+}
+
+/* ---------- złoty arkusz ---------- */
+let goldNext = Date.now() + 45000, goldTimer = null, recentQ = [];
+function goldPool(){
+  const pool = EXTRA_Q.concat(CARDS.filter(c => owned(c.id)));
+  const p = pool.filter(q => !recentQ.includes(q.id));
+  return p.length ? p : pool;
+}
+function spawnGold(){
+  const g = $('golden');
+  const fromLeft = Math.random() < 0.5;
+  const y0 = 80 + Math.random() * (innerHeight * 0.45);
+  const dur = 12000, t0 = performance.now();
+  g.style.display = 'block';
+  function step(t){
+    const p = (t - t0) / dur;
+    if (p >= 1 || g.style.display === 'none'){ g.style.display = 'none'; return; }
+    const x = fromLeft ? -70 + p * (innerWidth + 140) : innerWidth + 70 - p * (innerWidth + 140);
+    g.style.left = x + 'px';
+    g.style.top = (y0 + Math.sin(p * Math.PI * 3) * 40) + 'px';
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+$('golden').innerHTML = GOLD_SVG;
+$('golden').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  $('golden').style.display = 'none';
+  S.goldSeen++;
+  const pool = goldPool(), q = pool[Math.random() * pool.length | 0];
+  recentQ.push(q.id); if (recentQ.length > 8) recentQ.shift();
+  ask(q, {title:'Złoty arkusz', onResult: ok => {
+    if (ok){
+      S.goldHit++;
+      S.buffUntil = Math.max(Date.now(), S.buffUntil) + 77000;
+      save();
+      return {msg:'Przeciek zadziałał: ×7 przez 77 sekund!'};
+    }
+    return {next:'Następnym razem'};
+  }});
+  checkMsgs();
+});
+
+/* ---------- próbny egzamin (prestiż) ---------- */
+function probny(){
+  const pick = s => shuffle(EXTRA_Q.filter(q => q.s === s).concat(CARDS.filter(c => c.s === s && owned(c.id)))).slice(0, 3);
+  const qs = shuffle([...pick('mat'), ...pick('pol'), ...pick('ang')]);
+  let i = 0, score = 0;
+  openSheet(`<button class="close" data-close>×</button><h2>Próbny egzamin</h2>
+    <div class="concept">${qs.length} pytań: matma, polski, angielski. Po każdym zobaczysz, czy dobrze. Na końcu zdecydujesz, czy zaczynasz nowy rocznik z bonusem.</div>
+    <button class="btn wide" id="go">Zaczynam</button>`);
+  $('go').onclick = next;
+  function next(){
+    if (i >= qs.length) return finish();
+    const q = qs[i++];
+    ask(q, {title:`Próbny egzamin · ${i}/${qs.length}`, noClose:true, onResult: ok => { if (ok) score++; return {then: next}; }});
+  }
+  function finish(){
+    const gain = (score / qs.length) * 0.5 * Math.max(1, Math.log10(S.total / 1e5));
+    const pct = Math.round(score / qs.length * 100);
+    openSheet(`<h2>Wynik: ${pct}%</h2>
+      <div class="concept">Jeśli zaczniesz nowy rocznik, dostaniesz stały bonus <b style="font-weight:normal;font-size:22px">+${Math.round(gain*100)}%</b> do całej produkcji. Wiedza i maszyny wrócą do zera. Twoje ${ownedCount()} pojęć zostaje.</div>
+      <button class="btn wide" id="yes">Nowy rocznik</button><div style="height:8px"></div>
+      <button class="btn sec wide" data-close>Jeszcze nie – zbieram dalej</button>`);
+    $('yes').onclick = () => {
+      S.prestige.runs++; S.prestige.bonus += gain; S.prestige.best = Math.max(S.prestige.best, pct);
+      S.wiedza = 0; S.total = 0; GENS.forEach(g => S.gens[g.id] = 0); S.buffUntil = 0;
+      sceneK = -1; save(); closeSheet(); renderScene(); renderPanel();
+      toast(`Nowy rocznik! Bonus: +${Math.round(S.prestige.bonus*100)}%. Pojęcia zostały z tobą.`);
+    };
+  }
+}
+
+/* ---------- zapis: eksport / import ---------- */
+function exportSave(){
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  openSheet(`<button class="close" data-close>×</button><h2>Kod zapisu</h2><div class="hint">Skopiuj i wklej na innym urządzeniu (Lisek → Wczytaj kod). To tymczasowe rozwiązanie, zanim będą konta.</div>
+    <textarea rows="6" readonly id="code">${code}</textarea><div style="height:8px"></div><button class="btn wide" id="cp">Kopiuj</button>`);
+  $('cp').onclick = async () => {
+    try { await navigator.clipboard.writeText(code); $('cp').textContent = 'Skopiowane!'; }
+    catch(e){ $('code').select(); document.execCommand('copy'); $('cp').textContent = 'Skopiowane!'; }
+  };
+}
+function importSave(){
+  openSheet(`<button class="close" data-close>×</button><h2>Wczytaj kod</h2><div class="hint">Uwaga: obecny postęp w tej przeglądarce zostanie zastąpiony.</div>
+    <textarea rows="6" id="code"></textarea><div style="height:8px"></div><button class="btn wide" id="ld">Wczytaj</button>`);
+  $('ld').onclick = () => {
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob($('code').value.trim()))));
+      if (!d || typeof d.wiedza !== 'number') throw 0;
+      S = Object.assign(fresh(), d); S.gens = Object.assign(fresh().gens, d.gens);
+      save(); sceneK = -1; sliders = null; closeSheet(); boot(); toast('Wczytane!');
+    } catch(e){ toast('Ten kod nie działa. Sprawdź, czy skopiował się cały.'); }
+  };
+}
+
+/* ---------- dymek ---------- */
+let toastT = null;
+function toast(text, anon){
+  const t = $('toast');
+  t.innerHTML = (anon ? ANON_ICON : FOX_ICON) + `<div>${esc(text)}</div>`;
+  t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 7000);
+}
+$('toast').addEventListener('click', () => $('toast').classList.remove('show'));
+
+function checkMsgs(){
+  for (const m of MSGS){
+    if (S.msgs.includes(m.id)) continue;
+    if (m.c()){
+      S.msgs.push(m.id);
+      if (tab !== 'lis') S.unread++;
+      toast(m.text, m.anon);
+      renderNav(); if (tab === 'lis') renderLis();
+      break; // jedna wiadomość naraz
+    }
+  }
+}
+
+/* ---------- klikanie ---------- */
+$('clicker').innerHTML = CLICKER_SVG;
+$('clicker').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const n = clickPower();
+  earn(n); S.clicks++;
+  const b = $('clicker'); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 70);
+  const st = $('stage').getBoundingClientRect();
+  const f = document.createElement('div');
+  f.className = 'float'; f.textContent = '+' + fmt(n);
+  f.style.left = (e.clientX - st.left - 20 + (Math.random()*30-15)) + 'px';
+  f.style.top = (e.clientY - st.top - 30) + 'px';
+  $('stage').appendChild(f); setTimeout(() => f.remove(), 900);
+  updateHeader();
+});
+
+/* ---------- pętla ---------- */
+function updateHeader(){
+  $('wN').textContent = fmt(S.wiedza);
+  $('wS').textContent = fmt(cps());
+  const d = Math.max(0, Math.ceil((EXAM_DATE - Date.now()) / 864e5));
+  $('days').textContent = d;
+  const m = masteryAll();
+  $('mP').textContent = m + '%'; $('mF').style.width = m + '%';
+  const bf = $('buff');
+  if (buffOn()){ bf.style.display = 'block'; bf.textContent = `Przeciek ×7 · ${Math.ceil((S.buffUntil - Date.now())/1000)} s`; }
+  else bf.style.display = 'none';
+}
+function save(){ S.lastSave = Date.now(); Store.save(S); }
+
+let last = performance.now(), acc = 0, sessionStart = Date.now(), breaks = 0;
+function loop(){
+  const now = performance.now();
+  const dt = Math.min(1, (now - last) / 1000); last = now;
+  earn(cps() * dt);
+  acc += dt;
+  if (acc >= 0.25){
+    acc = 0;
+    updateHeader(); refreshPanel();
+  }
+  requestAnimationFrame(loop);
+}
+setInterval(() => {
+  checkMsgs();
+  if (document.visibilityState === 'visible' && !modalOpen && Date.now() > goldNext && $('golden').style.display !== 'block'){
+    spawnGold(); goldNext = Date.now() + (90 + Math.random() * 110) * 1000;
+  }
+  if (Date.now() - sessionStart > BREAK_MS * (breaks + 1)){
+    breaks++;
+    toast('Siedzisz tu już ' + (40 * breaks) + ' minut. Maszyny pracują też wtedy, gdy cię nie ma – serio. Przerwa, woda, rozciągnij się.');
+  }
+}, 1000);
+setInterval(save, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); else last = performance.now(); });
+addEventListener('pagehide', save);
+
+function boot(){
+  renderNav(); renderScene(); renderPanel(); updateHeader();
+}
+
+/* produkcja offline */
+(function offline(){
+  const away = Math.min(OFFLINE_CAP_S, (Date.now() - (S.lastSave || Date.now())) / 1000);
+  const saveBuff = S.buffUntil; S.buffUntil = 0;
+  const gain = baseCps() * (1 + S.prestige.bonus) * away * OFFLINE_RATE;
+  S.buffUntil = saveBuff;
+  boot();
+  if (away > 60 && gain > 0){ earn(gain); setTimeout(() => toast(`Gdy cię nie było, fabryka zrobiła ${fmt(gain)} wiedzy. Nie musisz tu siedzieć non stop.`), 600); }
+  else setTimeout(checkMsgs, 800);
+})();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
