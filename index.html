@@ -41,7 +41,16 @@ header{padding:8px 12px 6px;display:flex;align-items:center;gap:10px;border-bott
 #meter .fill{position:absolute;left:0;top:0;bottom:0;background:var(--fox)}
 #clicker{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(58%,260px);border:none;background:none;padding:0;touch-action:manipulation;z-index:2}
 #clicker svg{width:100%;display:block;transition:transform .06s}
-#clicker.hit svg{transform:scale(.94) rotate(-1deg)}
+#clicker.hit svg{transform:scale(.985)}
+#clicker svg{overflow:visible}
+#pen{transition:transform .08s ease-out}
+#penIn{transform:translateY(-16px);transition:transform .05s ease-in}
+#clicker.hit #penIn{transform:translateY(0)}
+.pbtn{transition:transform .05s}
+#clicker.hit .pbtn{transform:translateY(5px)}
+.mark{animation:ink 3.5s ease-in forwards}
+@keyframes ink{0%,60%{opacity:1}100%{opacity:0}}
+#mute{position:absolute;left:10px;top:40px;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:var(--hand);padding:0 8px;font-size:14px}
 #buff{position:absolute;left:10px;bottom:10px;z-index:3;background:var(--gold);border:2px solid var(--ink);border-radius:var(--hand);padding:0 8px;font-size:16px;display:none}
 .float{position:absolute;pointer-events:none;font-size:22px;color:var(--ink);text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff;animation:up .9s ease-out forwards;z-index:5;white-space:nowrap}
 @keyframes up{to{transform:translateY(-70px);opacity:0}}
@@ -139,6 +148,7 @@ input[type=range]{width:100%;accent-color:var(--fox)}
   <div id="stage">
     <svg id="scene" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"></svg>
     <div id="stageName">Ławka</div>
+    <button id="mute"></button>
     <div id="meter">opanowanie: <span id="mP">0%</span><div class="bar"><div class="fill" id="mF"></div></div></div>
     <button id="clicker" aria-label="Kliknij zeszyt"></button>
     <div id="buff"></div>
@@ -400,7 +410,17 @@ const CLICKER_SVG = `<svg viewBox="0 0 300 215" filter="url(#wob)">
     ${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${40+i*12} 108 L${38+i*12} 200"/><path d="M${164+i*12} 110 L${166+i*12} 200"/>`).join('')}
   </g>
   <g font-family="Patrick Hand" font-size="20" fill="#d6362f"><text x="52" y="150">a²+b²</text><text x="176" y="160">ó / u</text></g>
-  <path d="M232 60 L268 120" stroke="#1a1a1a" stroke-width="10" stroke-linecap="round"/><path d="M232 60 L268 120" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>
+  <g id="marks" stroke="#1d3fbf" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+  <g id="pen" style="transform:translate(205px,132px) rotate(30deg)">
+    <g id="penIn" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0 L-5 -14 L5 -14 Z" fill="#d9d9d9"/>
+      <rect x="-8" y="-40" width="16" height="27" rx="3" fill="#1d3fbf"/>
+      <rect x="-8" y="-112" width="16" height="73" rx="4" fill="#fff"/>
+      <path d="M0 -106 V-42" stroke="#1d3fbf" stroke-width="3"/>
+      <path d="M8 -104 h5 v42 h-5" fill="#fff"/>
+      <rect class="pbtn" x="-5" y="-126" width="10" height="15" rx="3" fill="#d6362f"/>
+    </g>
+  </g>
 </svg>`;
 
 const GEN_ICON = {
@@ -826,11 +846,49 @@ function checkMsgs(){
 
 /* ---------- klikanie ---------- */
 $('clicker').innerHTML = CLICKER_SVG;
+/* długopis: stuka tam, gdzie dotkniesz zeszytu, i zostawia ślad */
+let marks = 0, actx = null;
+function penTap(e){
+  const svg = $('clicker').querySelector('svg');
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const m = svg.getScreenCTM(); if (!m) return;
+  let {x, y} = pt.matrixTransform(m.inverse());
+  x = Math.max(34, Math.min(266, x)); y = Math.max(118, Math.min(196, y));
+  if (Math.abs(x - 150) < 9) x = x < 150 ? 140 : 160;
+  $('pen').style.transform = `translate(${x}px,${y}px) rotate(30deg)`;
+  const r = Math.random(), ns = 'http://www.w3.org/2000/svg';
+  let el;
+  if (r < 0.45){ el = document.createElementNS(ns, 'path'); el.setAttribute('d', `M${x-6} ${y-2} l4 5 l9 -11`); }
+  else if (r < 0.75){ el = document.createElementNS(ns, 'circle'); el.setAttribute('cx', x); el.setAttribute('cy', y); el.setAttribute('r', 2.2); el.setAttribute('fill', '#1d3fbf'); }
+  else { el = document.createElementNS(ns, 'path'); el.setAttribute('d', `M${x-8} ${y} q4 -5 8 0 t8 0`); }
+  el.setAttribute('class', 'mark');
+  const g = $('marks'); g.appendChild(el);
+  if (g.childNodes.length > 30) g.firstChild.remove();
+  setTimeout(() => el.remove(), 3600);
+}
+function pstryk(){
+  if (S.sound === false) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const len = Math.floor(actx.sampleRate * 0.025);
+    const buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+    const gn = actx.createGain(); gn.gain.value = 0.35;
+    src.connect(hp).connect(gn).connect(actx.destination); src.start();
+  } catch(err){}
+}
+function renderMute(){ $('mute').textContent = S.sound === false ? 'dźwięk: wył.' : 'dźwięk: wł.'; }
+$('mute').addEventListener('click', () => { S.sound = S.sound === false; renderMute(); save(); });
+renderMute();
+
 $('clicker').addEventListener('pointerdown', e => {
   e.preventDefault();
+  penTap(e); pstryk();
   const n = clickPower();
   earn(n); S.clicks++;
-  const b = $('clicker'); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 70);
+  const b = $('clicker'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90);
   const st = $('stage').getBoundingClientRect();
   const f = document.createElement('div');
   f.className = 'float'; f.textContent = '+' + fmt(n);
