@@ -12,7 +12,7 @@ Graczami są dzieci z grupy testowej prowadzonej przez autorkę projektu. Grają
 
 ## Zasady, których się trzymamy
 
-- Dobro i interes dziecka przed zaangażowaniem. Gra ma uczyć, a nie uzależniać: żadnych streaków z karą, odliczania pod presją ani mechanik FOMO. Zła odpowiedź nic nie kosztuje. Maszyny pracują offline (do 8 h, na pół gwizdka), a co 40 minut Lisek proponuje przerwę.
+- Dobro i interes dziecka przed zaangażowaniem. Gra ma uczyć, a nie uzależniać: żadnych streaków z karą, odliczania pod presją ani mechanik FOMO. Zła odpowiedź nic nie kosztuje. Maszyny pracują offline (do 8 h, na pół gwizdka), a co 45 minut Lisek proponuje przerwę.
 - Zero danych osobowych: bez imion, nazwisk, maili i adresów IP w bazie. Login to ksywka (podpowiedź, żeby nie wpisywać imienia i nazwiska, oraz przycisk „Wylosuj ksywkę”).
 - Żadna szkoła nie jest „dla gorszych”. Liceum, technikum i branżówkę pokazujemy bez wartościowania. Przekaz: wybieraj świadomie, zamiast trafiać przypadkiem.
 - Ton motywacyjny: „pokaż, nie mów”. Konkretne liczby i konsekwencje zamiast haseł. Narrator jest lojalny wobec gracza i trochę cyniczny wobec systemu, ale nie moralizuje.

@@ -188,7 +188,7 @@ input[type=range]{width:100%;accent-color:var(--fox)}
 
 const EXAM_DATE = new Date(2027, 4, 10, 9, 0, 0); // 10 maja 2027, polski
 const FRESH_MS = 20 * 3600 * 1000;               // po tylu godzinach pojęcie „rdzewieje”
-const BREAK_MS = 40 * 60 * 1000;                 // przypomnienie o przerwie
+const BREAK_MS = 45 * 60 * 1000;                 // przypomnienie o przerwie
 const OFFLINE_CAP_S = 8 * 3600;                  // maks. 8 h produkcji offline
 const OFFLINE_RATE = 0.5;                        // offline maszyny pracują na pół gwizdka
 const PROBNY_AT = 1e6;
@@ -885,7 +885,7 @@ setInterval(() => {
   }
   if (Date.now() - sessionStart > BREAK_MS * (breaks + 1)){
     breaks++;
-    toast('Siedzisz tu już ' + (40 * breaks) + ' minut. Maszyny pracują też wtedy, gdy cię nie ma – serio. Przerwa, woda, rozciągnij się.');
+    toast('Siedzisz tu już ' + (BREAK_MS / 60000 * breaks) + ' minut. Maszyny pracują też wtedy, gdy cię nie ma – serio. Przerwa, woda, rozciągnij się.');
   }
 }, 1000);
 setInterval(save, 5000);
