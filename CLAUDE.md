@@ -50,7 +50,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Zapis lokalny w `localStorage` (`gra101_v1`). Gra działa bez konta i bez internetu.
 - Konta: Supabase (projekt `tfzuljxjyicfypmbjbel`, region UE). W kodzie jest tylko publiczny klucz anon. Kluczy `service_role`/secret nigdy nie wpisujemy do kodu ani do czatu.
 - Gra nie ma dostępu do tabel. Rozmawia z bazą wyłącznie przez funkcje RPC (security definer): `register`, `sign_in`, `save_game`, `load_game`, `logout`, `send_feedback`. Tabele: `groups`, `players`, `sessions`, `feedback`.
-- Konto: kod grupy (tylko przy zakładaniu) + login + hasło (min. 6 znaków, bcrypt). Formularze z `autocomplete`, żeby przeglądarka zapamiętała hasło. 10 złych haseł = 5 min przerwy. Reset hasła robi dorosły w SQL (`supabase/admin.sql`).
+- Konto: kod grupy (tylko przy zakładaniu; link `…/Gra-101/?kod=LIS-4827` wpisuje go sam) + login + hasło (min. 6 znaków, bcrypt). Formularze z `autocomplete`, żeby przeglądarka zapamiętała hasło. 10 złych haseł = 5 min przerwy. Reset hasła robi dorosły w SQL (`supabase/admin.sql`).
 - Synchronizacja co 30 s i przy wyjściu z gry. Wygrywa zapis z większym `allTime` – postęp nigdy się nie cofa.
 - Uwagi „co nie gra?” i zgłoszenia błędnych zadań trafiają do tabeli `feedback` (gdy brak sieci – czekają w telefonie).
 - SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.

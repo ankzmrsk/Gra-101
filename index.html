@@ -899,11 +899,20 @@ function boot(){
 
 /* =========================================================
    KONTA (Supabase). Gra działa też bez konta i bez internetu.
-   Kod grupy + wybór siebie z listy + hasło z 4 obrazków.
+   Kod grupy (tylko przy zakładaniu) + login + hasło.
+   Link z ?kod=LIS-1234 sam wpisuje kod grupy.
    ========================================================= */
 const SB_URL = 'https://tfzuljxjyicfypmbjbel.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmenVsanhqeWljZnlwbWJqYmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTI4MDIsImV4cCI6MjExMjQyODgwMn0.5d3tcefY5V-epuhX61zeJdebklto3a5YvWfG6cqdfQM'; // klucz publiczny (anon)
 const ACC_KEY = 'gra101_acc';
+const KOD_KEY = 'gra101_kod';
+try {
+  const kodZLinku = new URLSearchParams(location.search).get('kod');
+  if (kodZLinku){
+    localStorage.setItem(KOD_KEY, kodZLinku.trim().toUpperCase());
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+} catch(e){}
 let ACC = (() => { try { return JSON.parse(localStorage.getItem(ACC_KEY)); } catch(e){ return null; } })();
 let lastSync = 0, syncErr = false, dirty = true;
 function setAcc(a){ ACC = a; if (a) localStorage.setItem(ACC_KEY, JSON.stringify(a)); else localStorage.removeItem(ACC_KEY); }
@@ -1019,7 +1028,7 @@ function registerForm(err, keep){
   keep = keep || {};
   openSheet(`<button class="close" data-close>×</button><h2>Nowe konto</h2>
     <form id="rf" autocomplete="on">
-      <label>Kod grupy <span class="hint">(dostajesz go razem z linkiem do gry)</span><input type="text" id="rg" autocomplete="off" autocapitalize="characters" spellcheck="false" required value="${esc(keep.g || '')}" placeholder="np. LIS-1234"></label>
+      <label>Kod grupy <span class="hint">(dostajesz go razem z linkiem do gry)</span><input type="text" id="rg" autocomplete="off" autocapitalize="characters" spellcheck="false" required value="${esc(keep.g || localStorage.getItem(KOD_KEY) || '')}" placeholder="np. LIS-1234"></label>
       <label>Login <span class="hint">– wymyśl ksywkę, nie wpisuj imienia i nazwiska</span>
         <input type="text" name="username" id="ru" autocomplete="username" autocapitalize="off" spellcheck="false" required minlength="3" maxlength="24" value="${esc(keep.u || '')}"></label>
       <button class="btn sec" type="button" id="rrand">Wylosuj ksywkę</button>
