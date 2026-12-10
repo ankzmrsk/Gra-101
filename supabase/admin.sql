@@ -21,3 +21,8 @@ insert into public.groups(code, name) values ('SOWA-1590', 'Druga grupa');
 
 -- 5. Usunięcie konta (razem z postępem)
 delete from public.players where lower(login) = lower('KosmicznyJeż47');
+
+-- 6. Werdykty ze sprawdzarki zadań (sprawdzarka.html): ostatni werdykt dla każdego zadania
+select distinct on (meta->>'id') meta->>'id' as zadanie, meta->>'verdict' as werdykt, text, created_at
+from public.feedback where meta->>'review' = 'true'
+order by meta->>'id', created_at desc;

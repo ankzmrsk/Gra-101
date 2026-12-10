@@ -40,6 +40,9 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 
 - Jeden plik `index.html` (vanilla JS, bez bundlera), hosting GitHub Pages: https://ankzmrsk.github.io/Gra-101/
 - `manifest.webmanifest`, `sw.js` (najpierw sieć, bez sieci – kopia), ikony `icon-192.png` i `icon-512.png` – gra może być „aplikacją” na ekranie głównym.
+- Treści (pojęcia i zadania) są w `tresci.js`, wspólnym dla gry i dla `sprawdzarka.html`. Identyfikatory wynikają z kolejności (`mat1`…, `pol1`…, `ang1`…, `x0`…) i są zapisane w postępach graczy: nowe zadania tylko dopisuj na końcu, błędne poprawiaj w miejscu, nie usuwaj.
+- Ograniczenie: gra używa dokładnie 12 pojęć na przedmiot (36 miejsc na ulepszenia: 4 dla kliknięcia + 4 na każdą z 8 maszyn). Dodatkowe pojęcia zostaną pominięte, dopóki nie przebudujemy systemu ulepszeń. Luźne zadania (`EXTRA`, złote arkusze i próbny egzamin) można dopisywać bez ograniczeń.
+- `sprawdzarka.html` (nielinkowana z gry): lista wszystkich zadań z poprawną odpowiedzią i przyciskami OK / Błąd. Postęp w przeglądarce, werdykty w tabeli `feedback` (`meta.review = true`; zapytanie nr 6 w `supabase/admin.sql`). Autorka ma mało czasu – sprawdzanie ma być jak najszybsze.
 - Zapis lokalny w `localStorage` (`gra101_v1`). Gra działa bez konta i bez internetu.
 - Konta: Supabase (projekt `tfzuljxjyicfypmbjbel`, region UE). W kodzie jest tylko publiczny klucz anon. Kluczy `service_role`/secret nigdy nie wpisujemy do kodu ani do czatu.
 - Gra nie ma dostępu do tabel. Rozmawia z bazą wyłącznie przez funkcje RPC (security definer): `register`, `sign_in`, `save_game`, `load_game`, `logout`, `send_feedback`. Tabele: `groups`, `players`, `sessions`, `feedback`.
@@ -64,7 +67,8 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 
 - Wypracowanie: pokazać, za co egzaminator daje punkty – konkretne elementy, które muszą się w nim znaleźć.
 - Finał „101%”: co się dzieje po 100% opanowania.
-- Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka.
+- Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka w sprawdzarce. Cel przed szerszym startem: kilkaset zadań na przedmiot.
+- Szerszy start (cel: gracze spoza grupy testowej): otwarta rejestracja (kod grupy opcjonalny), polityka prywatności i regulamin (administrator danych!), własna domena, potem Google Play (Trusted Web Activity). Kanały: polecenia od dzieci, doradcy zawodowi (doradztwo zawodowe jest obowiązkowe w 7. i 8. klasie), nauczyciele, grupy rodziców, krótkie filmiki. Okno na promocję: styczeń–kwiecień 2027.
 - Czcionka na własnym serwerze zamiast Google Fonts (bez łączenia telefonów dzieci z Google).
 - Balans ekonomii – ustawiony na wyczucie, do poprawy po uwagach dzieci.
 - Przejrzeć nazwy i opisy pod kątem szkolnego żargonu.

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>101% – sprawdzarka zadań</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--ink:#1a1a1a;--paper:#fdf6e3;--red:#d6362f;--green:#2e8b57;--blue:#3a7bd5;--fox:#f28c28;--hand:255px 12px 225px 12px/12px 225px 12px 255px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:19px;line-height:1.3;color:var(--ink);background:var(--paper)}
+main{max-width:640px;margin:0 auto;padding:12px 12px 60px}
+h1{font-size:28px;font-weight:normal;margin:6px 0}
+.bar{position:sticky;top:0;background:var(--paper);padding:8px 0;border-bottom:3px solid var(--ink);z-index:2}
+.prog{height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;margin:4px 0 8px}
+.prog div{height:100%;background:var(--green)}
+.filters button{font:inherit;font-size:16px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 10px;margin:2px 2px 2px 0}
+.filters button.on{background:var(--fox)}
+.item{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;margin:14px 0}
+.item.ok{opacity:.55}
+.item.bad{border-color:var(--red)}
+.tag{display:inline-block;font-size:14px;color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 6px;margin-right:6px}
+.t-mat{background:var(--blue)} .t-pol{background:var(--red)} .t-ang{background:var(--green)}
+.meta{font-size:15px;opacity:.7}
+.concept{font-size:17px;border-left:4px solid #bbb;padding:2px 8px;margin:6px 0}
+.q{font-size:21px;margin:8px 0 4px}
+ul{margin:4px 0;padding-left:0;list-style:none}
+li{padding:2px 0}
+li.c{color:var(--green)}
+li.c::before{content:'✓ '}
+li.w::before{content:'· ';opacity:.5}
+.why{font-size:17px;opacity:.85;margin:4px 0 8px}
+.btns button{font:inherit;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:2px 2px 0 var(--ink);padding:4px 16px;margin-right:6px;background:#fff}
+.btns .yes{background:#c9f2d6} .btns .no{background:#ffd0cc}
+textarea{font:inherit;width:100%;border:2px solid var(--ink);border-radius:8px;padding:4px 8px;margin:6px 0}
+.verdict{font-size:16px;margin-top:4px}
+.hint{font-size:16px;opacity:.75}
+</style>
+</head>
+<body>
+<main>
+  <div class="bar">
+    <h1>Sprawdzarka zadań</h1>
+    <div id="stat"></div>
+    <div class="prog"><div id="pf"></div></div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <p class="hint">Każde zadanie z gry, z zaznaczoną poprawną odpowiedzią. Stuknij „OK”, jeśli wszystko się zgadza, albo „Błąd” i napisz, co poprawić. To, co przejrzysz, zapamiętuje się w tej przeglądarce, a werdykty trafiają do bazy (tabela feedback).</p>
+  <div id="list"></div>
+</main>
+<script src="tresci.js"></script>
+<script>
+'use strict';
+const SB_URL = 'https://tfzuljxjyicfypmbjbel.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmenVsanhqeWljZnlwbWJqYmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTI4MDIsImV4cCI6MjExMjQyODgwMn0.5d3tcefY5V-epuhX61zeJdebklto3a5YvWfG6cqdfQM';
+const SUBJ = {mat:'Matma', pol:'Polski', ang:'Angielski'};
+const KEY = 'gra101_review';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// te same identyfikatory co w grze: mat1…, pol1…, ang1…, x0…
+const ITEMS = [];
+for (const s of ['mat','pol','ang']) CARDS_RAW[s].forEach((c, i) => ITEMS.push(Object.assign({id:s + (i + 1), s, kind:'pojęcie'}, c)));
+EXTRA.forEach((e, i) => ITEMS.push(Object.assign({id:'x' + i, kind:'złoty arkusz'}, e)));
+
+let R = {}; try { R = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
+let filter = 'todo', subj = 'all';
+const acc = (() => { try { return JSON.parse(localStorage.getItem('gra101_acc')); } catch(e){ return null; } })();
+
+async function send(id, verdict, note){
+  const it = ITEMS.find(x => x.id === id);
+  const text = verdict === 'ok' ? `Sprawdzarka: OK (${id})` : `Sprawdzarka: BŁĄD (${id}) – ${note || 'bez komentarza'} – pytanie: ${it.q}`;
+  try {
+    await fetch(`${SB_URL}/rest/v1/rpc/send_feedback`, {method:'POST',
+      headers:{apikey:SB_KEY, Authorization:'Bearer ' + SB_KEY, 'Content-Type':'application/json'},
+      body:JSON.stringify({p_token:acc ? acc.token : null, p_text:text.slice(0, 1000), p_meta:{review:true, id, verdict}})});
+    R[id].sent = true; store();
+  } catch(e){}
+}
+function store(){ localStorage.setItem(KEY, JSON.stringify(R)); }
+function verdict(id, v, note){
+  R[id] = {v, note:note || '', at:Date.now(), sent:false}; store(); send(id, v, note); render();
+}
+
+function render(){
+  const done = ITEMS.filter(i => R[i.id]).length, bad = ITEMS.filter(i => R[i.id] && R[i.id].v === 'bad').length;
+  document.getElementById('stat').textContent = `Sprawdzone: ${done} z ${ITEMS.length} · błędy: ${bad}`;
+  document.getElementById('pf').style.width = (done / ITEMS.length * 100) + '%';
+  const F = [['todo','Do sprawdzenia'],['bad','Błędy'],['all','Wszystkie']], S = [['all','Wszystkie przedmioty'],['mat','Matma'],['pol','Polski'],['ang','Angielski']];
+  document.getElementById('filters').innerHTML =
+    F.map(([k,l]) => `<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('') + '<br>' +
+    S.map(([k,l]) => `<button data-s="${k}" class="${subj===k?'on':''}">${l}</button>`).join('');
+  const list = ITEMS.filter(i => (subj === 'all' || i.s === subj) &&
+    (filter === 'all' || (filter === 'todo' && !R[i.id]) || (filter === 'bad' && R[i.id] && R[i.id].v === 'bad')));
+  document.getElementById('list').innerHTML = list.length ? list.map(i => {
+    const r = R[i.id];
+    return `<div class="item ${r ? r.v : ''}" data-id="${i.id}">
+      <div><span class="tag t-${i.s}">${SUBJ[i.s]}</span><span class="meta">${i.kind} · ${i.id}</span></div>
+      ${i.t ? `<div style="font-size:21px;margin-top:4px">${esc(i.t)}</div><div class="concept">${esc(i.x)}</div>` : ''}
+      <div class="q">${esc(i.q)}</div>
+      <ul>${i.o.map((o, k) => `<li class="${k === 0 ? 'c' : 'w'}">${esc(o)}</li>`).join('')}</ul>
+      <div class="why">Wyjaśnienie po odpowiedzi: ${esc(i.w || '–')}</div>
+      ${r ? `<div class="verdict">${r.v === 'ok' ? '✓ OK' : '✗ Błąd: ' + esc(r.note || '')} · <button class="link" data-undo="${i.id}" style="font:inherit;font-size:15px;background:none;border:none;text-decoration:underline">zmień</button></div>` :
+      `<div class="btns"><button class="yes" data-ok="${i.id}">OK</button><button class="no" data-bad="${i.id}">Błąd</button></div><div data-note="${i.id}"></div>`}
+    </div>`;
+  }).join('') : '<p class="hint">Nic tu nie ma. ' + (filter === 'todo' ? 'Wszystko sprawdzone!' : '') + '</p>';
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.f){ filter = t.dataset.f; render(); }
+  if (t.dataset.s){ subj = t.dataset.s; render(); }
+  if (t.dataset.ok) verdict(t.dataset.ok, 'ok');
+  if (t.dataset.undo){ delete R[t.dataset.undo]; store(); render(); }
+  if (t.dataset.bad){
+    const box = document.querySelector(`[data-note="${t.dataset.bad}"]`);
+    box.innerHTML = `<textarea rows="2" placeholder="Co jest nie tak? Jak powinno być?"></textarea><div class="btns"><button class="no" data-send="${t.dataset.bad}">Zapisz błąd</button></div>`;
+    box.querySelector('textarea').focus();
+  }
+  if (t.dataset.send){
+    const note = document.querySelector(`[data-note="${t.dataset.send}"] textarea`).value.trim();
+    verdict(t.dataset.send, 'bad', note);
+  }
+});
+// dosyłanie werdyktów, których nie udało się wysłać
+Object.entries(R).filter(([, r]) => !r.sent).forEach(([id, r]) => send(id, r.v, r.note));
+render();
+</script>
+</body>
+</html>
