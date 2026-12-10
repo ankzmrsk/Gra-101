@@ -5,19 +5,19 @@
 select created_at, nick, text, meta from public.feedback order by created_at desc limit 100;
 
 -- 2. Gracze w grupie i ich postęp
-select nick, round(all_time) as wiedza_lacznie,
+select login, round(all_time) as wiedza_lacznie,
        jsonb_array_length(coalesce(save->'msgs', '[]')) as wiadomosci,
        (select count(*) from jsonb_object_keys(coalesce(save->'cards', '{}'))) as pojecia,
        updated_at as ostatni_zapis
 from public.players where group_code = 'LIS-4827' order by updated_at desc;
 
--- 3. Dziecko zapomniało obrazków: reset (przy następnym logowaniu ustawi nowe)
---    Wpisz dokładny pseudonim i kod grupy.
-update public.players set pic_hash = null, fails = 0, locked_until = null
-where group_code = 'LIS-4827' and nick = 'Kosmiczny Jeż 7';
+-- 3. Dziecko zapomniało hasła: reset. Przy następnym logowaniu
+--    hasło, które wpisze, stanie się jego nowym hasłem. Wpisz login dziecka.
+update public.players set pass_hash = null, fails = 0, locked_until = null
+where lower(login) = lower('KosmicznyJeż47');
 
 -- 4. Nowa grupa (np. druga klasa)
 insert into public.groups(code, name) values ('SOWA-1590', 'Druga grupa');
 
 -- 5. Usunięcie konta (razem z postępem)
-delete from public.players where group_code = 'LIS-4827' and nick = 'Kosmiczny Jeż 7';
+delete from public.players where lower(login) = lower('KosmicznyJeż47');

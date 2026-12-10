@@ -132,7 +132,7 @@ nav svg{width:28px;height:28px;display:block;margin:0 auto 1px}
 .msg .fr{font-size:15px;opacity:.65}
 .anon .bd{background:#222;color:#f4f4f4}
 label{display:block;margin:6px 0}
-select,input[type=text],textarea{font:inherit;border:3px solid var(--ink);border-radius:8px;padding:4px 8px;background:#fff;width:100%}
+select,input[type=text],input[type=password],textarea{font:inherit;border:3px solid var(--ink);border-radius:8px;padding:4px 8px;background:#fff;width:100%}
 input[type=range]{width:100%;accent-color:var(--fox)}
 .pts{font-size:34px;text-align:center;margin:6px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -616,10 +616,10 @@ function renderLis(){
   }).join('');
   h += `<h2>Twoje konto</h2><div class="box">${ACC ? `
     <div>Grasz jako <b style="font-weight:normal;font-size:21px">${esc(ACC.nick)}</b></div>
-    <div class="hint">Grupa ${esc(ACC.group)}. Postęp zapisuje się na koncie – na innym telefonie wpisz kod grupy, stuknij swój pseudonim i ułóż swoje obrazki.${syncInfo()}</div>
+    <div class="hint">Postęp zapisuje się na koncie. Na innym telefonie po prostu zaloguj się tym samym loginem i hasłem.${syncInfo()}</div>
     <button class="btn sec" data-act="logout">Wyloguj</button>` : `
-    <div class="hint">Bez konta postęp jest tylko w tej przeglądarce. Z kontem nie zginie, nawet gdy zmienisz telefon. Nie podajesz imienia ani maila – tylko kod grupy i swoje obrazki.</div>
-    <button class="btn" data-act="account">Mam kod grupy</button>`}</div>
+    <div class="hint">Bez konta postęp jest tylko w tej przeglądarce. Z kontem nie zginie, nawet gdy zmienisz telefon. Nie podajesz imienia ani maila – tylko login i hasło.</div>
+    <button class="btn" data-act="account">Zaloguj się / załóż konto</button>`}</div>
   <div class="box"><div class="hint" style="margin-top:0">Dodaj grę na ekran główny telefonu. Będzie jak aplikacja i się nie zgubi.</div><button class="btn sec" data-act="install">Dodaj ikonę</button></div>`;
   h += `
   <h2>Co nie gra?</h2><div class="box"><div class="hint">Nudzi? Za trudne? Coś się zepsuło? Zadanie ma błąd? Napisz. Nie podpisuj się imieniem.</div>
@@ -674,10 +674,11 @@ function buyGen(id){
 
 /* ---------- pytania ---------- */
 let modalOpen = false;
-function openSheet(html){ $('sheet').innerHTML = html; $('modal').classList.add('open'); modalOpen = true; $('sheet').scrollTop = 0; }
+let sheetAt = 0;
+function openSheet(html){ $('sheet').innerHTML = html; $('modal').classList.add('open'); modalOpen = true; $('sheet').scrollTop = 0; sheetAt = Date.now(); }
 function closeSheet(){ $('modal').classList.remove('open'); modalOpen = false; }
 $('modal').addEventListener('click', e => {
-  if (e.target.id === 'modal' && !qLock) closeSheet();
+  if (e.target.id === 'modal' && !qLock && Date.now() - sheetAt > 500) closeSheet();
   if (e.target.closest('[data-close]')) closeSheet();
   const s = e.target.closest('[data-sheet]');
   if (s && s.dataset.sheet === 'doreset'){ Store.wipe(); S = fresh(); sceneK = -1; sliders = null; closeSheet(); boot(); }
@@ -776,7 +777,7 @@ function spawnGold(){
   requestAnimationFrame(step);
 }
 $('golden').innerHTML = GOLD_SVG;
-$('golden').addEventListener('pointerdown', e => {
+$('golden').addEventListener('click', e => {
   e.preventDefault();
   $('golden').style.display = 'none';
   S.goldSeen++;
@@ -1043,138 +1044,83 @@ async function flushReports(){
 setInterval(() => syncUp(), 30000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') syncUp(true); });
 
-/* --- obrazki do hasła --- */
-const PICS = [
- ['lisek',   ''],
- ['gwiazda', `<path d="M20 3 L25 15 L38 15 L28 23 L32 36 L20 28 L8 36 L12 23 L2 15 L15 15 Z" fill="#ffd23f"/>`],
- ['słońce',  `<circle cx="20" cy="20" r="8" fill="#ffb627"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4" fill="none"/>`],
- ['księżyc', `<path d="M26 5 A15 15 0 1 0 35 27 A12 12 0 1 1 26 5 Z" fill="#fff3b0"/>`],
- ['serce',   `<path d="M20 35 C4 24 4 10 13 8 C17 7 20 11 20 13 C20 11 23 7 27 8 C36 10 36 24 20 35 Z" fill="#d6362f"/>`],
- ['jabłko',  `<circle cx="20" cy="23" r="13" fill="#2e8b57"/><path d="M20 10 Q21 5 25 4" fill="none"/><path d="M22 9 Q28 4 31 9 Q26 12 22 9 Z" fill="#7ccf6b"/>`],
- ['rakieta', `<path d="M20 3 Q29 12 27 28 L13 28 Q11 12 20 3 Z" fill="#fff"/><circle cx="20" cy="15" r="3.5" fill="#3a7bd5"/><path d="M13 22 L7 32 L13 29 Z M27 22 L33 32 L27 29 Z" fill="#d6362f"/><path d="M16 29 L20 37 L24 29 Z" fill="#f28c28"/>`],
- ['ryba',    `<path d="M5 20 Q16 8 28 20 Q16 32 5 20 Z" fill="#3a7bd5"/><path d="M28 20 L37 12 L37 28 Z" fill="#3a7bd5"/><circle cx="12" cy="18" r="1.8" fill="#1a1a1a"/>`],
- ['drzewo',  `<rect x="17" y="24" width="6" height="13" fill="#8a5a2b"/><circle cx="20" cy="15" r="12" fill="#2e8b57"/>`],
- ['chmura',  `<path d="M9 30 Q2 30 4 23 Q5 17 12 18 Q13 9 22 10 Q30 10 30 18 Q38 18 37 25 Q36 30 30 30 Z" fill="#cfe8ff"/>`],
- ['dom',     `<path d="M5 19 L20 5 L35 19 Z" fill="#d6362f"/><rect x="9" y="19" width="22" height="17" fill="#fff"/><rect x="17" y="26" width="6" height="10" fill="#8a5a2b"/>`],
- ['piłka',   `<circle cx="20" cy="20" r="15" fill="#fff"/><path d="M20 13 L26 17 L24 24 L16 24 L14 17 Z" fill="#1a1a1a"/><path d="M20 5 V13 M26 17 L34 14 M24 24 L28 32 M16 24 L12 32 M14 17 L6 14" fill="none"/>`],
-];
-const picSvg = i => {
-  const inner = i === 0 ? foxHead('transform="translate(0,1) scale(.2)"') : PICS[i][1];
-  return `<svg viewBox="0 0 40 40"><g stroke="#1a1a1a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${inner}</g></svg>`;
-};
-
-/* wybór 4 obrazków po kolei; cb(kod) */
-function pickPics(title, hint, cb, back){
-  const seq = [];
-  const draw = () => {
-    $('slots').innerHTML = [0,1,2,3].map(i => `<div class="slot ${seq[i]!==undefined?'full':''}">${seq[i]!==undefined?picSvg(seq[i]):''}</div>`).join('');
-  };
-  openSheet(`<button class="close" data-close>×</button><h2>${title}</h2><div class="hint">${hint}</div>
-    <div class="slots" id="slots"></div>
-    <div class="pics" id="pics">${PICS.map((p, i) => `<button class="pic" data-p="${i}" aria-label="${p[0]}">${picSvg(i)}</button>`).join('')}</div>
-    <div class="err" id="perr"></div>
-    <button class="btn sec" id="pundo">Cofnij</button> ${back ? '<button class="btn sec" id="pback">Wróć</button>' : ''}`);
-  draw();
-  $('pics').onclick = e => {
-    const b = e.target.closest('[data-p]'); if (!b || seq.length >= 4) return;
-    seq.push(+b.dataset.p); draw();
-    if (seq.length === 4) setTimeout(() => cb(seq.join('-')), 250);
-  };
-  $('pundo').onclick = () => { seq.pop(); draw(); };
-  if (back) $('pback').onclick = back;
-}
-
-/* --- przebieg logowania --- */
-let accGroup = null, accPlayers = [];
-function accountStart(err){
-  S.accAsked = true; save();
-  openSheet(`<button class="close" data-close>×</button><h2>Konto w grze</h2>
-    <div class="concept">Z kontem twój postęp nie zginie, nawet gdy zmienisz telefon. Nie podajesz imienia ani maila.</div>
-    <label>Kod grupy (dostajesz go od osoby, która dała ci link do gry)<input type="text" id="gcode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="np. LIS-1234"></label>
-    <div class="err">${err || ''}</div>
-    <button class="btn wide" id="gnext">Dalej</button><div style="height:10px"></div>
-    <button class="btn sec wide" data-close>Na razie gram bez konta</button>`);
-  $('gnext').onclick = async () => {
-    const code = $('gcode').value.trim(); if (!code) return;
-    $('gnext').disabled = true; $('gnext').textContent = 'Sprawdzam…';
-    try {
-      const r = await rpc('group_players', {p_group:code});
-      if (!r.ok) return accountStart('Nie ma takiej grupy. Sprawdź, czy kod jest przepisany dokładnie.');
-      accGroup = r.group; accPlayers = r.players; choosePlayer();
-    } catch(e){ accountStart('Nie mogę połączyć się z serwerem. Sprawdź internet i spróbuj jeszcze raz.'); }
-  };
-}
-function choosePlayer(){
-  openSheet(`<button class="close" data-close>×</button><h2>Kim jesteś?</h2>
-    <div class="hint">Grupa ${esc(accGroup)}. Stuknij swój pseudonim.</div>
-    ${accPlayers.map((p, i) => `<button class="who" data-w="${i}">${esc(p.nick)}</button>`).join('') || '<div class="hint">Na razie nikogo tu nie ma. Załóż pierwsze konto w grupie.</div>'}
-    <div style="height:6px"></div><button class="btn wide" id="newacc">Nie ma mnie na liście – nowe konto</button>`);
-  $('sheet').querySelectorAll('[data-w]').forEach(b => b.onclick = () => loginAs(accPlayers[+b.dataset.w]));
-  $('newacc').onclick = () => nickBuilder();
-}
-function loginAs(p, err){
-  const isNew = !p.pic;
-  pickPics(isNew ? 'Ustaw nowe obrazki' : 'Twoje obrazki',
-    (err ? `<span class="err">${err}</span><br>` : '') + (isNew ? `Ktoś zresetował twoje hasło. Wybierz po kolei 4 obrazki i zapamiętaj je – to twoje nowe hasło, <b style="font-weight:normal">${esc(p.nick)}</b>.` : `Ułóż po kolei swoje 4 obrazki, <b style="font-weight:normal">${esc(p.nick)}</b>.`),
-    async code => {
-      try {
-        const r = await rpc('login', {p_id:p.id, p_pic:code});
-        if (!r.ok){
-          if (r.err === 'locked') return openSheet(`<button class="close" data-close>×</button><h2>Chwila przerwy</h2><div class="concept">Za dużo prób. Spróbuj za ${Math.ceil(r.wait/60)} min. Jeśli nie pamiętasz obrazków, napisz do osoby, która dała ci kod grupy – ustawi ci nowe.</div><button class="btn wide" data-close>OK</button>`);
-          return loginAs(p, 'To nie te obrazki. ' + (r.left === 0 ? 'Teraz 5 minut przerwy.' : r.left === 1 ? 'Została 1 próba, potem chwila przerwy.' : `Zostały ${r.left} próby, potem chwila przerwy.`));
-        }
-        setAcc({id:r.id, nick:r.nick, group:r.group, token:r.token});
-        const got = adopt(r.save);
-        if (!got) await syncUp();
-        closeSheet(); renderPanel();
-        toast(`Cześć, ${r.nick}! ` + (got ? 'Wczytałem twój postęp z konta.' : 'Twój postęp jest teraz na koncie.'));
-      } catch(e){ loginAs(p, 'Nie mogę połączyć się z serwerem. Spróbuj za chwilę.'); }
-    }, choosePlayer);
-}
+/* --- logowanie: login + hasło (przeglądarka może je zapamiętać) --- */
 const ADJ = ['Kosmiczny','Sprytny','Rudy','Cichy','Szybki','Nocny','Bystry','Złoty','Zielony','Tajny','Wesoły','Dziki','Turbo','Błyskawiczny','Kratkowy','Mądry'];
 const ANI = ['Jeż','Lis','Borsuk','Puchacz','Wilk','Delfin','Pingwin','Smok','Robot','Kot','Żółw','Szop','Kameleon','Bóbr','Rekin','Tygrys'];
-function nickBuilder(err){
-  const opt = (arr, v) => arr.map(x => `<option ${x==v?'selected':''}>${x}</option>`).join('');
-  const nums = Array.from({length:99}, (_, i) => i + 1);
-  const r = a => a[Math.random() * a.length | 0];
-  openSheet(`<button class="close" data-close>×</button><h2>Złóż swój pseudonim</h2>
-    <div class="hint">Wybierz z klocków. Imię i nazwisko zostają tylko dla ciebie.</div>
-    <div class="grid2"><select id="na">${opt(ADJ, r(ADJ))}</select><select id="nb">${opt(ANI, r(ANI))}</select></div>
-    <div style="height:8px"></div><select id="nc">${opt(nums, r(nums))}</select>
-    <div class="nickprev" id="nprev"></div><div class="err" id="nerr">${err || ''}</div>
-    <button class="btn wide" id="nok">Taki chcę</button><div style="height:8px"></div><button class="btn sec wide" id="nback">Wróć</button>`);
-  const nick = () => `${$('na').value} ${$('nb').value} ${$('nc').value}`;
-  const upd = () => {
-    $('nprev').textContent = nick();
-    const taken = accPlayers.some(p => p.nick === nick());
-    $('nerr').textContent = taken ? 'Ten pseudonim jest już zajęty – zmień coś.' : '';
-    $('nok').disabled = taken;
-  };
-  ['na','nb','nc'].forEach(id => $(id).onchange = upd); upd();
-  $('nback').onclick = choosePlayer;
-  $('nok').onclick = () => {
-    const n = nick();
-    pickPics('Wybierz obrazki', `To twoje hasło, <b style="font-weight:normal">${esc(n)}</b>. Wybierz po kolei 4 obrazki, które łatwo zapamiętasz (możesz ułożyć z nich historyjkę).`, first => {
-      pickPics('Jeszcze raz', 'Ułóż te same 4 obrazki w tej samej kolejności.', async second => {
-        if (first !== second) return nickBuilderRetry(n);
-        try {
-          const r = await rpc('create_player', {p_group:accGroup, p_nick:n, p_pic:first, p_save:payload()});
-          if (!r.ok){
-            if (r.err === 'taken') return nickBuilder('Ktoś właśnie zajął ten pseudonim. Wybierz inny.');
-            return nickBuilder('Nie udało się założyć konta (' + r.err + ').');
-          }
-          setAcc({id:r.id, nick:r.nick, group:r.group, token:r.token});
-          lastSync = Date.now();
-          closeSheet(); renderPanel();
-          toast(`Gotowe, ${r.nick}! Postęp zapisuje się na koncie. Zapamiętaj obrazki i kod grupy.`);
-        } catch(e){ nickBuilder('Nie mogę połączyć się z serwerem. Spróbuj za chwilę.'); }
-      }, () => nickBuilder());
-    }, () => nickBuilder());
+const rnd = a => a[Math.random() * a.length | 0];
+const randomLogin = () => rnd(ADJ) + rnd(ANI) + (10 + Math.random() * 90 | 0);
+const showPass = `<label style="font-size:16px"><input type="checkbox" id="showp"> pokaż hasło</label>`;
+function bindShow(){ const c = $('showp'); if (c) c.onchange = () => $('sheet').querySelectorAll('input[name=password]').forEach(i => i.type = c.checked ? 'text' : 'password'); }
+async function finishLogin(r, isNew){
+  setAcc({id:r.id, nick:r.nick, group:r.group, token:r.token});
+  let got = false;
+  if (isNew) lastSync = Date.now();
+  else { got = adopt(r.save); if (!got) await syncUp(); }
+  $('sheet').innerHTML = ''; closeSheet(); renderPanel();
+  toast(isNew ? `Gotowe, ${r.nick}! Postęp zapisuje się na koncie. Pozwól przeglądarce zapamiętać hasło.`
+              : `Cześć, ${r.nick}! ` + (got ? 'Wczytałem twój postęp z konta.' : 'Twój postęp jest teraz na koncie.'));
+}
+function accountStart(err){
+  S.accAsked = true; save();
+  openSheet(`<button class="close" data-close>×</button><h2>Zaloguj się</h2>
+    <form id="lf" autocomplete="on">
+      <label>Login<input type="text" name="username" id="lu" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+      <label>Hasło<input type="password" name="password" id="lp" autocomplete="current-password" required></label>
+      ${showPass}
+      <div class="err">${err || ''}</div>
+      <button class="btn wide" type="submit" id="lgo">Zaloguj</button>
+    </form>
+    <div style="height:14px"></div>
+    <button class="btn sec wide" id="toreg">Nie mam konta – zakładam</button><div style="height:8px"></div>
+    <button class="btn sec wide" data-close>Na razie gram bez konta</button>`);
+  bindShow();
+  $('toreg').onclick = () => registerForm();
+  $('lf').onsubmit = async e => {
+    e.preventDefault();
+    $('lgo').disabled = true; $('lgo').textContent = 'Sprawdzam…';
+    try {
+      const r = await rpc('sign_in', {p_login:$('lu').value.trim(), p_pass:$('lp').value});
+      if (!r.ok){
+        if (r.err === 'locked') return accountStart(`Za dużo prób. Spróbuj za ${Math.ceil(r.wait/60)} min.`);
+        return accountStart('Zły login albo hasło. Nie pamiętasz hasła? Napisz do osoby, która dała ci link do gry – ustawi ci nowe.');
+      }
+      finishLogin(r, false);
+    } catch(err){ accountStart('Nie mogę połączyć się z serwerem. Sprawdź internet i spróbuj jeszcze raz.'); }
   };
 }
-function nickBuilderRetry(n){
-  openSheet(`<button class="close" data-close>×</button><h2>Obrazki się nie zgadzają</h2><div class="concept">Za drugim razem wyszła inna kolejność. Spróbujmy od nowa – wybierz coś, co łatwo zapamiętasz.</div><button class="btn wide" id="again">Od nowa</button>`);
-  $('again').onclick = () => nickBuilder();
+function registerForm(err, keep){
+  keep = keep || {};
+  openSheet(`<button class="close" data-close>×</button><h2>Nowe konto</h2>
+    <form id="rf" autocomplete="on">
+      <label>Kod grupy <span class="hint">(dostajesz go razem z linkiem do gry)</span><input type="text" id="rg" autocomplete="off" autocapitalize="characters" spellcheck="false" required value="${esc(keep.g || '')}" placeholder="np. LIS-1234"></label>
+      <label>Login <span class="hint">– wymyśl ksywkę, nie wpisuj imienia i nazwiska</span>
+        <input type="text" name="username" id="ru" autocomplete="username" autocapitalize="off" spellcheck="false" required minlength="3" maxlength="24" value="${esc(keep.u || '')}"></label>
+      <button class="btn sec" type="button" id="rrand">Wylosuj ksywkę</button>
+      <label>Hasło <span class="hint">(co najmniej 6 znaków)</span><input type="password" name="password" id="rp" autocomplete="new-password" required minlength="6" maxlength="72"></label>
+      ${showPass}
+      <div class="err">${err || ''}</div>
+      <button class="btn wide" type="submit" id="rgo">Załóż konto</button>
+    </form>
+    <div style="height:10px"></div><button class="btn sec wide" id="tolog">Mam już konto</button>`);
+  bindShow();
+  $('rrand').onclick = () => { $('ru').value = randomLogin(); };
+  $('tolog').onclick = () => accountStart();
+  $('rf').onsubmit = async e => {
+    e.preventDefault();
+    const k = {g:$('rg').value.trim(), u:$('ru').value.trim()};
+    if (!/^[A-Za-z0-9ĄĆĘŁŃÓŚŹŻąćęłńóśźż_.-]{3,24}$/.test(k.u)) return registerForm('Login: 3–24 znaki, litery, cyfry, kropka, myślnik albo podkreślnik. Bez spacji.', k);
+    if ($('rp').value.length < 6) return registerForm('Hasło musi mieć co najmniej 6 znaków.', k);
+    $('rgo').disabled = true; $('rgo').textContent = 'Zakładam…';
+    try {
+      const r = await rpc('register', {p_group:k.g, p_login:k.u, p_pass:$('rp').value, p_save:payload()});
+      if (!r.ok){
+        const msg = {group:'Nie ma takiej grupy. Sprawdź kod.', taken:'Ten login jest już zajęty. Wymyśl inny albo wylosuj.',
+                     login:'Login: 3–24 znaki, litery, cyfry, kropka, myślnik albo podkreślnik.', pass:'Hasło musi mieć od 6 do 72 znaków.'}[r.err];
+        return registerForm(msg || 'Nie udało się założyć konta (' + r.err + ').', k);
+      }
+      finishLogin(r, true);
+    } catch(err){ registerForm('Nie mogę połączyć się z serwerem. Spróbuj za chwilę.', k); }
+  };
 }
 async function logout(){
   if (ACC){ try { await rpc('logout', {p_token:ACC.token}); } catch(e){} }

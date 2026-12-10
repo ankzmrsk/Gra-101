@@ -7,7 +7,7 @@ Prototyp: jeden plik `index.html`, bez serwera, postęp zapisuje się w przeglą
 
 ## Konta (Supabase)
 
-1. W Supabase: SQL Editor → wklej `supabase/schema.sql` → Run. Skrypt tworzy tabele, funkcje i grupę testową `LIS-4827`.
+1. W Supabase: SQL Editor → wklej `supabase/schema.sql` → Run, potem tak samo `supabase/002_login_haslo.sql`. Powstają tabele, funkcje i grupa testowa `LIS-4827`.
 2. Przydatne zapytania (uwagi od dzieci, reset obrazków, nowa grupa) są w `supabase/admin.sql`.
 
 Gra nie ma bezpośredniego dostępu do tabel – tylko przez funkcje. W bazie nie ma imion, maili ani adresów IP.
