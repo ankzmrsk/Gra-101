@@ -21,6 +21,10 @@ Graczami są dzieci z grupy testowej prowadzonej przez autorkę projektu. Grają
 - Poprawna polszczyzna: polskie cudzysłowy „…”, półpauza –, przecinek dziesiętny.
 - Szkolny żargon wyjaśniamy (np. „Kółko przedmiotowe” zamiast samego „Kółko”).
 
+## Mapa gry
+
+Wspólna tablica z mapą gry (etapy, fabuła, pętla, dodatki, otwarte pytania): https://claude.ai/artifact/XrPR4cfd4Vkag68haSzprw (artefakt typu Whiteboard, slug `f9d76b0e-055f-47a9-840e-a1dea154d284`). Autorka jest wzrokowcem – zmiany w mechanice i fabule warto na niej odzwierciedlać. Zanim coś zmienisz na tablicy, przeczytaj ją całą: autorka mogła coś dopisać.
+
 ## Wygląd
 
 Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z polską szkołą: zeszyt w kratkę, zielona tablica, czerwony długopis nauczyciela. Klimat retro gier i rysunków jak z Painta. Maskotka: lisek (bo przechytrzamy system). Czcionka Patrick Hand. Wszystkie grafiki są rysowane w SVG w kodzie.
