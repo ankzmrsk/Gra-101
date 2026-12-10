@@ -1,0 +1,71 @@
+# 101% – gra do egzaminu ósmoklasisty
+
+## O co chodzi
+
+Przeglądarkowa gra typu idle/clicker dla ósmoklasistów (13–15 lat), którzy szykują się do egzaminu ósmoklasisty (polski, matematyka, angielski; maj 2027: 10–12 maja). Gracz klika długopisem w zeszyt, buduje „fabrykę wiedzy” od szkolnej ławki do stacji orbitalnej, a po drodze zbiera pojęcia z egzaminu.
+
+Główny motyw: „przechytrzyć system” i zdobyć 101%, choć da się tylko 100%. „Hack” polega na tym, że egzamin jest jawny i przewidywalny: CKE publikuje arkusze, odpowiedzi i zasady oceniania. Fabuła: anonimowy „przeciek” w połowie gry okazuje się stroną cke.gov.pl. 101. procent to coś, czego arkusz nie mierzy (świadomy wybór, co dalej) – finał jeszcze niezrobiony.
+
+Drugi cel, równie ważny: dzieci często nie wiedzą, czym różni się liceum od technikum i branżówki, więc nie czują, po co im wynik. Gra ma pokazać, do czego służą punkty, i sprawić, żeby „chciało im się chcieć”.
+
+Graczami są dzieci z grupy testowej prowadzonej przez autorkę projektu. Grają głównie na telefonach, długo (do maja), i same mówią, co nie gra. Gra jest dla nich, nie dla nauczycieli ani grantodawców.
+
+## Zasady, których się trzymamy
+
+- Dobro i interes dziecka przed zaangażowaniem. Gra ma uczyć, a nie uzależniać: żadnych streaków z karą, odliczania pod presją ani mechanik FOMO. Zła odpowiedź nic nie kosztuje. Maszyny pracują offline (do 8 h, na pół gwizdka), a co 40 minut Lisek proponuje przerwę.
+- Zero danych osobowych: bez imion, nazwisk, maili i adresów IP w bazie. Login to ksywka (podpowiedź, żeby nie wpisywać imienia i nazwiska, oraz przycisk „Wylosuj ksywkę”).
+- Żadna szkoła nie jest „dla gorszych”. Liceum, technikum i branżówkę pokazujemy bez wartościowania. Przekaz: wybieraj świadomie, zamiast trafiać przypadkiem.
+- Ton motywacyjny: „pokaż, nie mów”. Konkretne liczby i konsekwencje zamiast haseł. Narrator jest lojalny wobec gracza i trochę cyniczny wobec systemu, ale nie moralizuje.
+- Nauczyciele: klimat „horyzont jest szerszy, niż widać ze szkolnej ławki”, „nikt nie wie wszystkiego, więc sprawdzamy”. NIE „nauczyciel się nie zna” – dzieci do maja od nich zależą (oceny to połowa punktów rekrutacyjnych).
+- Teksty do dziecka pisane neutralnie płciowo (2. osoba, czas teraźniejszy: „masz”, „zdobywasz”, bez „zrobiłeś/zrobiłaś”).
+- Poprawna polszczyzna: polskie cudzysłowy „…”, półpauza –, przecinek dziesiętny.
+- Szkolny żargon wyjaśniamy (np. „Kółko przedmiotowe” zamiast samego „Kółko”).
+
+## Wygląd
+
+Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z polską szkołą: zeszyt w kratkę, zielona tablica, czerwony długopis nauczyciela. Klimat retro gier i rysunków jak z Painta. Maskotka: lisek (bo przechytrzamy system). Czcionka Patrick Hand. Wszystkie grafiki są rysowane w SVG w kodzie.
+
+## Mechanika (stan obecny)
+
+- Klikanie: długopis stuka tam, gdzie dotkniesz zeszytu, i zostawia ślad (ptaszek, kropka, zawijas). Dźwięk pstryknięcia z wyłącznikiem.
+- 8 maszyn (koszt ×1,15 za sztukę): zeszyt → ściąga/fiszka → kolega z ławki → kółko przedmiotowe → biblioteka → fabryka arkuszy → sieć miejska → stacja orbitalna. Scena zmienia się z postępem.
+- Pojęcia (36, po 12 na przedmiot) = ulepszenia ×2. Kupuje się je wiedzą i jedną poprawną odpowiedzią. Wyjaśnienie można przeczytać za darmo.
+- Złote arkusze: co 1,5–3,5 min przelatuje kartka; dobra odpowiedź daje ×7 na 77 s.
+- Smarowanie maszyn: pojęcie powtórzone w ciągu 20 h daje „nadbieg” (do ×1,5). Rdzewienie nic nie odbiera.
+- Próbny egzamin = prestiż: 9 pytań, wiedza i maszyny się zerują, pojęcia zostają, stały bonus.
+- Zakładka „Przyszłość”: kalkulator punktów rekrutacyjnych (egzamin: polski i matematyka ×0,35, angielski ×0,3; świadectwo: oceny 18/17/14/8/2, czerwony pasek +7, wolontariat +3; konkursy do 18 pkt pominięte) i opis trzech dróg.
+- „Opanowanie” = odsetek kupionych pojęć. To nie jest przewidywany wynik egzaminu i tak go nie nazywamy.
+
+## Technika
+
+- Jeden plik `index.html` (vanilla JS, bez bundlera), hosting GitHub Pages: https://ankzmrsk.github.io/Gra-101/
+- `manifest.webmanifest`, `sw.js` (najpierw sieć, bez sieci – kopia), ikony `icon-192.png` i `icon-512.png` – gra może być „aplikacją” na ekranie głównym.
+- Zapis lokalny w `localStorage` (`gra101_v1`). Gra działa bez konta i bez internetu.
+- Konta: Supabase (projekt `tfzuljxjyicfypmbjbel`, region UE). W kodzie jest tylko publiczny klucz anon. Kluczy `service_role`/secret nigdy nie wpisujemy do kodu ani do czatu.
+- Gra nie ma dostępu do tabel. Rozmawia z bazą wyłącznie przez funkcje RPC (security definer): `register`, `sign_in`, `save_game`, `load_game`, `logout`, `send_feedback`. Tabele: `groups`, `players`, `sessions`, `feedback`.
+- Konto: kod grupy (tylko przy zakładaniu) + login + hasło (min. 6 znaków, bcrypt). Formularze z `autocomplete`, żeby przeglądarka zapamiętała hasło. 10 złych haseł = 5 min przerwy. Reset hasła robi dorosły w SQL (`supabase/admin.sql`).
+- Synchronizacja co 30 s i przy wyjściu z gry. Wygrywa zapis z większym `allTime` – postęp nigdy się nie cofa.
+- Uwagi „co nie gra?” i zgłoszenia błędnych zadań trafiają do tabeli `feedback` (gdy brak sieci – czekają w telefonie).
+- SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.
+
+## Testowanie
+
+- Kontener Claude zwykle NIE ma dostępu do `ankzmrsk.github.io` ani do `*.supabase.co`. Testuj lokalnie: Playwright (emulacja iPhone 13) na `file://…/index.html`, a zapytania do Supabase przekierowuj (`page.route`) na lokalny PostgreSQL 16 z tymi samymi skryptami SQL (schemat `extensions`, role `anon` i `authenticated` trzeba założyć ręcznie).
+- Autorka testuje na telefonie i przysyła zrzuty ekranu. Gdy czegoś nie dało się sprawdzić na prawdziwym Supabase albo prawdziwym telefonie, mów to wprost.
+- Uwaga na dotyk: akcja na `pointerdown`, która otwiera okienko, łapie potem „kliknięcie” w tło i je zamyka (tak było ze złotym arkuszem). Okienka otwieraj na `click`.
+
+## Odrzucone pomysły
+
+- Kod odzyskiwania z kilku słów – dzieci go zgubią.
+- Hasło z 4 obrazków + wybór siebie z listy grupy – nawet autorka zapomniała obrazków. Zastąpione loginem i hasłem.
+- Artefakty claude.ai jako hosting – wymagają konta Claude, którego dzieci nie mają.
+
+## Do zrobienia (plan)
+
+- Wypracowanie: pokazać, za co egzaminator daje punkty – konkretne elementy, które muszą się w nim znaleźć.
+- Finał „101%”: co się dzieje po 100% opanowania.
+- Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka.
+- Czcionka na własnym serwerze zamiast Google Fonts (bez łączenia telefonów dzieci z Google).
+- Balans ekonomii – ustawiony na wyczucie, do poprawy po uwagach dzieci.
+- Przejrzeć nazwy i opisy pod kątem szkolnego żargonu.
+- Ewentualnie realne progi punktowe szkół z miasta gracza.
