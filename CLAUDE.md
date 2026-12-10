@@ -32,8 +32,8 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 ## Mechanika (stan obecny)
 
 - Klikanie: długopis stuka tam, gdzie dotkniesz zeszytu, i zostawia ślad (ptaszek, kropka, zawijas). Dźwięk pstryknięcia z wyłącznikiem.
-- 8 maszyn (koszt ×1,15 za sztukę): zeszyt → ściąga/fiszka → kolega z ławki → kółko przedmiotowe → biblioteka → fabryka arkuszy → sieć miejska → stacja orbitalna. Scena zmienia się z postępem.
-- Pojęcia (36, po 12 na przedmiot) = ulepszenia ×2. Kupuje się je wiedzą i jedną poprawną odpowiedzią. Wyjaśnienie można przeczytać za darmo.
+- 13 maszyn (koszt ×1,15 za sztukę): zeszyt → ściąga/fiszka → kolega z ławki → kółko przedmiotowe → biblioteka → fabryka arkuszy → sieć miejska → kuratorium → centrala CKE → cała Polska → balon stratosferyczny → stacja orbitalna → kosmiczna fabryka. Każda ma swoją scenę i wiadomość Liska. Zapis ma wersję `v:2`: `migrate()` przenosi dawne stacje orbitalne (stara cena 3,3e8) na kuratorium.
+- Pojęcia (56: 19 matma, 19 polski, 18 angielski) = ulepszenia ×2. Kupuje się je wiedzą i jedną poprawną odpowiedzią. Wyjaśnienie można przeczytać za darmo.
 - Złote arkusze: co 1,5–3,5 min przelatuje kartka; dobra odpowiedź daje ×7 na 77 s.
 - Smarowanie maszyn: pojęcie powtórzone w ciągu 20 h daje „nadbieg” (do ×1,5). Rdzewienie nic nie odbiera.
 - Próbny egzamin = prestiż: 9 pytań, wiedza i maszyny się zerują, pojęcia zostają, stały bonus.
@@ -45,7 +45,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Jeden plik `index.html` (vanilla JS, bez bundlera), hosting GitHub Pages: https://ankzmrsk.github.io/Gra-101/
 - `manifest.webmanifest`, `sw.js` (najpierw sieć, bez sieci – kopia), ikony `icon-192.png` i `icon-512.png` – gra może być „aplikacją” na ekranie głównym.
 - Treści (pojęcia i zadania) są w `tresci.js`, wspólnym dla gry i dla `sprawdzarka.html`. Identyfikatory wynikają z kolejności (`mat1`…, `pol1`…, `ang1`…, `x0`…) i są zapisane w postępach graczy: nowe zadania tylko dopisuj na końcu, błędne poprawiaj w miejscu, nie usuwaj. Każde pytanie musi być zrozumiałe samo, bez tytułu pojęcia: w próbnym egzaminie i na złotym arkuszu tytułu nie widać.
-- Ograniczenie: gra używa dokładnie 12 pojęć na przedmiot (36 miejsc na ulepszenia: 4 dla kliknięcia + 4 na każdą z 8 maszyn). Dodatkowe pojęcia zostaną pominięte, dopóki nie przebudujemy systemu ulepszeń. Luźne zadania (`EXTRA`, złote arkusze i próbny egzamin) można dopisywać bez ograniczeń.
+- Miejsca na pojęcia: 4 dla kliknięcia + 4 na każdą maszynę (teraz 56, wszystkie zajęte). Pierwsze 36 ma stałą kolejność (`LEGACY_GENS` – nie ruszać), miejsca nowych maszyn są doklejane po nich. Miejsce bez treści jest pomijane; pojęcie ponad liczbę miejsc się nie pojawi, dopóki nie dojdą nowe maszyny albo inny system ulepszeń. Luźne zadania (`EXTRA`, złote arkusze i próbny egzamin) można dopisywać bez ograniczeń.
 - `sprawdzarka.html` (nielinkowana z gry): lista wszystkich zadań z poprawną odpowiedzią i przyciskami OK / Błąd. Postęp w przeglądarce, werdykty w tabeli `feedback` (`meta.review = true`; zapytanie nr 6 w `supabase/admin.sql`). Autorka ma mało czasu – sprawdzanie ma być jak najszybsze.
 - Zapis lokalny w `localStorage` (`gra101_v1`). Gra działa bez konta i bez internetu.
 - Konta: Supabase (projekt `tfzuljxjyicfypmbjbel`, region UE). W kodzie jest tylko publiczny klucz anon. Kluczy `service_role`/secret nigdy nie wpisujemy do kodu ani do czatu.

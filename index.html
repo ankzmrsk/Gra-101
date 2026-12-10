@@ -202,8 +202,24 @@ const GENS = [
   {id:'biblio',  name:'Biblioteka',      desc:'Ktoś to już kiedyś wyjaśnił.',         base:130000, rate:260,   scene:'Biblioteka'},
   {id:'fabryka', name:'Fabryka arkuszy', desc:'Taśma zadań z każdego działu.',        base:1.4e6,  rate:1400,  scene:'Fabryka arkuszy'},
   {id:'siec',    name:'Sieć miejska',    desc:'Tysiące ósmoklasistów online.',        base:2e7,    rate:7800,  scene:'Miasto'},
-  {id:'orbita',  name:'Stacja orbitalna',desc:'Wiedza w stanie nieważkości.',         base:3.3e8,  rate:44000, scene:'Orbita'},
+  {id:'kurator', name:'Kuratorium oświaty', desc:'Urząd od szkół w województwie. Wie, ile punktów trzeba było w zeszłym roku.', base:3.3e8, rate:44000, scene:'Kuratorium'},
+  {id:'cke',     name:'Centrala CKE',    desc:'Tu powstają arkusze. I lista, za co dokładnie są punkty.', base:4.5e9, rate:3e5, scene:'Centrala CKE'},
+  {id:'polska',  name:'Cała Polska',     desc:'Kilkaset tysięcy ósmoklasistów, jeden egzamin.', base:6e10, rate:2e6, scene:'Polska z lotu ptaka'},
+  {id:'strato',  name:'Balon stratosferyczny', desc:'Z góry widać szkoły w innych miastach.', base:8e11, rate:1.3e7, scene:'Stratosfera'},
+  {id:'orbita',  name:'Stacja orbitalna',desc:'Wiedza w stanie nieważkości.',         base:1.1e13, rate:9e7, scene:'Orbita'},
+  {id:'kosmos',  name:'Kosmiczna fabryka', desc:'Wszystko, co zbudowane, pracuje naraz.', base:1.5e14, rate:6e8, scene:'Kosmiczna fabryka'},
 ];
+/* Pierwsze 8 maszyn (z „kurator” na miejscu dawnej orbity, ta sama cena)
+   ustala kolejność starych 36 pojęć – nie zmieniaj, bo pojęcia graczy
+   zmieniłyby przypisanie. Nowe maszyny dostają pojęcia doklejane na końcu. */
+const LEGACY_GENS = ['zeszyt','fiszki','kolega','kolko','biblio','fabryka','siec','kurator'];
+function migrate(s){
+  if (s && (s.v || 1) < 2){
+    if (s.gens && s.gens.orbita > 0){ s.gens.kurator = (s.gens.kurator || 0) + s.gens.orbita; s.gens.orbita = 0; }
+    s.v = 2;
+  }
+  return s;
+}
 
 /* treści są w tresci.js */
 
@@ -211,17 +227,18 @@ const SUBJ = {mat:'Matma', pol:'Polski', ang:'Angielski'};
 
 /* ---------- budowa pojęć: każde pojęcie to ulepszenie ---------- */
 const CARDS = (() => {
-  const slots = [];
-  [100, 1000, 5e4, 5e6].forEach((c, t) => slots.push({target:'click', tier:t, cost:c}));
-  GENS.forEach(g => [10, 50, 500, 50000].forEach((m, t) =>
-    slots.push({target:g.id, tier:t, cost:g.base * m, req:[1, 5, 25, 50][t]})));
-  slots.sort((a, b) => a.cost - b.cost);
+  const genSlots = gs => gs.flatMap(g => [10, 50, 500, 50000].map((m, t) =>
+    ({target:g.id, tier:t, cost:g.base * m, req:[1, 5, 25, 50][t]})));
+  const byCost = (a, b) => a.cost - b.cost;
+  const old = [100, 1000, 5e4, 5e6].map((c, t) => ({target:'click', tier:t, cost:c}))
+    .concat(genSlots(GENS.filter(g => LEGACY_GENS.includes(g.id)))).sort(byCost);
+  const added = genSlots(GENS.filter(g => !LEGACY_GENS.includes(g.id))).sort(byCost);
   const order = ['mat', 'pol', 'ang'], idx = {mat:0, pol:0, ang:0};
-  return slots.map((sl, i) => {
+  return old.concat(added).map((sl, i) => {
     const s = order[i % 3];
     const c = CARDS_RAW[s][idx[s]++];
-    return Object.assign({id: s + idx[s], s}, c, sl);
-  });
+    return c ? Object.assign({id: s + idx[s], s}, c, sl) : null;   // brak treści = brak pojęcia
+  }).filter(Boolean);
 })();
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const EXTRA_Q = EXTRA.map((e, i) => Object.assign({id:'x' + i}, e));
@@ -250,6 +267,16 @@ const MSGS = [
   text:"Rada od lisa: dodaj grę na ekran główny telefonu (zakładka Lisek → Dodaj ikonę). Będzie jak aplikacja i nie zgubi się w zakładkach przeglądarki."},
  {id:'siec',   from:'Lisek', c:() => S.gens.siec >= 1,
   text:"W tej chwili kilkaset tysięcy ósmoklasistów w całej Polsce szykuje się do tego samego egzaminu. Nie walczysz w pojedynkę."},
+ {id:'kurator', from:'Lisek', c:() => S.gens.kurator >= 1,
+  text:"Kuratorium. Tu widać rzecz, o której mało kto mówi głośno: progi punktowe z poprzednich lat są publiczne. Zwykle publikują je szkoły albo miasta. Zanim zaczniesz się martwić, czy „wystarczy”, sprawdź, ile to w ogóle jest. Zakładka Przyszłość pomoże ci policzyć swoje punkty."},
+ {id:'cke', from:'Lisek', c:() => S.gens.cke >= 1,
+  text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Pusta kratka zawsze daje zero."},
+ {id:'polska', from:'Lisek', c:() => S.gens.polska >= 1,
+  text:"Z lotu ptaka widać coś ważnego: egzamin nie jest „na krzywą”. Jeśli wszyscy napiszą dobrze, wszyscy dostaną dużo punktów. Na egzaminie inni ósmoklasiści to nie konkurencja. Ścigasz się tylko z arkuszem."},
+ {id:'strato', from:'Lisek', c:() => S.gens.strato >= 1,
+  text:"Ze stratosfery widać szkoły w innych miastach. Czasem ta, która uczy tego, co cię naprawdę kręci, jest godzinę autobusem dalej. Albo ma internat. Nie musisz jej wybrać. Warto tylko wiedzieć, że istnieje."},
+ {id:'kosmos', from:'Lisek', c:() => S.gens.kosmos >= 1,
+  text:"Kosmiczna fabryka. Wszystko, co zbudowane, pracuje naraz – od zeszytu w kratkę po orbitę. Z głową jest tak samo: na egzaminie przydaje się każdy mały kawałek, którego się nauczysz. Ostatnia prosta."},
  {id:'orbita', from:'Lisek', c:() => S.gens.orbita >= 1,
   text:"Z orbity widać, że świat jest dużo większy niż twoja szkoła, twoje miasto i ten egzamin. Egzamin to drzwi, nie cel. Ale warto samemu wybrać, które drzwi."},
  {id:'sto',    from:'Lisek', c:() => ownedCount() === CARDS.length,
@@ -267,7 +294,7 @@ const Store = {
 
 function fresh(){
   return {
-    v:1, wiedza:0, total:0, allTime:0, clicks:0,
+    v:2, wiedza:0, total:0, allTime:0, clicks:0,
     gens:Object.fromEntries(GENS.map(g => [g.id, 0])),
     cards:{},           // id: {at: czas ostatniej powtórki}
     prestige:{runs:0, bonus:0, best:0},
@@ -283,7 +310,7 @@ function randomNick(){
   return a[Math.random()*a.length|0] + ' ' + b[Math.random()*b.length|0] + ' ' + (10 + Math.random()*90|0);
 }
 
-let S = Object.assign(fresh(), Store.load() || {});
+let S = Object.assign(fresh(), migrate(Store.load() || {}));
 S.gens = Object.assign(fresh().gens, S.gens);
 S.grades = Object.assign(fresh().grades, S.grades);
 
@@ -377,6 +404,11 @@ const GEN_ICON = {
  biblio:`<rect x="5" y="10" width="8" height="30" fill="#d6362f"/><rect x="14" y="6" width="8" height="34" fill="#3a7bd5"/><rect x="23" y="12" width="8" height="28" fill="#ffd23f"/><rect x="31" y="9" width="9" height="31" fill="#2e8b57" transform="rotate(8 35 24)"/><path d="M3 42h42" stroke-width="3"/>`,
  fabryka:`<path d="M4 42 V22 L16 30 V22 L28 30 V22 L40 30 V42 Z" fill="#bbb"/><rect x="32" y="6" width="7" height="20" fill="#d6362f"/><rect x="10" y="34" width="6" height="6" fill="#ffd23f"/><rect x="22" y="34" width="6" height="6" fill="#ffd23f"/>`,
  siec:`<rect x="4" y="20" width="10" height="22" fill="#ddd"/><rect x="16" y="8" width="12" height="34" fill="#3a7bd5"/><rect x="30" y="16" width="12" height="26" fill="#ddd"/><path d="M8 26h3M8 32h3M20 14h4M20 22h4M20 30h4M34 22h4M34 30h4" stroke-width="2"/>`,
+ kurator:`<path d="M4 16 L24 4 L44 16 Z" fill="#eee"/><rect x="6" y="16" width="36" height="4" fill="#ddd"/><path d="M11 20v18M19 20v18M29 20v18M37 20v18" stroke-width="4"/><path d="M3 42h42" stroke-width="3"/>`,
+ cke:`<rect x="12" y="12" width="28" height="32" fill="#fff"/><rect x="8" y="8" width="28" height="32" fill="#fff"/><rect x="4" y="4" width="28" height="32" fill="#ffd23f"/><text x="18" y="25" text-anchor="middle" font-size="12" font-family="Patrick Hand" stroke="none" fill="#1a1a1a">E8</text>`,
+ polska:`<path d="M12 10 L22 6 L34 8 L40 12 L43 24 L40 36 L30 40 L20 38 L10 34 L6 22 Z" fill="#7cc07a"/><circle cx="24" cy="22" r="3" fill="#d6362f"/><circle cx="14" cy="18" r="2" fill="#d6362f"/><circle cx="34" cy="30" r="2" fill="#d6362f"/>`,
+ strato:`<circle cx="24" cy="16" r="13" fill="#d6362f"/><path d="M14 25 L20 38 M34 25 L28 38" stroke-width="2"/><rect x="19" y="37" width="10" height="7" fill="#b5835a"/>`,
+ kosmos:`<path d="M24 3 Q34 14 32 32 L16 32 Q14 14 24 3 Z" fill="#fff"/><circle cx="24" cy="18" r="4" fill="#3a7bd5"/><path d="M16 26 L9 36 L16 34 Z M32 26 L39 36 L32 34 Z" fill="#d6362f"/><path d="M19 33 L24 45 L29 33 Z" fill="#ffd23f"/>`,
  orbita:`<circle cx="24" cy="24" r="10" fill="#f28c28"/><ellipse cx="24" cy="24" rx="21" ry="7" fill="none" transform="rotate(-20 24 24)"/><circle cx="42" cy="12" r="3" fill="#ffd23f"/>`,
 };
 const genIcon = id => `<svg class="ic" viewBox="0 0 48 48" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round">${GEN_ICON[id]}</g></svg>`;
@@ -393,6 +425,11 @@ function sceneSvg(k){
     case 4: return `<rect width="400" height="260" fill="#f3e6cf"/>${[30,90,150].map(y=>`<path d="M0 ${y} H400" stroke="#1a1a1a" stroke-width="6"/>`+Array.from({length:22},(_,i)=>`<rect x="${4+i*18}" y="${y-48+(i%3)*4}" width="14" height="${46-(i%3)*4}" fill="${['#d6362f','#3a7bd5','#ffd23f','#2e8b57','#f28c28'][i%5]}" stroke="#1a1a1a" stroke-width="3"/>`).join('')).join('')}${desk}`;
     case 5: return `<rect width="400" height="260" fill="#d9d9d9"/><path d="M0 170 V90 L60 130 V90 L120 130 V90 L180 130 V170 Z" fill="#aaa" stroke="#1a1a1a" stroke-width="5"/><rect x="300" y="20" width="34" height="150" fill="#d6362f" stroke="#1a1a1a" stroke-width="5"/><circle cx="330" cy="14" r="16" fill="#fff" stroke="#1a1a1a" stroke-width="4"/><circle cx="352" cy="0" r="12" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>${desk}`;
     case 6: return `<rect width="400" height="260" fill="#ffd9a8"/>${[[0,90,60],[55,50,50],[110,110,45],[160,30,60],[225,80,55],[285,60,50],[340,100,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${260-y}" fill="${x%2?'#3a7bd5':'#eee'}" stroke="#1a1a1a" stroke-width="5"/>`).join('')}${desk}`;
+    case 7: return `<rect width="400" height="260" fill="#e8e4da"/><path d="M60 78 L200 22 L340 78 Z" fill="#f4f0e6" stroke="#1a1a1a" stroke-width="5"/><text x="200" y="66" text-anchor="middle" font-size="17" font-family="Patrick Hand" fill="#1a1a1a">KURATORIUM</text><rect x="70" y="78" width="260" height="12" fill="#ddd" stroke="#1a1a1a" stroke-width="5"/>${[90,140,190,240,290].map(x=>`<rect x="${x}" y="90" width="20" height="135" fill="#fff" stroke="#1a1a1a" stroke-width="5"/>`).join('')}<path d="M362 225 V30" stroke="#1a1a1a" stroke-width="4"/><path d="M362 32 h34 v12 h-34 Z" fill="#fff" stroke="#1a1a1a" stroke-width="3"/><path d="M362 44 h34 v12 h-34 Z" fill="#d6362f" stroke="#1a1a1a" stroke-width="3"/>${desk}`;
+    case 8: return `<rect width="400" height="260" fill="#dfe6ee"/><rect x="30" y="50" width="170" height="130" rx="8" fill="#bbb" stroke="#1a1a1a" stroke-width="5"/><text x="115" y="100" text-anchor="middle" font-size="30" font-family="Patrick Hand" fill="#1a1a1a">CKE</text><rect x="60" y="130" width="110" height="10" fill="#1a1a1a"/><circle cx="180" cy="66" r="6" fill="#2e8b57" stroke="#1a1a1a" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<path d="M${255+(i%2)*4} ${190-i*22} h80 v18 h-80 Z" fill="${i===5?'#ffd23f':'#fff'}" stroke="#1a1a1a" stroke-width="4"/>`).join('')}<text x="298" y="80" text-anchor="middle" font-size="14" font-family="Patrick Hand" fill="#1a1a1a">E8</text>${desk}`;
+    case 9: return `<rect width="400" height="260" fill="#bfe3f7"/><path d="M110 60 L165 40 L215 34 L262 42 L292 50 L304 90 L312 130 L300 170 L282 205 L245 210 L210 196 L175 202 L145 188 L116 166 L100 124 L104 84 Z" fill="#7cc07a" stroke="#1a1a1a" stroke-width="5"/><path d="M205 200 Q215 160 200 130 Q190 100 220 70 Q230 55 222 40" fill="none" stroke="#3a7bd5" stroke-width="4"/>${[[150,90],[180,140],[240,110],[270,160],[130,140],[260,70],[210,170],[160,180],[290,120],[230,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#d6362f" stroke="#1a1a1a" stroke-width="2"/>`).join('')}<path d="M20 40 q14 -12 28 0 q14 -12 28 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M320 30 q12 -10 24 0 q12 -10 24 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#cfe0c8" stroke="#1a1a1a" stroke-width="5"/>`;
+    case 10: return `<rect width="400" height="260" fill="#232a63"/>${stars(25)}<path d="M-20 215 Q200 120 420 215 L420 270 L-20 270 Z" fill="#5fa8d3" stroke="#1a1a1a" stroke-width="5"/><path d="M60 190 q30 -20 70 -10 q-20 20 -70 10 Z M250 170 q40 -10 70 10 q-40 10 -70 -10 Z" fill="#7cc07a" stroke="#1a1a1a" stroke-width="3"/><circle cx="320" cy="62" r="36" fill="#d6362f" stroke="#1a1a1a" stroke-width="5"/><path d="M296 88 L310 122 M344 88 L330 122" stroke="#1a1a1a" stroke-width="3"/><rect x="306" y="120" width="28" height="18" fill="#b5835a" stroke="#1a1a1a" stroke-width="4"/>`;
+    case 12: return `<rect width="400" height="260" fill="#0d0f26"/>${stars(70)}<circle cx="60" cy="50" r="22" fill="#f28c28" stroke="#1a1a1a" stroke-width="4"/><path d="M110 222 V130 L160 160 V130 L210 160 V130 L260 160 V222 Z" fill="#8f99b8" stroke="#1a1a1a" stroke-width="5"/>${[[150,110],[230,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4"/><circle cx="${x}" cy="${y}" r="5" fill="#1a1a1a"/>`).join('')}<path d="M330 40 Q350 70 346 120 L314 120 Q310 70 330 40 Z" fill="#fff" stroke="#1a1a1a" stroke-width="5"/><circle cx="330" cy="78" r="8" fill="#3a7bd5" stroke="#1a1a1a" stroke-width="3"/><path d="M318 120 L330 150 L342 120 Z" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4"/><path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#8f99b8" stroke="#1a1a1a" stroke-width="5"/>`;
     default: return `<rect width="400" height="260" fill="#14183a"/>${stars(60)}<circle cx="330" cy="60" r="40" fill="#f28c28" stroke="#1a1a1a" stroke-width="5"/><ellipse cx="330" cy="60" rx="70" ry="16" fill="none" stroke="#ffd23f" stroke-width="5" transform="rotate(-18 330 60)"/><path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#8f99b8" stroke="#1a1a1a" stroke-width="5"/>`;
   }
 }
@@ -929,7 +966,7 @@ function payload(){ const p = Object.assign({}, S); delete p.reports; return p; 
 function adopt(save){
   if (!save || typeof save.allTime !== 'number' || save.allTime <= S.allTime) return false;
   const keep = {reports:S.reports, sound:S.sound, accAsked:true};
-  S = Object.assign(fresh(), save, keep);
+  S = Object.assign(fresh(), migrate(save), keep);
   S.gens = Object.assign(fresh().gens, save.gens);
   S.grades = Object.assign(fresh().grades, save.grades);
   sceneK = -1; sliders = null; save_(); boot();
