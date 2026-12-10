@@ -814,21 +814,24 @@ function importSave(){
 
 /* ---------- dymek ---------- */
 let toastT = null;
-function toast(text, anon){
+function toast(text, anon, story){
   const t = $('toast');
-  t.innerHTML = (anon ? ANON_ICON : FOX_ICON) + `<div>${esc(text)}</div>`;
+  t.innerHTML = (anon ? ANON_ICON : FOX_ICON) + `<div>${esc(text)}${story ? '<div class="hint">Stuknij, żeby zamknąć. Wiadomość zostaje w zakładce Lisek.</div>' : ''}</div>`;
   t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 7000);
+  // czas na przeczytanie: ok. 0,45 s na słowo, co najmniej 8 s
+  const ms = Math.max(8000, 3000 + text.split(/\s+/).length * 450);
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
 }
 $('toast').addEventListener('click', () => $('toast').classList.remove('show'));
 
 function checkMsgs(){
+  if ($('toast').classList.contains('show')) return;   // nie zasłaniaj wiadomości, której ktoś jeszcze nie doczytał
   for (const m of MSGS){
     if (S.msgs.includes(m.id)) continue;
     if (m.c()){
       S.msgs.push(m.id);
       if (tab !== 'lis') S.unread++;
-      toast(m.text, m.anon);
+      toast(m.text, m.anon, true);
       renderNav(); if (tab === 'lis') renderLis();
       break; // jedna wiadomość naraz
     }
