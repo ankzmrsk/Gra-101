@@ -44,7 +44,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 
 - Jeden plik `index.html` (vanilla JS, bez bundlera), hosting GitHub Pages: https://ankzmrsk.github.io/Gra-101/
 - `manifest.webmanifest`, `sw.js` (najpierw sieć, bez sieci – kopia), ikony `icon-192.png` i `icon-512.png` – gra może być „aplikacją” na ekranie głównym.
-- Treści (pojęcia i zadania) są w `tresci.js`, wspólnym dla gry i dla `sprawdzarka.html`. Identyfikatory wynikają z kolejności (`mat1`…, `pol1`…, `ang1`…, `x0`…) i są zapisane w postępach graczy: nowe zadania tylko dopisuj na końcu, błędne poprawiaj w miejscu, nie usuwaj.
+- Treści (pojęcia i zadania) są w `tresci.js`, wspólnym dla gry i dla `sprawdzarka.html`. Identyfikatory wynikają z kolejności (`mat1`…, `pol1`…, `ang1`…, `x0`…) i są zapisane w postępach graczy: nowe zadania tylko dopisuj na końcu, błędne poprawiaj w miejscu, nie usuwaj. Każde pytanie musi być zrozumiałe samo, bez tytułu pojęcia: w próbnym egzaminie i na złotym arkuszu tytułu nie widać.
 - Ograniczenie: gra używa dokładnie 12 pojęć na przedmiot (36 miejsc na ulepszenia: 4 dla kliknięcia + 4 na każdą z 8 maszyn). Dodatkowe pojęcia zostaną pominięte, dopóki nie przebudujemy systemu ulepszeń. Luźne zadania (`EXTRA`, złote arkusze i próbny egzamin) można dopisywać bez ograniczeń.
 - `sprawdzarka.html` (nielinkowana z gry): lista wszystkich zadań z poprawną odpowiedzią i przyciskami OK / Błąd. Postęp w przeglądarce, werdykty w tabeli `feedback` (`meta.review = true`; zapytanie nr 6 w `supabase/admin.sql`). Autorka ma mało czasu – sprawdzanie ma być jak najszybsze.
 - Zapis lokalny w `localStorage` (`gra101_v1`). Gra działa bez konta i bez internetu.
