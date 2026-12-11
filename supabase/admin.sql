@@ -26,3 +26,8 @@ delete from public.players where lower(login) = lower('KosmicznyJeż47');
 select distinct on (meta->>'id') meta->>'id' as zadanie, meta->>'verdict' as werdykt, text, created_at
 from public.feedback where meta->>'review' = 'true'
 order by meta->>'id', created_at desc;
+
+-- 7. Sprzątanie zgodne z polityką prywatności (uruchamiaj np. raz na kwartał):
+--    konta bez gry od 12 miesięcy i uwagi starsze niż 2 lata.
+delete from public.players  where updated_at < now() - interval '12 months';
+delete from public.feedback where created_at < now() - interval '2 years';

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fdf6e3">
+<title>101% – prywatność</title>
+<link rel="icon" href="icon-192.png">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0;background:#fdf6e3;color:#1a1a1a;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px 18px 48px}
+h1,h2,.hand{font-family:'Patrick Hand','Comic Sans MS',cursive;font-weight:normal}
+h1{font-size:34px;margin:8px 0 4px}
+h2{font-size:25px;margin:28px 0 6px}
+.box{background:#fff;border:3px solid #1a1a1a;border-radius:14px;box-shadow:3px 3px 0 #1a1a1a;padding:10px 16px;margin:16px 0}
+.box h2{margin-top:6px}
+ul{padding-left:22px}
+li{margin:4px 0}
+a{color:#1d3fbf}
+.back{display:inline-block;margin-top:8px;font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:21px}
+small{opacity:.75}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← wróć do gry</a>
+<h1>101% – prywatność</h1>
+<small>Obowiązuje od {{DATA}}.</small>
+
+<div class="box">
+<h2>W skrócie</h2>
+<ul>
+<li>W grę możesz grać bez konta. Wtedy wszystko zostaje tylko w twoim telefonie.</li>
+<li>Konto służy tylko do tego, żeby nie stracić postępu przy zmianie telefonu.</li>
+<li>Do konta potrzebny jest login i hasło. Login to ksywka: nie wpisuj imienia ani nazwiska.</li>
+<li>Nie zbieramy imion, nazwisk, maili, numerów telefonów, zdjęć ani lokalizacji.</li>
+<li>Nie ma reklam, nikt nie śledzi, co robisz w internecie, i nic nie jest sprzedawane.</li>
+<li>Chcesz usunąć konto? Napisz na {{EMAIL}} i podaj swój login.</li>
+</ul>
+<p>Masz pytanie, a nie wiesz, jak je zadać? Pokaż tę stronę rodzicowi albo opiekunowi.</p>
+</div>
+
+<h2>Kto odpowiada za dane</h2>
+<p>Administratorem danych osobowych w grze 101% jest {{IMIE_NAZWISKO}}, Polska. Kontakt: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>. Gra jest prowadzona prywatnie i niekomercyjnie.</p>
+
+<h2>Jakie dane i po co</h2>
+<p><b>Bez konta.</b> Postęp gry (wiedza, maszyny, pojęcia, ustawienia) zapisuje się w pamięci przeglądarki na twoim urządzeniu (localStorage). Nie trafia do nas. Ten zapis jest niezbędny, żeby gra działała, więc nie prosimy o zgodę. Możesz go usunąć w każdej chwili: w zakładce Lisek przyciskiem „zacznij od zera” albo czyszcząc dane strony w przeglądarce. Gra nie używa ciasteczek śledzących ani narzędzi do analityki.</p>
+<p><b>Z kontem.</b> Gdy zakładasz konto, na serwerze zapisujemy:</p>
+<ul>
+<li>login (ksywkę) i kod grupy, z którego zakładasz konto;</li>
+<li>hasło – tylko w postaci zaszyfrowanej (skrót bcrypt), nikt nie może go odczytać, także administratorka;</li>
+<li>postęp gry – ten sam co w telefonie, bez ocen wpisanych w kalkulatorze w zakładce Przyszłość (one zostają tylko w telefonie);</li>
+<li>dane techniczne potrzebne do działania i ochrony konta: zaszyfrowany identyfikator zalogowania, daty założenia konta i ostatniego zapisu, licznik błędnych haseł (po 10 błędach konto blokuje się na 5 minut).</li>
+</ul>
+<p>Cel: prowadzenie konta i przenoszenie postępu między urządzeniami. Podstawa prawna: umowa o korzystanie z gry, czyli założenie i używanie konta (art. 6 ust. 1 lit. b RODO), a w zakresie ochrony przed włamaniami – prawnie uzasadniony interes, czyli bezpieczeństwo kont (art. 6 ust. 1 lit. f RODO).</p>
+<p><b>Uwagi i zgłoszenia błędów.</b> Jeśli wyślesz uwagę („Co nie gra?”) albo zgłosisz błędne zadanie, zapisujemy jej treść, login (jeśli masz konto), datę i informację, na jakim etapie gry jesteś. Prosimy, nie wpisuj tam danych osobowych. Cel: poprawianie gry. Podstawa prawna: prawnie uzasadniony interes, czyli ulepszanie gry na podstawie uwag graczy (art. 6 ust. 1 lit. f RODO).</p>
+<p><b>Adres IP.</b> Gdy telefon łączy się ze stroną gry albo z serwerem kont, dostawcy tych usług technicznie widzą jego adres IP i mogą go przez krótki czas przechowywać w dziennikach serwera (logach), na przykład żeby chronić się przed atakami. W bazie gry nie zapisujemy adresów IP.</p>
+<p>Podanie danych jest dobrowolne. Bez konta można grać w pełni, tylko postęp nie przeniesie się na inne urządzenie.</p>
+
+<h2>Kto jeszcze ma dostęp</h2>
+<ul>
+<li><b>Supabase Inc.</b> – dostawca bazy danych, w której są konta. Baza jest na serwerach w Unii Europejskiej. Supabase przetwarza dane wyłącznie na nasze zlecenie.</li>
+<li><b>GitHub, Inc.</b> (część Microsoftu) – udostępnia pliki strony gry (GitHub Pages) i przy tym widzi adres IP urządzenia.</li>
+</ul>
+<p>Obie firmy mają siedziby w USA. Jeśli dane trafiają poza Europejski Obszar Gospodarczy, odbywa się to na podstawie decyzji Komisji Europejskiej w sprawie ram ochrony danych UE–USA (Data Privacy Framework) albo standardowych klauzul umownych.</p>
+<p>Nie sprzedajemy danych, nie przekazujemy ich reklamodawcom i nie profilujemy graczy. Wyniki nie są nikomu pokazywane: nie ma rankingów ani tablic wyników.</p>
+
+<h2>Jak długo</h2>
+<ul>
+<li>Konto i postęp – do czasu, aż poprosisz o usunięcie. Konta, w których nikt nie grał przez 12 miesięcy, usuwamy same.</li>
+<li>Uwagi i zgłoszenia – do czasu ich wykorzystania, najdłużej 2 lata.</li>
+<li>Logi dostawców (adres IP) – tyle, ile przechowują je dostawcy, zwykle kilka dni lub tygodni.</li>
+</ul>
+
+<h2>Twoje prawa</h2>
+<p>Możesz poprosić o: dostęp do swoich danych i ich kopię, poprawienie ich, usunięcie, ograniczenie przetwarzania, przeniesienie danych, a także zgłosić sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie. Wystarczy mail na <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> z loginem. Odpowiadamy w ciągu miesiąca.</p>
+<p>Jeśli uważasz, że dane są przetwarzane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+
+<h2>Dzieci</h2>
+<p>Gra jest dla uczniów 8. klasy szkoły podstawowej. Dlatego zbieramy tak mało, jak się da: konto nie wymaga żadnych danych, które wskazywałyby, kim jesteś. Rodzic lub opiekun może w każdej chwili poprosić o usunięcie konta dziecka – wystarczy podać login.</p>
+
+<h2>Zmiany</h2>
+<p>Jeśli coś tu zmienimy, zaktualizujemy datę na górze strony, a o ważnych zmianach powie Lisek w grze.</p>
+
+<a class="back" href="./">← wróć do gry</a>
+</main>
+</body>
+</html>

@@ -11,8 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="101%">
 <title>101%</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --ink:#1a1a1a; --paper:#fdf6e3; --grid:#d5e3ee; --fox:#f28c28; --fox-d:#c4621a;
@@ -589,7 +588,7 @@ function renderLis(){
   <h2>Co nie gra?</h2><div class="box"><div class="hint">Nudzi? Za trudne? Coś się zepsuło? Zadanie ma błąd? Napisz. Nie podpisuj się imieniem.</div>
     <textarea id="fbText" rows="3" maxlength="600"></textarea><div style="margin-top:8px"><button class="btn" data-act="fb">Wyślij</button></div>
     ${S.reports.some(r => !r.sent) ? `<div class="hint" style="margin-top:8px">Czekają na wysłanie: ${S.reports.filter(r => !r.sent).length}. Wyślą się same, gdy będzie internet.</div>` : ''}</div>
-  <div class="hint" style="text-align:center;margin-top:20px">101% · prototyp · <button class="report" data-act="reset">zacznij od zera</button></div>`;
+  <div class="hint" style="text-align:center;margin-top:20px">101% · prototyp · <a href="prywatnosc.html">prywatność</a> · <button class="report" data-act="reset">zacznij od zera</button></div>`;
   $('panel').innerHTML = h;
 }
 
@@ -965,13 +964,12 @@ async function rpc(fn, args, keepalive){
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
-function payload(){ const p = Object.assign({}, S); delete p.reports; return p; }
+function payload(){ const p = Object.assign({}, S); delete p.reports; delete p.grades; return p; }   // oceny z kalkulatora zostają w telefonie
 function adopt(save){
   if (!save || typeof save.allTime !== 'number' || save.allTime <= S.allTime) return false;
-  const keep = {reports:S.reports, sound:S.sound, accAsked:true};
+  const keep = {reports:S.reports, sound:S.sound, accAsked:true, grades:S.grades};
   S = Object.assign(fresh(), migrate(save), keep);
   S.gens = Object.assign(fresh().gens, save.gens);
-  S.grades = Object.assign(fresh().grades, save.grades);
   sceneK = -1; sliders = null; save_(); boot();
   return true;
 }
@@ -1075,6 +1073,7 @@ function registerForm(err, keep){
       <label>Hasło <span class="hint">(co najmniej 6 znaków)</span><input type="password" name="password" id="rp" autocomplete="new-password" required minlength="6" maxlength="72"></label>
       ${showPass}
       <div class="err">${err || ''}</div>
+      <div class="hint" style="margin:6px 0">Zapisujemy tylko login, zaszyfrowane hasło i postęp gry. <a href="prywatnosc.html">Więcej o prywatności</a></div>
       <button class="btn wide" type="submit" id="rgo">Załóż konto</button>
     </form>
     <div style="height:10px"></div><button class="btn sec wide" id="tolog">Mam już konto</button>`);

@@ -48,6 +48,8 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Miejsca na pojęcia: 4 dla kliknięcia + 4 na każdą maszynę (teraz 56, wszystkie zajęte). Pierwsze 36 ma stałą kolejność (`LEGACY_GENS` – nie ruszać), miejsca nowych maszyn są doklejane po nich. Miejsce bez treści jest pomijane; pojęcie ponad liczbę miejsc się nie pojawi, dopóki nie dojdą nowe maszyny albo inny system ulepszeń. Luźne zadania (`EXTRA`, złote arkusze i próbny egzamin) można dopisywać bez ograniczeń.
 - `sprawdzarka.html` (nielinkowana z gry): lista wszystkich zadań z poprawną odpowiedzią i przyciskami OK / Błąd. Postęp w przeglądarce, werdykty w tabeli `feedback` (`meta.review = true`; zapytanie nr 6 w `supabase/admin.sql`). Autorka ma mało czasu – sprawdzanie ma być jak najszybsze.
 - Zapis lokalny w `localStorage` (`gra101_v1`). Gra działa bez konta i bez internetu.
+- Gra nie łączy się z nikim poza GitHub Pages i Supabase: czcionka Patrick Hand leży w `fonts/` (licencja OFL), bez Google Fonts, bez analityki.
+- `prywatnosc.html` – polityka prywatności (administratorka: autorka jako osoba prywatna, imię, nazwisko i e-mail projektu, bez adresu domowego – jej decyzja). Każda zmiana w zbieranych danych = aktualizacja polityki i jej daty. Oceny z kalkulatora NIE są wysyłane na serwer (`payload()`). Obietnica z polityki: konta bez gry 12 mies. i uwagi starsze niż 2 lata usuwa zapytanie nr 7 w `admin.sql`.
 - Konta: Supabase (projekt `tfzuljxjyicfypmbjbel`, region UE). W kodzie jest tylko publiczny klucz anon. Kluczy `service_role`/secret nigdy nie wpisujemy do kodu ani do czatu.
 - Gra nie ma dostępu do tabel. Rozmawia z bazą wyłącznie przez funkcje RPC (security definer): `register`, `sign_in`, `save_game`, `load_game`, `logout`, `send_feedback`. Tabele: `groups`, `players`, `sessions`, `feedback`.
 - Konto: kod grupy (tylko przy zakładaniu; link `…/Gra-101/?kod=LIS-4827` wpisuje go sam) + login + hasło (min. 6 znaków, bcrypt). Formularze z `autocomplete`, żeby przeglądarka zapamiętała hasło. 10 złych haseł = 5 min przerwy. Reset hasła robi dorosły w SQL (`supabase/admin.sql`).
@@ -73,7 +75,6 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Finał „101%”: co się dzieje po 100% opanowania.
 - Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka w sprawdzarce. Cel przed szerszym startem: kilkaset zadań na przedmiot.
 - Szerszy start (cel: gracze spoza grupy testowej): otwarta rejestracja (kod grupy opcjonalny), polityka prywatności i regulamin (administrator danych!), własna domena, potem Google Play (Trusted Web Activity). Kanały: polecenia od dzieci, doradcy zawodowi (doradztwo zawodowe jest obowiązkowe w 7. i 8. klasie), nauczyciele, grupy rodziców, krótkie filmiki. Okno na promocję: styczeń–kwiecień 2027.
-- Czcionka na własnym serwerze zamiast Google Fonts (bez łączenia telefonów dzieci z Google).
 - Balans ekonomii – ustawiony na wyczucie, do poprawy po uwagach dzieci.
 - Przejrzeć nazwy i opisy pod kątem szkolnego żargonu.
 - Ewentualnie realne progi punktowe szkół z miasta gracza.
