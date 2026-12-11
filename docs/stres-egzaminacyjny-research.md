@@ -85,7 +85,7 @@ Wniosek: można zaproponować jako opcję („jeśli ci pomaga, wypisz, czego si
 - Metaanaliza uważności a lęk przed testem (2024): efekt umiarkowany do dużego, ale z szerokim przedziałem niepewności.
 - Metaanaliza ruchu (2022): regularna aktywność fizyczna zmniejsza lęk przed testem w porównaniu z brakiem działań.
 
-Wniosek: ruch i regularne przerwy w nauce mają sens – gra już proponuje przerwę co 45 minut. Silny, paraliżujący lęk to sprawa dla pedagoga lub psychologa szkolnego, a nie dla gry.
+Wniosek: ruch i regularne przerwy w nauce mają sens – gra już proponuje przerwę co 45 minut.
 
 Źródła: https://link.springer.com/article/10.1007/s40894-025-00278-y, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11238660/, https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9180005/
 
@@ -109,6 +109,8 @@ Nie są to badania o stresie, tylko fakty, które usuwają niepewność – a ni
 
 ## Propozycje kwestii (max ok. 15 słów, neutralnie płciowo)
 
+Ton (decyzja autorki, 11.12.2026): gra ma brzmieć, jakby zrobił ją kujon, który sam szykuje się do egzaminu – prosto, po koleżeńsku. Bez tekstów w stylu szkolnej poradni: żadnych telefonów zaufania, odsyłania do pedagoga ani „pamiętaj, że…”. Porada ma brzmieć jak trik od kogoś z klasy, nie jak plakat z gabinetu.
+
 | Kto | Kwestia | Dowody |
 |---|---|---|
 | Lisek | „Każde pytanie tutaj to mały próbny egzamin. Takie zmniejszają stres, serio.” | ●●● |
@@ -124,7 +126,6 @@ Nie są to badania o stresie, tylko fakty, które usuwają niepewność – a ni
 | Kratka | „Utknęło? Zostaw, idź dalej, wróć na koniec. Puste kratki nic nie dają.” | (strategia; brak ujemnych punktów ✔) |
 | Akapitowski | „Zostaw sobie kilka minut na kartę odpowiedzi. Ten czas jest w egzaminie.” | ✔ [CO s. 7] |
 | Lisek | „Energetyk przed egzaminem? Nie sprzedadzą ci go. I dobrze, nie pomaga.” | ✔ prawo, ✖ korzyść |
-| Lisek | „Stres cię paraliżuje? Pogadaj z pedagogiem albo zadzwoń pod 116 111. Za darmo.” | 116 111 – telefon zaufania dla dzieci i młodzieży (✖ nie sprawdzałem w tej sesji, numer powszechnie znany) |
 
 ## Pomysły do gry (luźno)
 
