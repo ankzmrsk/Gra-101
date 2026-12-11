@@ -64,12 +64,6 @@ header{padding:8px 12px 6px;display:flex;align-items:center;gap:10px;border-bott
 #panel{flex:1;overflow-y:auto;padding:10px 12px 90px;-webkit-overflow-scrolling:touch}
 h2{font-size:24px;margin:6px 0 8px;font-weight:normal}
 h3{font-size:20px;margin:12px 0 6px;font-weight:normal}
-.teczka details{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;margin:0 0 12px}
-.teczka summary{font-size:21px;cursor:pointer}
-.teczka table{border-collapse:collapse;width:100%;font-size:16px;margin:6px 0}
-.teczka td{border-top:1px dashed #999;padding:4px 4px;vertical-align:top}
-.teczka td.p{white-space:nowrap;text-align:right;color:var(--red)}
-.teczka .trap{background:#fff7d1;border-left:4px solid var(--red);padding:4px 8px;margin:6px 0;font-size:16px}
 .hint{font-size:16px;opacity:.75;margin:2px 0 8px}
 .box{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;margin:0 0 12px}
 .row{display:flex;align-items:center;gap:10px}
@@ -195,7 +189,8 @@ const EXAM_DATE = new Date(2027, 4, 10, 9, 0, 0); // 10 maja 2027, polski
 const FRESH_MS = 20 * 3600 * 1000;               // po tylu godzinach pojęcie „rdzewieje”
 const BREAK_MS = 45 * 60 * 1000;                 // przypomnienie o przerwie
 const OFFLINE_CAP_S = 8 * 3600;                  // maks. 8 h produkcji offline
-const OFFLINE_RATE = 0.5;                        // offline maszyny pracują na pół gwizdka
+const OFFLINE_RATE = 0.5;                        // offline maszyny pracują na pół gwizdka (z panią od angielskiego 0,75)
+const offRate = () => hired('angielska') ? 0.75 : OFFLINE_RATE;
 const PROBNY_AT = 1e6;
 
 /* ---------- maszyny ---------- */
@@ -227,6 +222,62 @@ function migrate(s){
 }
 
 /* treści są w tresci.js */
+
+/* ---------- ludzie: pojawiają się z czasem gry (minuty z otwartą grą), zatrudnia się ich raz ----------
+   Kwestie na podstawie informatorów CKE (część ogólna od 2026, polski/matematyka/angielski od 2024/2025).
+   Imiona i nazwiska – do uzupełnienia po researchu (gałąź research-postacie). */
+const PEOPLE = [
+ {id:'bozenka', name:'Pani Bożenka', role:'z okienka', desc:'Trafiła tu przypadkiem. O 15:00 już jej nie ma.', min:3, hair:'#b5835a', power:'wszystko +10%', lines:[
+  'Egzamin? W maju. Trzy dni: polski, matma, angielski. A teraz daj mi spokój.',
+  'Polski trwa 150 minut, matma 125, angielski 110. Wystarczy? Jest 14:58.',
+  'Tego egzaminu nie da się oblać. Dostajesz wynik w procentach i tyle.',
+  'Wyniki? Na początku lipca. Wcześniej nie dzwoń, i tak nie odbiorę.',
+  'Jest jeszcze wynik centylowy: ilu ludzi napisało gorzej od ciebie. Ciekawe, co?',
+  'Ja też kiedyś pisałam egzamin. Nikt już nie pamięta mojego wyniku. Ja też nie.']},
+ {id:'komisja', name:'Pan z komisji', role:'pilnuje sali w dniu egzaminu', desc:'Widzi wszystko. Nawet to, co pod ławką.', min:15, hair:'#555', power:'złote arkusze częściej', lines:[
+  'Telefon zostaje za drzwiami. Smartwatch też. Inaczej egzamin przepada.',
+  'Siedzisz sam przy stoliku. Na blacie tylko arkusz i dozwolone przybory.',
+  'Nie wolno mi nic tłumaczyć w zadaniach. Nawet znacząco mrugać.',
+  'Wyjść z sali można tylko za zgodą komisji. I nie do kolegi.',
+  'Przeczytaj instrukcję na pierwszej stronie arkusza. Ludzie ją pomijają, a potem płaczą.']},
+ {id:'zamkniete', name:'Pani od krzyżyków', role:'zna wszystkie zadania A, B, C, D', desc:'Zaznacza szybciej, niż myślisz.', min:35, hair:'#d6362f', power:'kliknięcia ×2', lines:[
+  'Za złą odpowiedź masz 0. Za pustą też 0. Nigdy nie zostawiaj pustych.',
+  'Nie wiesz? Skreśl to, co na pewno złe. Zostaje mniej do zgadywania.',
+  'Czytaj polecenie do końca. Czasem pytają, co NIE jest prawdą.',
+  'W matmie zadania zamknięte to mniej więcej połowa punktów. Połowa!',
+  'Zadanie zamknięte: punkt albo zero. Nie ma pół punktu za „prawie”.']},
+ {id:'kurator', name:'Pani Kurator', role:'od szkół w województwie', desc:'Zna progi wszystkich szkół. Na pamięć.', min:60, hair:'#5a2d0c', power:'maszyny ×1,5', lines:[
+  'Do szkoły średniej liczy się do 200 punktów. Połowa egzamin, połowa świadectwo.',
+  'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
+  'Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.',
+  'Szóstka na świadectwie to 18 punktów, piątka 17, czwórka 14.',
+  'Pasek na świadectwie to 7 punktów. Wolontariat – 3.',
+  'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
+  'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
+ {id:'egzaminator', name:'Pan Egzaminator', role:'sprawdza wypracowania', desc:'Czerwony długopis, zielona herbata.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
+  'Za wypracowanie daję do 20 punktów. To prawie połowa całego polskiego.',
+  'Temat mówi, o jakiej lekturze pisać. Bez niej – zero za całość.',
+  'Minimum 200 słów. Przy 180 i mniej oceniam tylko początek listy.',
+  'Samo imię bohatera to za mało. Opisz scenę, która coś udowadnia.',
+  'Akapity! Jak nie widzę akapitów, nie dam punktu za kompozycję.',
+  'Opowiadanie? Dialog, zwrot akcji, puenta. Im więcej, tym więcej punktów.',
+  'Gra komputerowa to nie lektura. Wiem, szkoda.',
+  'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
+ {id:'angielska', name:'Pani od angielskiego', role:'sprawdza e-maile z egzaminu', desc:'Mówi „Hello” nawet do kota.', min:150, hair:'#ffd23f', power:'offline: maszyny na 75%', lines:[
+  'E-mail ma mieć 50–120 słów. Poniżej 40 oceniam tylko treść.',
+  'W poleceniu są trzy punkty. Napisz o każdym, najlepiej po dwa szczegóły.',
+  '„Very nice” nic mi nie mówi. „Big screen and soft seats” – to rozumiem.',
+  'Nie skacz po czasach. Wczoraj to przeszły, jutro to przyszły.',
+  'Za treść 4 punkty, za resztę po 2. Razem 10.']},
+ {id:'ministra', name:'Pani Ministra', role:'edukacji (całkiem zmyślona)', desc:'Zaangażowana na 101%.', min:220, hair:'#2e5e46', power:'wszystko ×2', lines:[
+  'Nie pytam, czy dasz radę. Pytam, którą szkołę wybierasz.',
+  '100% to sufit arkusza. 101. procent to twój własny plan.',
+  'Kawałek dziennie wystarczy. Mózg lubi powtórki, nie maratony.',
+  'Zrób sobie przerwę. Wypoczęta głowa liczy szybciej.',
+  'Nie porównuj się z innymi. Punkty nie są rozdzielane między was.',
+  'Zapytaj starszego kolegę, jak jest w jego szkole. To najlepszy research.']},
+];
+const hired = id => !!(S.people && S.people[id] && S.people[id].hired);
 
 const SUBJ = {mat:'Matma', pol:'Polski', ang:'Angielski'};
 
@@ -275,7 +326,7 @@ const MSGS = [
  {id:'kurator', from:'Lisek', c:() => S.gens.kurator >= 1,
   text:"Kuratorium. Tu widać rzecz, o której mało kto mówi głośno: progi punktowe z poprzednich lat są publiczne. Zwykle publikują je szkoły albo miasta. Zanim zaczniesz się martwić, czy „wystarczy”, sprawdź, ile to w ogóle jest. Zakładka Przyszłość pomoże ci policzyć swoje punkty."},
  {id:'cke', from:'Lisek', c:() => S.gens.cke >= 1,
-  text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Puste miejsce na rozwiązanie zawsze daje zero punktów. Cała lista jest w Teczce egzaminatora (zakładka Pojęcia)."},
+  text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Puste miejsce na rozwiązanie zawsze daje zero punktów."},
  {id:'polska', from:'Lisek', c:() => S.gens.polska >= 1,
   text:"Z lotu ptaka widać coś ważnego: na egzaminie punkty nie są rozdzielane między uczniów. Każdy dostaje tyle, ile zadań zrobi dobrze. Jeśli wszyscy napiszą świetnie, wszyscy dostaną dużo punktów. Inni ósmoklasiści to nie konkurencja – ścigasz się tylko z arkuszem."},
  {id:'strato', from:'Lisek', c:() => S.gens.strato >= 1,
@@ -306,7 +357,7 @@ function fresh(){
     msgs:[], unread:0, goldSeen:0, goldHit:0,
     buffUntil:0, lastSave:Date.now(),
     grades:{pol:'14', mat:'14', p1:'14', p2:'14', wyr:false, wol:false},
-    reports:[], nick:randomNick(),
+    reports:[], nick:randomNick(), playSec:0, people:{},
   };
 }
 function randomNick(){
@@ -318,6 +369,7 @@ function randomNick(){
 let S = Object.assign(fresh(), migrate(Store.load() || {}));
 S.gens = Object.assign(fresh().gens, S.gens);
 S.grades = Object.assign(fresh().grades, S.grades);
+S.people = S.people || {}; S.playSec = S.playSec || 0;
 
 /* ---------- liczby po polsku ---------- */
 const NAMES = [[1e18,'tln'],[1e15,'bld'],[1e12,'bln'],[1e9,'mld'],[1e6,'mln']];
@@ -339,16 +391,17 @@ function nadbieg(){
   const ids = Object.keys(S.cards); if (!ids.length) return 1;
   const now = Date.now();
   const f = ids.filter(id => now - S.cards[id].at < FRESH_MS).length / ids.length;
-  return 1 + 0.5 * f;
+  return 1 + (hired('egzaminator') ? 1 : 0.5) * f;
 }
 const buffOn = () => Date.now() < S.buffUntil;
-function globalMult(){ return (1 + S.prestige.bonus) * nadbieg() * (buffOn() ? 7 : 1); }
+function peopleMult(){ return (hired('bozenka') ? 1.1 : 1) * (hired('ministra') ? 2 : 1); }
+function globalMult(){ return (1 + S.prestige.bonus) * peopleMult() * nadbieg() * (buffOn() ? 7 : 1); }
 function genRate(g){ return g.rate * Math.pow(2, cardsFor(g.id)); }
-function baseCps(){ return GENS.reduce((a, g) => a + genRate(g) * S.gens[g.id], 0); }
+function baseCps(){ return GENS.reduce((a, g) => a + genRate(g) * S.gens[g.id], 0) * (hired('kurator') ? 1.5 : 1); }
 function cps(){ return baseCps() * globalMult(); }
 function clickPower(){
   const k = cardsFor('click');
-  return Math.pow(2, k) * globalMult() + cps() * 0.01 * k;
+  return (Math.pow(2, k) * globalMult() + cps() * 0.01 * k) * (hired('zamkniete') ? 2 : 1);
 }
 function cardUnlocked(c){
   if (c.target === 'click') return S.allTime >= c.cost * 0.4;
@@ -440,56 +493,6 @@ function sceneSvg(k){
 }
 const GOLD_SVG = `<svg viewBox="0 0 64 76" filter="url(#wob)"><path d="M6 4 L48 4 L60 16 L58 72 L4 72 Z" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/><path d="M48 4 L48 16 L60 16" fill="none" stroke="#1a1a1a" stroke-width="4"/><path d="M12 28h36M12 38h36M12 48h28" stroke="#1a1a1a" stroke-width="3"/><text x="32" y="66" text-anchor="middle" font-size="14" font-family="Patrick Hand">E8</text></svg>`;
 
-/* ---------- Teczka egzaminatora (na podstawie informatorów CKE o egzaminie od 2024/2025, aktualizacja 2025) ---------- */
-const TECZKA = `<button class="close" data-close>×</button><h2>Teczka egzaminatora</h2>
-<div class="hint">To nie tajemnica. CKE publikuje te zasady w informatorach na cke.gov.pl. Kto je zna, wie, gdzie są punkty.</div>
-<div class="teczka">
-<details open><summary>Polski: wypracowanie (20 z 45 pkt)</summary>
-<div class="hint">Wybierasz jeden z dwóch tematów: opowiadanie twórcze albo rozprawkę / przemówienie. Co najmniej 200 wyrazów.</div>
-<table>
-<tr><td>Realizacja tematu – forma z polecenia, wszystkie elementy polecenia, całość na temat</td><td class="p">2 pkt</td></tr>
-<tr><td>Elementy twórcze (opowiadanie: np. dialog, zwrot akcji, puenta, opis, retrospekcja – na 5 pkt co najmniej 6 takich elementów) albo retoryczne (rozprawka: argumenty z przykładami, uporządkowane)</td><td class="p">5 pkt</td></tr>
-<tr><td>Lektura – wykorzystana z sensem i bez pomyłek (imiona, wydarzenia)</td><td class="p">2 pkt</td></tr>
-<tr><td>Kompozycja – wstęp, rozwinięcie, zakończenie, akapity</td><td class="p">2 pkt</td></tr>
-<tr><td>Styl – pasuje do formy i jest jednolity (bez „spoko” w rozprawce)</td><td class="p">2 pkt</td></tr>
-<tr><td>Język – bogate słownictwo i mało błędów (do 4 błędów językowych)</td><td class="p">4 pkt</td></tr>
-<tr><td>Ortografia – najwyżej 1 błąd</td><td class="p">2 pkt</td></tr>
-<tr><td>Interpunkcja – najwyżej 9 błędów</td><td class="p">1 pkt</td></tr>
-</table>
-<div class="trap">Pułapka: brak odwołania do lektury z polecenia = 0 pkt za całe wypracowanie.</div>
-<div class="trap">Pułapka: 0 pkt za realizację tematu (np. list zamiast rozprawki) = 0 pkt we wszystkich kryteriach.</div>
-<div class="trap">Pułapka: 180 wyrazów lub mniej = punkty tylko za 3 pierwsze kryteria, za resztę 0.</div>
-<div class="trap">Samo imię bohatera to za mało. Przywołaj wydarzenie, które popiera twoją myśl.</div>
-<div class="trap">Gra komputerowa, manga i film nie liczą się jako utwór literacki.</div>
-<div class="hint">Uczniowie z dysleksją i podobnymi trudnościami mają łagodniejsze progi w ortografii i interpunkcji.</div>
-</details>
-<details><summary>Angielski: e-mail albo wpis na blogu (10 pkt)</summary>
-<div class="hint">50–120 wyrazów. Polecenie ma 3 podpunkty – to one są listą punktów.</div>
-<table>
-<tr><td>Treść – każdy z 3 podpunktów: wspomniany i rozwinięty (2 szczegóły albo 1 rozbudowany)</td><td class="p">4 pkt</td></tr>
-<tr><td>Spójność i logika – tekst trzyma się kupy, bez skakania po czasach</td><td class="p">2 pkt</td></tr>
-<tr><td>Zakres środków – kilka precyzyjnych sformułowań zamiast samego „nice”</td><td class="p">2 pkt</td></tr>
-<tr><td>Poprawność – nieliczne błędy</td><td class="p">2 pkt</td></tr>
-</table>
-<div class="trap">„very”, „much”, „a lot” i stopień wyższy (nicer, bigger) NIE rozwijają podpunktu. „The cinema has comfortable seats and a big screen” – rozwija.</div>
-<div class="trap">Pułapka: mniej niż 40 wyrazów = punkty tylko za treść.</div>
-<div class="trap">Pułapka: 0 pkt za treść = 0 pkt za całość. 1 pkt za treść = najwyżej po 1 pkt w pozostałych kryteriach.</div>
-</details>
-<details><summary>Matematyka: zadania otwarte (ok. 15 z 30 pkt)</summary>
-<table>
-<tr><td>Pełne rozwiązanie</td><td class="p">2–3 pkt</td></tr>
-<tr><td>Pokonane główne trudności, ale bez końca albo z błędem dalej</td><td class="p">2 z 3 pkt</td></tr>
-<tr><td>Istotny postęp – dobry początek</td><td class="p">1 pkt</td></tr>
-<tr><td>Brak rozwiązania</td><td class="p">0 pkt</td></tr>
-</table>
-<div class="trap">Zapisuj, jak liczysz. Punkt jest za postęp, nie tylko za wynik.</div>
-<div class="trap">Inna metoda niż w kluczu? Jeśli poprawna – pełne punkty.</div>
-</details>
-<details><summary>Wszystkie przedmioty: zadania zamknięte</summary>
-<div class="hint">Za złą odpowiedź jest 0 pkt – tyle samo co za pustą. Nie ma punktów ujemnych. Nie wiesz? Odrzuć to, co na pewno jest złe, i zaznacz najlepszą z reszty. Nie zostawiaj pustych.</div>
-</details>
-</div>`;
-
 const TABS = [
  {id:'fab', name:'Fabryka',   ic:`<path d="M4 26 V14 L11 18 V14 L18 18 V14 L25 18 V26 Z" fill="#fff"/><rect x="20" y="4" width="5" height="12" fill="#d6362f"/>`},
  {id:'poj', name:'Pojęcia',   ic:`<rect x="5" y="6" width="20" height="20" rx="2" fill="#ffd23f"/><path d="M10 12h10M10 17h10M10 22h6" stroke-width="2"/>`},
@@ -538,10 +541,30 @@ function renderFab(){
       <div class="t"><div class="nm">${g.name}</div><div class="ds">${g.desc}</div>
       <div class="cost" data-cost="${g.id}"></div></div><div class="cnt" data-cnt="${g.id}">${S.gens[g.id]}</div></button>`).join('');
   if (next) h += `<div class="gen locked"><svg class="ic" viewBox="0 0 48 48"><text x="24" y="34" text-anchor="middle" font-size="30" font-family="Patrick Hand">?</text></svg><div class="t"><div class="nm">???</div><div class="ds">Zbieraj dalej, a coś się pojawi.</div></div></div>`;
+  const ppl = PEOPLE.filter(p => S.people[p.id]);
+  if (ppl.length){
+    h += `<h2>Ludzie</h2><div class="hint">Każda osoba coś wie o egzaminie. Zatrudnij ją, a potem stuknij, żeby posłuchać.</div>`;
+    h += ppl.map(p => { const st = S.people[p.id];
+      return `<button class="gen person${st.hired ? ' hired' : ''}" data-person="${p.id}">${personIcon(p)}
+      <div class="t"><div class="nm">${p.name} <span class="ds">${p.role}</span></div><div class="ds">${p.desc}</div>
+      <div class="cost" data-pcost="${p.id}">${st.hired ? 'stuknij, żeby posłuchać · ' + p.power : 'zatrudnij: ' + fmt(st.cost) + ' · ' + p.power}</div></div></button>`; }).join('');
+  }
   $('panel').innerHTML = h;
   refreshFab();
 }
+function personIcon(p){
+  const pan = p.name.startsWith('Pan ');
+  return `<svg class="ic" viewBox="0 0 48 48" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round">
+    <path d="M8 46 Q24 28 40 46 Z" fill="${pan ? '#3a7bd5' : '#d98bb0'}"/><circle cx="24" cy="20" r="11" fill="#ffe0bd"/>
+    ${pan ? `<path d="M13 17 Q24 4 35 17" fill="${p.hair}"/>` : `<path d="M12 24 Q10 6 24 7 Q38 6 36 24 Q32 12 24 12 Q16 12 12 24 Z" fill="${p.hair}"/>`}
+    <circle cx="20" cy="20" r="1.5" fill="#1a1a1a"/><circle cx="28" cy="20" r="1.5" fill="#1a1a1a"/><path d="M20 26 Q24 28 28 26" fill="none" stroke-width="2"/></g></svg>`;
+}
 function refreshFab(){
+  document.querySelectorAll('[data-pcost]').forEach(el => {
+    const st = S.people[el.dataset.pcost]; if (!st || st.hired) return;
+    const ok = S.wiedza >= st.cost;
+    el.className = 'cost' + (ok ? '' : ' no'); el.closest('.gen').classList.toggle('off', !ok);
+  });
   GENS.forEach(g => {
     const c = document.querySelector(`[data-cost="${g.id}"]`); if (!c) return;
     const cost = genCost(g), ok = S.wiedza >= cost;
@@ -566,8 +589,6 @@ function renderPoj(){
       <span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}
       <div class="eff">${effText(c)} · <span class="cost" data-ccost="${c.id}">koszt: ${fmt(c.cost)}</span></div></button>`).join('')
     : `<div class="box hint">Na razie nic nowego. Nowe pojęcia odblokowują maszyny – kup kolejne.</div>`;
-  h += `<h3>Teczka egzaminatora</h3><div class="box"><div class="hint">Egzaminator ocenia według jawnej listy. Zobacz, za co dokładnie daje punkty – w wypracowaniu, e-mailu po angielsku i zadaniach otwartych z matmy.</div>
-     <button class="btn" data-act="teczka">Otwórz teczkę</button></div>`;
   h += `<h3>Smarowanie maszyn</h3><div class="box">
      <div>Nadbieg: <b style="font-weight:normal;font-size:22px">×${nb.toLocaleString('pl-PL',{maximumFractionDigits:2})}</b></div>
      <div class="hint">Pojęcie powtórzone w ciągu ostatnich 20 godzin jest „naoliwione” i daje maszynom kopa. Nic nie tracisz, gdy zardzewieje – po prostu nadbieg słabnie. Tak działa pamięć: powtórka po przerwie utrwala najlepiej.</div>
@@ -662,6 +683,8 @@ function refreshPanel(){
 $('panel').addEventListener('click', e => {
   const g = e.target.closest('[data-gen]');
   if (g){ buyGen(g.dataset.gen); return; }
+  const pe = e.target.closest('[data-person]');
+  if (pe){ personTap(pe.dataset.person); return; }
   const c = e.target.closest('[data-card]');
   if (c){ openCard(CARD[c.dataset.card]); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
@@ -680,13 +703,21 @@ $('panel').addEventListener('click', e => {
   if (act === 'install') install();
   if (act === 'showreports') openSheet(`<button class="close" data-close>×</button><h2>Zapisane uwagi</h2>` +
     S.reports.map(r => `<div class="box" style="font-size:16px">${new Date(r.at).toLocaleString('pl-PL')}${r.q?' · zadanie '+esc(r.q):''}<br>${esc(r.text)}</div>`).join(''));
-  if (act === 'teczka') openSheet(TECZKA);
   if (act === 'reset'){
     openSheet(`<h2>Na pewno od zera?</h2><div class="hint">Stracisz całą wiedzę, maszyny i pojęcia w tej przeglądarce.</div>
       <button class="btn" data-sheet="doreset">Tak, od zera</button> <button class="btn sec" data-close>Nie</button>`);
   }
 });
 
+function personTap(id){
+  const p = PEOPLE.find(x => x.id === id), st = S.people[id];
+  if (!st.hired){
+    if (S.wiedza < st.cost) return;
+    S.wiedza -= st.cost; st.hired = true; save(); renderFab();
+  }
+  toast(p.lines[st.line % p.lines.length], false, false, p);
+  st.line++; save();
+}
 function buyGen(id){
   const g = GENS.find(x => x.id === id), cost = genCost(g);
   if (S.wiedza < cost) return;
@@ -872,9 +903,9 @@ function importSave(){
 
 /* ---------- dymek ---------- */
 let toastT = null;
-function toast(text, anon, story){
+function toast(text, anon, story, person){
   const t = $('toast');
-  t.innerHTML = (anon ? ANON_ICON : FOX_ICON) + `<div>${esc(text)}${story ? '<div class="hint">Stuknij, żeby zamknąć. Wiadomość zostaje w zakładce Lisek.</div>' : ''}</div>`;
+  t.innerHTML = (person ? personIcon(person).replace('class="ic"', '') : anon ? ANON_ICON : FOX_ICON) + `<div>${person ? `<span style="opacity:.65">${esc(person.name)}:</span> ` : ''}${esc(text)}${story ? '<div class="hint">Stuknij, żeby zamknąć. Wiadomość zostaje w zakładce Lisek.</div>' : ''}</div>`;
   t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
   // czas na przeczytanie: ok. 0,45 s na słowo, co najmniej 8 s
   const ms = Math.max(8000, 3000 + text.split(/\s+/).length * 450);
@@ -976,10 +1007,22 @@ function loop(){
   }
   requestAnimationFrame(loop);
 }
+function checkPeople(){
+  for (const p of PEOPLE){
+    if (S.people[p.id] || S.playSec < p.min * 60) continue;
+    const cost = Math.max(100, Math.ceil(baseCps() * (1 + S.prestige.bonus) * 300));   // ok. 5 minut pracy fabryki
+    S.people[p.id] = {cost, hired:false, line:0};
+    if (!$('toast').classList.contains('show')) toast(`Do fabryki przychodzi ${p.name}. Możesz ją zatrudnić w zakładce Fabryka.`.replace('ją', p.name.startsWith('Pan ') ? 'go' : 'ją'));
+    if (tab === 'fab') renderFab();
+    break;
+  }
+}
 setInterval(() => {
+  if (document.visibilityState === 'visible') S.playSec++;
+  checkPeople();
   checkMsgs();
   if (document.visibilityState === 'visible' && !modalOpen && Date.now() > goldNext && $('golden').style.display !== 'block'){
-    spawnGold(); goldNext = Date.now() + (90 + Math.random() * 110) * 1000;
+    spawnGold(); goldNext = Date.now() + (90 + Math.random() * 110) * 1000 * (hired('komisja') ? 0.7 : 1);
   }
   if (Date.now() - sessionStart > BREAK_MS * (breaks + 1)){
     breaks++;
@@ -1179,7 +1222,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 (function offline(){
   const away = Math.min(OFFLINE_CAP_S, (Date.now() - (S.lastSave || Date.now())) / 1000);
   const saveBuff = S.buffUntil; S.buffUntil = 0;
-  const gain = baseCps() * (1 + S.prestige.bonus) * away * OFFLINE_RATE;
+  const gain = baseCps() * (1 + S.prestige.bonus) * peopleMult() * away * offRate();
   S.buffUntil = saveBuff;
   boot();
   if (away > 60 && gain > 0){ earn(gain); setTimeout(() => toast(`Gdy cię nie było, fabryka zrobiła ${fmt(gain)} wiedzy. Nie musisz tu siedzieć non stop.`), 600); }

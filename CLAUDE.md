@@ -38,7 +38,8 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Smarowanie maszyn: pojęcie powtórzone w ciągu 20 h daje „nadbieg” (do ×1,5). Rdzewienie nic nie odbiera.
 - Próbny egzamin = prestiż: 9 pytań, wiedza i maszyny się zerują, pojęcia zostają, stały bonus.
 - Zakładka „Przyszłość”: kalkulator punktów rekrutacyjnych (egzamin: polski i matematyka ×0,35, angielski ×0,3; świadectwo: oceny 18/17/14/8/2, czerwony pasek +7, wolontariat +3; konkursy do 18 pkt pominięte) i opis trzech dróg.
-- „Teczka egzaminatora” (zakładka Pojęcia, stała `TECZKA`): kryteria oceniania wypracowania, e-maila z angielskiego, zadań otwartych z matmy i zamkniętych – spisane z informatorów CKE od autorki (polski, matematyka, angielski 2024/2025; część ogólna od 2026, aktualizacja 10.10.2025). Przy zmianie informatora sprawdź ją i pytania x27–x41.
+- Ludzie (`PEOPLE`, zakładka Fabryka, sekcja „Ludzie”): 7 postaci od Pani Bożenki z okienka do Pani Ministry (fikcyjnej, „ministra”, nie „minister”). Pojawiają się po minutach gry z otwartą grą (`S.playSec`), niezależnie od etapu; zatrudnia się je raz (cena ≈ 5 min pracy fabryki, ustalana przy pojawieniu się); dają moc i po stuknięciu mówią jedno zdanie (kwestie z informatorów CKE). Nie ma ich w scenie – prostota. Zostają po próbnym egzaminie. Każda kwestia najwyżej ok. 15 słów. Imiona i nazwiska – z researchu (gałąź `research-postacie`, `docs/postacie-research.md`).
+- ZASADA (od autorki): gra ma być prosta, „dziecko sobie klika i jest fajnie”. Żadnych ścian tekstu – wiedza przez postacie i jedno zdanie naraz. Odrzucona „Teczka egzaminatora” (za dużo tekstu).
 - „Opanowanie” = odsetek kupionych pojęć. To nie jest przewidywany wynik egzaminu i tak go nie nazywamy.
 
 ## Technika
@@ -72,7 +73,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 
 ## Do zrobienia (plan)
 
-- Wypracowanie: jest „Teczka egzaminatora” (zakładka Pojęcia) i pytania o kryteria w `EXTRA`. Ewentualnie dalej: ćwiczenia z elementów (np. rozpoznaj argument vs przykład), bez pisania długich tekstów w telefonie.
+- Wypracowanie: kryteria mówi Pan Egzaminator (PEOPLE), są też pytania o kryteria w `EXTRA` (x27–x41). Ewentualnie dalej: ćwiczenia z elementów (np. rozpoznaj argument vs przykład), bez pisania długich tekstów w telefonie.
 - Finał „101%”: co się dzieje po 100% opanowania.
 - Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka w sprawdzarce. Cel przed szerszym startem: kilkaset zadań na przedmiot.
 - Szerszy start (cel: gracze spoza grupy testowej): otwarta rejestracja (kod grupy opcjonalny), polityka prywatności i regulamin (administrator danych!), własna domena, potem Google Play (Trusted Web Activity). Kanały: polecenia od dzieci, doradcy zawodowi (doradztwo zawodowe jest obowiązkowe w 7. i 8. klasie), nauczyciele, grupy rodziców, krótkie filmiki. Okno na promocję: styczeń–kwiecień 2027.
