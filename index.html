@@ -779,10 +779,10 @@ function finalBox(){
   let h = `<div class="box" style="background:#fff7d1"><h2 style="margin-top:0">Ostatnia misja: 101%</h2>`;
   if (finalDone()) return h + `<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel.</div></div>`;
   h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki, każdy na jedno stuknięcie.</div>`;
-  h += step(1, f.droga, 'Która droga cię ciekawi?', f.droga ? ((drogi.find(d => d[0] === f.droga) || [, 'Wybrane'])[1] === 'Wybrane' ? 'Wybrane na innym telefonie.' : 'Wybrane: ' + drogi.find(d => d[0] === f.droga)[1] + '.') + ' Zawsze możesz zmienić zdanie.' :
+  h += step(1, f.droga, 'Która droga cię ciekawi?', f.droga ? ((drogi.find(d => d[0] === f.droga) || [, 'Wybrane'])[1] === 'Wybrane' ? 'Wybrane na innym telefonie.' : 'Wybrane: ' + drogi.find(d => d[0] === f.droga)[1] + '.') + ' <button class="report" data-final="droga:">zmień</button>' :
     drogi.map(([k, l]) => `<button class="btn sec" style="margin:4px 4px 0 0" data-final="droga:${k}">${l}</button>`).join(''));
   h += step(2, f.prog, 'Znajdź jedną szkołę i jej próg', f.prog ? 'Sprawdzone. Teraz wiesz, do ilu punktów celujesz.' :
-    `Jedna szkoła, która ci pasuje. Sprawdź, ile punktów miała ostatnia osoba przyjęta w zeszłym roku. Wpisz w wyszukiwarkę: „progi punktowe” i nazwę miasta. Wpisz wynik do kalkulatora niżej.<br><button class="btn sec" style="margin-top:6px" data-final="prog">Sprawdzone</button>`);
+    `Jedna szkoła, która ci pasuje. Sprawdź, ile punktów miała ostatnia osoba przyjęta w zeszłym roku. Wpisz w wyszukiwarkę: „progi punktowe” i nazwę miasta. Potem porównaj go z kalkulatorem niżej.<br><button class="btn sec" style="margin-top:6px" data-final="prog">Sprawdzone</button>`);
   h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? 'Masz datę. Pójdź, popatrz, zapytaj uczniów, a nie tylko nauczycieli.' :
     `Szkoły robią dni otwarte, zwykle od marca do maja. Znajdź datę na stronie tej szkoły i zapisz ją sobie w telefonie.<br><button class="btn sec" style="margin-top:6px" data-final="dzien">Mam datę</button>`);
   return h + `</div>`;
@@ -845,7 +845,7 @@ $('panel').addEventListener('click', e => {
   const fn = e.target.closest('[data-final]');
   if (fn){
     const [k, v] = fn.dataset.final.split(':');
-    S.final = Object.assign({}, S.final, {[k]: v || true});
+    S.final = Object.assign({}, S.final, {[k]: v === '' ? false : (v || true)});
     save(); renderPrz(); updateHeader();
     checkMsgs();
     return;
