@@ -225,52 +225,60 @@ function migrate(s){
 
 /* ---------- ludzie: pojawiają się z czasem gry (minuty z otwartą grą), zatrudnia się ich raz ----------
    Kwestie na podstawie informatorów CKE (część ogólna od 2026, polski/matematyka/angielski od 2024/2025).
-   Imiona i nazwiska – do uzupełnienia po researchu (gałąź research-postacie). */
+   Imiona, nazwiska i część kwestii – z researchu (docs/postacie-research.md na gałęzi research-postacie);
+   do gry trafiły tylko kwestie potwierdzone (✔) albo wprost z informatorów. */
 const PEOPLE = [
- {id:'bozenka', name:'Pani Bożenka', role:'z okienka', desc:'Trafiła tu przypadkiem. O 15:00 już jej nie ma.', min:3, hair:'#b5835a', power:'wszystko +10%', lines:[
+ {id:'bozenka', name:'Pani Bożenka Stempel', role:'z okienka', desc:'Trafiła tu przypadkiem. Kubek „Nie dziś”, o 15:00 już jej nie ma.', min:3, hair:'#b5835a', power:'wszystko +10%', lines:[
   'Egzamin? W maju. Trzy dni: polski, matma, angielski. A teraz daj mi spokój.',
+  'Polski 10 maja, matma 11, angielski 12. Zapisz, bo nie powtórzę.',
+  'Wszystko zaczyna się o dziewiątej. Ja też zaczynam o dziewiątej. Niestety.',
   'Polski trwa 150 minut, matma 125, angielski 110. Wystarczy? Jest 14:58.',
   'Tego egzaminu nie da się oblać. Dostajesz wynik w procentach i tyle.',
-  'Wyniki? Na początku lipca. Wcześniej nie dzwoń, i tak nie odbiorę.',
+  'Wyniki szóstego lipca. W wakacje. Ja wtedy już na działce.',
   'Jest jeszcze wynik centylowy: ilu ludzi napisało gorzej od ciebie. Ciekawe, co?',
   'Ja też kiedyś pisałam egzamin. Nikt już nie pamięta mojego wyniku. Ja też nie.']},
- {id:'komisja', name:'Pan z komisji', role:'pilnuje sali w dniu egzaminu', desc:'Widzi wszystko. Nawet to, co pod ławką.', min:15, hair:'#555', power:'złote arkusze częściej', lines:[
+ {id:'komisja', name:'Pan Marian Cichoń', role:'z komisji w sali egzaminacyjnej', desc:'W maju chodzi w miękkich butach, żeby nie skrzypiały.', min:15, hair:'#555', power:'złote arkusze częściej', lines:[
   'Telefon zostaje za drzwiami. Smartwatch też. Inaczej egzamin przepada.',
   'Siedzisz sam przy stoliku. Na blacie tylko arkusz i dozwolone przybory.',
   'Nie wolno mi nic tłumaczyć w zadaniach. Nawet znacząco mrugać.',
   'Wyjść z sali można tylko za zgodą komisji. I nie do kolegi.',
+  'Polski 150 minut, matma 125, angielski 110. Pilnuję zegara za ciebie.',
   'Przeczytaj instrukcję na pierwszej stronie arkusza. Ludzie ją pomijają, a potem płaczą.']},
- {id:'zamkniete', name:'Pani od krzyżyków', role:'zna wszystkie zadania A, B, C, D', desc:'Zaznacza szybciej, niż myślisz.', min:35, hair:'#d6362f', power:'kliknięcia ×2', lines:[
+ {id:'zamkniete', name:'Pani Kamila Kratka', role:'układa zadania A, B, C, D', desc:'Krzyżówki rozwiązuje długopisem. Bez ołówka.', min:35, hair:'#d6362f', power:'kliknięcia ×2', lines:[
   'Za złą odpowiedź masz 0. Za pustą też 0. Nigdy nie zostawiaj pustych.',
   'Nie wiesz? Skreśl to, co na pewno złe. Zostaje mniej do zgadywania.',
   'Czytaj polecenie do końca. Czasem pytają, co NIE jest prawdą.',
   'W matmie zadania zamknięte to mniej więcej połowa punktów. Połowa!',
   'Zadanie zamknięte: punkt albo zero. Nie ma pół punktu za „prawie”.']},
- {id:'kurator', name:'Pani Kurator', role:'od szkół w województwie', desc:'Zna progi wszystkich szkół. Na pamięć.', min:60, hair:'#5a2d0c', power:'maszyny ×1,5', lines:[
+ {id:'kurator', name:'Pani Kurator Elżbieta Progowska', role:'od szkół w województwie', desc:'Liczy punkty szybciej niż kalkulator.', min:60, hair:'#5a2d0c', power:'maszyny ×1,5', lines:[
   'Do szkoły średniej liczy się do 200 punktów. Połowa egzamin, połowa świadectwo.',
   'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
   'Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.',
   'Szóstka na świadectwie to 18 punktów, piątka 17, czwórka 14.',
   'Pasek na świadectwie to 7 punktów. Wolontariat – 3.',
   'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
+  'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
   'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
- {id:'egzaminator', name:'Pan Egzaminator', role:'sprawdza wypracowania', desc:'Czerwony długopis, zielona herbata.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
+ {id:'egzaminator', name:'Pan Tadeusz Akapitowski', role:'egzaminator, sprawdza wypracowania', desc:'Tadeusz, ale nie Pan Tadeusz. Kocha akapity.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
   'Za wypracowanie daję do 20 punktów. To prawie połowa całego polskiego.',
   'Temat mówi, o jakiej lekturze pisać. Bez niej – zero za całość.',
   'Minimum 200 słów. Przy 180 i mniej oceniam tylko początek listy.',
   'Samo imię bohatera to za mało. Opisz scenę, która coś udowadnia.',
-  'Akapity! Jak nie widzę akapitów, nie dam punktu za kompozycję.',
+  'Akapity to punkty za kompozycję. Enter jest za darmo.',
+  'List zamiast rozprawki? Zero za temat to zero za wszystko.',
   'Opowiadanie? Dialog, zwrot akcji, puenta. Im więcej, tym więcej punktów.',
   'Gra komputerowa to nie lektura. Wiem, szkoda.',
   'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
- {id:'angielska', name:'Pani od angielskiego', role:'sprawdza e-maile z egzaminu', desc:'Mówi „Hello” nawet do kota.', min:150, hair:'#ffd23f', power:'offline: maszyny na 75%', lines:[
+ {id:'angielska', name:'Pani Monika Słówko', role:'egzaminatorka z angielskiego', desc:'Kubek „Keep calm and count words”.', min:150, hair:'#ffd23f', power:'offline: maszyny na 75%', lines:[
   'E-mail ma mieć 50–120 słów. Poniżej 40 oceniam tylko treść.',
   'W poleceniu są trzy punkty. Napisz o każdym, najlepiej po dwa szczegóły.',
   '„Very nice” nic mi nie mówi. „Big screen and soft seats” – to rozumiem.',
   'Nie skacz po czasach. Wczoraj to przeszły, jutro to przyszły.',
   'Za treść 4 punkty, za resztę po 2. Razem 10.']},
- {id:'ministra', name:'Pani Ministra', role:'edukacji (całkiem zmyślona)', desc:'Zaangażowana na 101%.', min:220, hair:'#2e5e46', power:'wszystko ×2', lines:[
+ {id:'ministra', name:'Pani Ministra Agata Setna', role:'edukacji (całkiem zmyślona)', desc:'Zaangażowana na 101%. Zawsze ma zeszyt w kratkę.', min:220, hair:'#2e5e46', power:'wszystko ×2', lines:[
   'Nie pytam, czy dasz radę. Pytam, którą szkołę wybierasz.',
+  'Arkusze, odpowiedzi i zasady oceniania są jawne. Każdy może je przeczytać.',
+  'W 7. i 8. klasie masz doradztwo zawodowe. Wykorzystaj je, pytaj o wszystko.',
   '100% to sufit arkusza. 101. procent to twój własny plan.',
   'Kawałek dziennie wystarczy. Mózg lubi powtórki, nie maratony.',
   'Zrób sobie przerwę. Wypoczęta głowa liczy szybciej.',
