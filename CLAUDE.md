@@ -82,7 +82,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 ## Do zrobienia (plan)
 
 - Wypracowanie: kryteria mówi Pan Egzaminator (PEOPLE), są też pytania o kryteria w `EXTRA` (x27–x41). Ewentualnie dalej: ćwiczenia z elementów (np. rozpoznaj argument vs przykład), bez pisania długich tekstów w telefonie.
-- Finał „101%”: co się dzieje po 100% opanowania.
+- Finał „101%”: propozycja na gałęzi `final-101` (czeka na akceptację autorki) – „Ostatnia misja” na górze zakładki Przyszłość, odblokowana przy 100% opanowania albo 1. Kosmicznej fabryce: 1) która droga cię ciekawi (liceum/technikum/branżówka/jeszcze nie wiem), 2) znajdź próg jednej szkoły, 3) data dnia otwartego. Każdy krok = 1 stuknięcie, po trzech licznik pokazuje 101% i Lisek mówi wiadomość `final101`. Wybrana droga zostaje w telefonie (payload wysyła tylko „tak”).
 - Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka w sprawdzarce. Cel przed szerszym startem: kilkaset zadań na przedmiot.
 - Szerszy start (cel: gracze spoza grupy testowej): otwarta rejestracja i regulamin – zrobione (11.12.2026; autorka musi uruchomić 003 w Supabase), strona dla dorosłych – czat „101% – strona dla dorosłych”, gałąź `dla-doroslych`; zadania z arkuszy CKE – czat „101% – zadania z arkuszy CKE”, gałąź `zadania-cke`. Dalej: własna domena, potem Google Play (Trusted Web Activity). Kanały: polecenia od dzieci, doradcy zawodowi (doradztwo zawodowe jest obowiązkowe w 7. i 8. klasie), nauczyciele, grupy rodziców, krótkie filmiki. Okno na promocję: styczeń–kwiecień 2027.
 - Balans ekonomii – ustawiony na wyczucie, do poprawy po uwagach dzieci.

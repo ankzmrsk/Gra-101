@@ -368,7 +368,11 @@ const MSGS = [
  {id:'orbita', from:'Lisek', c:() => S.gens.orbita >= 1,
   text:"Z orbity widać, że świat jest dużo większy niż twoja szkoła, twoje miasto i ten egzamin. Egzamin to drzwi, nie cel. Ale warto samemu wybrać, które drzwi."},
  {id:'sto',    from:'Lisek', c:() => ownedCount() === CARDS.length,
-  text:"Licznik stanął na 100%. Dalej się nie da – tak mówi system. Ale 101. procent nie stoi w żadnym arkuszu. Szukamy go dalej. Wkrótce."},
+  text:"Licznik stanął na 100%. Dalej się nie da – tak mówi system. Ale 101. procent nie stoi w żadnym arkuszu. Jest w zakładce Przyszłość. Chodź."},
+ {id:'final101', from:'Lisek', c:() => finalDone(),
+  text:"101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel. Mało kto dochodzi aż tutaj. Serio."},
+ {id:'final1', from:'Lisek', c:() => S.gens.kosmos >= 1 && ownedCount() < CARDS.length,
+  text:"Zanim dojdziesz do 100%: w zakładce Przyszłość czeka ostatnia misja. Ta, której nie ma w żadnym arkuszu."},
 ];
 
 /* ---------- zapis ---------- */
@@ -444,6 +448,12 @@ function mastery(s){
   return Math.round(all.filter(c => owned(c.id)).length / all.length * 100);
 }
 function masteryAll(){ return Math.round((mastery('mat') + mastery('pol') + mastery('ang')) / 3); }
+/* ---------- finał „101%” ----------
+   Ostatnia misja w zakładce Przyszłość: trzy kroki, każdy jedno stuknięcie. 101. procent to świadomy wybór,
+   co dalej – tego arkusz nie mierzy. Odblokowuje się przy 100% opanowania albo po pierwszej Kosmicznej fabryce.
+   Wybrana droga zostaje w telefonie (nie idzie na serwer – patrz payload()). */
+const finalOpen = () => ownedCount() === CARDS.length || S.gens.kosmos > 0;
+const finalDone = () => !!(S.final && S.final.droga && S.final.prog && S.final.dzien);
 function earn(n){ S.wiedza += n; S.total += n; S.allTime += n; }
 
 /* ---------- rysunki ---------- */
@@ -740,7 +750,7 @@ let sliders = null;
 function renderPrz(){
   if (!sliders) sliders = {pol:mastery('pol'), mat:mastery('mat'), ang:mastery('ang')};
   const sel = k => `<select data-grade="${k}">${Object.entries(GRADE_PTS).map(([v,l]) => `<option value="${v}" ${S.grades[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
-  let h = `<h2>Po co te procenty?</h2>
+  let h = finalBox() + `<h2>Po co te procenty?</h2>
   <div class="hint">Po ósmej klasie wybierasz szkołę. Do szkoły dostajesz się za punkty – maksymalnie 200. Połowa to egzamin, połowa to świadectwo. Każda szkoła i każda klasa ma swój próg: ile punktów miała osoba, która dostała się jako ostatnia.</div>
   <div class="box"><h3 style="margin-top:0">Kalkulator punktów</h3>
    <div class="hint">Suwaki startują od twojego opanowania w grze. Przesuń je i zobacz, co się zmienia.</div>
@@ -760,6 +770,22 @@ function renderPrz(){
   <div class="box" style="border-style:dashed;box-shadow:none"><h3 style="margin-top:0">Wkrótce: wypracowanie</h3><div class="hint">Pokażemy, za co egzaminator daje punkty w wypracowaniu – i jak zbierać je po kolei, element po elemencie.</div></div>`;
   $('panel').innerHTML = h;
   calcPts();
+}
+function finalBox(){
+  if (!finalOpen()) return '';
+  const f = S.final || {};
+  const step = (n, done, title, body) => `<div style="margin:10px 0;${done ? 'opacity:.6' : ''}"><b style="font-weight:normal;font-size:20px">${done ? '✓' : n + '.'} ${title}</b><div class="hint">${body}</div></div>`;
+  const drogi = [['lo','Liceum'],['tech','Technikum'],['bran','Branżówka'],['nie','Jeszcze nie wiem']];
+  let h = `<div class="box" style="background:#fff7d1"><h2 style="margin-top:0">Ostatnia misja: 101%</h2>`;
+  if (finalDone()) return h + `<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel.</div></div>`;
+  h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki, każdy na jedno stuknięcie.</div>`;
+  h += step(1, f.droga, 'Która droga cię ciekawi?', f.droga ? ((drogi.find(d => d[0] === f.droga) || [, 'Wybrane'])[1] === 'Wybrane' ? 'Wybrane na innym telefonie.' : 'Wybrane: ' + drogi.find(d => d[0] === f.droga)[1] + '.') + ' Zawsze możesz zmienić zdanie.' :
+    drogi.map(([k, l]) => `<button class="btn sec" style="margin:4px 4px 0 0" data-final="droga:${k}">${l}</button>`).join(''));
+  h += step(2, f.prog, 'Znajdź jedną szkołę i jej próg', f.prog ? 'Sprawdzone. Teraz wiesz, do ilu punktów celujesz.' :
+    `Jedna szkoła, która ci pasuje. Sprawdź, ile punktów miała ostatnia osoba przyjęta w zeszłym roku. Wpisz w wyszukiwarkę: „progi punktowe” i nazwę miasta. Wpisz wynik do kalkulatora niżej.<br><button class="btn sec" style="margin-top:6px" data-final="prog">Sprawdzone</button>`);
+  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? 'Masz datę. Pójdź, popatrz, zapytaj uczniów, a nie tylko nauczycieli.' :
+    `Szkoły robią dni otwarte, zwykle od marca do maja. Znajdź datę na stronie tej szkoły i zapisz ją sobie w telefonie.<br><button class="btn sec" style="margin-top:6px" data-final="dzien">Mam datę</button>`);
+  return h + `</div>`;
 }
 function calcPts(){
   const ex = sliders.pol * 0.35 + sliders.mat * 0.35 + sliders.ang * 0.3;
@@ -816,6 +842,14 @@ $('panel').addEventListener('click', e => {
   if (pe){ personTap(pe.dataset.person); return; }
   const c = e.target.closest('[data-card]');
   if (c){ openCard(CARD[c.dataset.card]); return; }
+  const fn = e.target.closest('[data-final]');
+  if (fn){
+    const [k, v] = fn.dataset.final.split(':');
+    S.final = Object.assign({}, S.final, {[k]: v || true});
+    save(); renderPrz(); updateHeader();
+    checkMsgs();
+    return;
+  }
   const pt = e.target.closest('[data-pet]');
   if (pt){ S.pet = pt.dataset.pet; save(); renderPet(); renderLis(); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
@@ -1131,7 +1165,8 @@ function updateHeader(){
   const d = Math.max(0, Math.ceil((EXAM_DATE - Date.now()) / 864e5));
   $('days').textContent = d;
   const m = masteryAll();
-  $('mP').textContent = m + '%'; $('mF').style.width = m + '%';
+  const m101 = finalDone() ? 101 : m;
+  $('mP').textContent = m101 + '%'; $('mF').style.width = Math.min(100, m101) + '%';
   const bf = $('buff');
   if (buffOn()){ bf.style.display = 'block'; bf.textContent = `Przeciek ×7 · ${Math.ceil((S.buffUntil - Date.now())/1000)} s`; }
   else bf.style.display = 'none';
@@ -1208,12 +1243,14 @@ async function rpc(fn, args, keepalive){
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
-function payload(){ const p = Object.assign({}, S); delete p.reports; delete p.grades; return p; }   // oceny z kalkulatora zostają w telefonie
+function payload(){ const p = Object.assign({}, S); delete p.reports; delete p.grades; if (p.final) p.final = {prog:p.final.prog, dzien:p.final.dzien, droga:p.final.droga ? 'tak' : undefined}; return p; }   // oceny z kalkulatora zostają w telefonie
 function adopt(save){
   if (!save || typeof save.allTime !== 'number' || save.allTime <= S.allTime) return false;
   const keep = {reports:S.reports, sound:S.sound, accAsked:true, grades:S.grades};
+  const keepFinal = S.final;
   S = Object.assign(fresh(), migrate(save), keep);
   S.gens = Object.assign(fresh().gens, save.gens);
+  if (S.final && S.final.droga === 'tak' && keepFinal && keepFinal.droga) S.final.droga = keepFinal.droga;   // wybrana droga zostaje z telefonu
   sceneK = -1; sliders = null; save_(); boot();
   return true;
 }
