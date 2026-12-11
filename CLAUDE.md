@@ -16,6 +16,7 @@ Graczami są dzieci z grupy testowej prowadzonej przez autorkę projektu. Grają
 - Zero danych osobowych: bez imion, nazwisk, maili i adresów IP w bazie. Login to ksywka (podpowiedź, żeby nie wpisywać imienia i nazwiska, oraz przycisk „Wylosuj ksywkę”).
 - Żadna szkoła nie jest „dla gorszych”. Liceum, technikum i branżówkę pokazujemy bez wartościowania. Przekaz: wybieraj świadomie, zamiast trafiać przypadkiem.
 - Ton motywacyjny: „pokaż, nie mów”. Konkretne liczby i konsekwencje zamiast haseł. Narrator jest lojalny wobec gracza i trochę cyniczny wobec systemu, ale nie moralizuje.
+- Gra ma wyglądać, jakby zrobił ją kujon, który sam szykuje się do egzaminu: prosto, po koleżeńsku. Żadnych tekstów w stylu szkolnej poradni (telefony zaufania, odsyłanie do pedagoga, „pamiętaj, że…”). Porada ma brzmieć jak trik od kogoś z klasy, nie jak plakat z gabinetu.
 - Nauczyciele: klimat „horyzont jest szerszy, niż widać ze szkolnej ławki”, „nikt nie wie wszystkiego, więc sprawdzamy”. NIE „nauczyciel się nie zna” – dzieci do maja od nich zależą (oceny to połowa punktów rekrutacyjnych).
 - Teksty do dziecka pisane neutralnie płciowo (2. osoba, czas teraźniejszy: „masz”, „zdobywasz”, bez „zrobiłeś/zrobiłaś”).
 - Poprawna polszczyzna: polskie cudzysłowy „…”, półpauza –, przecinek dziesiętny.
@@ -70,6 +71,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Kod odzyskiwania z kilku słów – dzieci go zgubią.
 - Hasło z 4 obrazków + wybór siebie z listy grupy – nawet autorka zapomniała obrazków. Zastąpione loginem i hasłem.
 - Artefakty claude.ai jako hosting – wymagają konta Claude, którego dzieci nie mają.
+- Telefon zaufania (116 111) i odsyłanie do pedagoga w tekstach gry – brzmi jak szkolna poradnia, gra traci autentyczność.
 
 ## Do zrobienia (plan)
 
