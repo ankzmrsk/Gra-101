@@ -26,6 +26,57 @@ Rekrutacja: harmonogram ustala kurator każdego województwa (zwykle do końca s
 
 Do sprawdzenia w oryginale, gdy będzie dostęp: komunikat CKE o przyborach na 2027 (zwykle z sierpnia), „Informacja o sposobie organizacji i przeprowadzania egzaminu ósmoklasisty” na 2026/2027 (czas na przeniesienie odpowiedzi na kartę, wyjście z sali) i liczba punktów z arkusza z języka obcego.
 
+## Weryfikacja z informatorami (11.12.2026)
+
+Autorka przesłała PDF-y: Informator – część ogólna od 2026 (wersje z 20.08.2025 i 10.10.2025; różnią się tylko zdaniem o uczniach z Ukrainy i wyborze języka), informatory z polskiego, matematyki i angielskiego od 2024/2025 oraz Dz.U. 2024 poz. 996 (podstawa programowa). Strony poniżej to numery z PDF-u (stopka informatora). Oznaczenie [CO] = część ogólna, [POL], [MAT], [ANG].
+
+Nowe albo zmienione fakty:
+- Zespół nadzorujący: co najmniej 1 nauczyciel z innej szkoły; nauczyciel przedmiotu, z którego jest egzamin, nie jest powoływany [CO s. 7]. Poprawiłem opis postaci 2.
+- Czas na przeniesienie odpowiedzi na kartę wlicza się do czasu egzaminu (150/125/110 min) [CO s. 7] – nie ma osobnych „dodatkowych minut”.
+- Zadania zamknięte sprawdzają czytniki kart odpowiedzi; zadania otwarte – egzaminatorzy wyznaczeni przez dyrektora OKE, często na ekranie komputera (system OnE, e-ocenianie) [CO s. 8].
+- Wynik centylowy = odsetek zdających z wynikiem takim samym lub niższym; przykład: centyl 82 z matmy → 18% miało wyższy [CO s. 9]. Przykład procentowy: 26 z 30 pkt z matmy = 87%.
+- Laureat/finalista olimpiady albo laureat konkursu wojewódzkiego: na zaświadczeniu „zwolniony/zwolniona”, 100% i centyl 100 [CO s. 10].
+- Unieważnienie w terminie głównym → piszesz ten przedmiot w terminie dodatkowym (czerwiec); unieważnienie w terminie dodatkowym → wynik 0% [CO s. 13].
+- Telefon, smartwatch, odtwarzacz mp3: wniesienie „każdorazowo” skutkuje unieważnieniem; wyjątek – urządzenie z aplikacją do monitorowania zdrowia (np. pompa insulinowa) na zasadach z komunikatu o dostosowaniach [CO s. 8].
+- Wyjście z sali: w uzasadnionej sytuacji, za zgodą przewodniczącego zespołu nadzorującego, bez kontaktu z innymi [CO s. 8].
+- Zastrzeżenia do przebiegu egzaminu: 2 dni robocze od egzaminu [CO s. 15]. Wgląd do pracy: 6 miesięcy od zaświadczenia, co najmniej 30 minut, można robić zdjęcia pracy; potem wniosek o weryfikację sumy punktów w 2 dni robocze [CO s. 16–17].
+- Deklaracja języka obcego do 30 września, zmiana do ok. 15 lutego [CO s. 6].
+- Rekrutację reguluje teraz rozporządzenie MEN z 3 kwietnia 2025 r. (Dz.U. poz. 464) [CO s. 4, przypis 7], a nie to z 2019 r. Wartości 18/17/14/8/2, 7, 3 i 0,35/0,3 potwierdziłem wcześniej tylko w starszym akcie i stronach kuratoriów – nowego tekstu nie czytałem. Do sprawdzenia.
+- Polski: część I – ok. 20 zadań, 25 pkt (ok. połowa za otwarte); wypracowanie 20 pkt; razem 45 pkt; teksty w części I łącznie do 1000 wyrazów [POL s. 8]. Lista lektur obowiązkowych jest wydrukowana na początku arkusza [POL s. 7, przypis 5].
+- Polski, ważne na 2027: ograniczenie, że zadania o lekturach z klas IV–VI dotyczą tylko fragmentu z arkusza, dotyczyło lat szkolnych 2024/2025 i 2025/2026 [POL s. 6, przypis 3]. W 2026/2027 go już nie ma – może być pytanie o całą lekturę z klas IV–VI.
+- Polski: zadania zamknięte i z luką są oceniane 0–1 albo 0–1–2 (punkt za odpowiedź częściowo poprawną) [POL s. 9]. W matematyce i angielskim zadanie zamknięte to zawsze 1 albo 0 [MAT s. 7, ANG s. 10].
+- Polski, opowiadanie: 5 pkt za elementy twórcze wymaga m.in. funkcjonalnego wykorzystania co najmniej 6 elementów (opis, charakterystyka, czas i miejsce akcji, zwrot akcji, puenta, punkt kulminacyjny, dialog, monolog, retrospekcja); 3 pkt – co najmniej 4 [POL s. 10]. Wypracowanie bez rozwinięcia (np. sam wstęp) = 0 w każdym kryterium [POL s. 11].
+- Matematyka: 20–21 zadań; 14–15 zamkniętych (14–15 pkt) i 5–6 otwartych (15–16 pkt), razem 30; najpierw zamknięte, potem otwarte [MAT s. 6–7].
+- Angielski: 45–55 zadań w 12–15 wiązkach; części: słuchanie, funkcje językowe, czytanie, środki językowe, wypowiedź pisemna; nagranie ok. 20–30 minut, każdy tekst odtwarzany dwa razy, instrukcje nagrane po polsku [ANG s. 7]. Wypowiedź pisemna: jedno zadanie bez wyboru, ok. 20% wyniku [ANG s. 9]. Łącznej liczby punktów arkusza informator nie podaje.
+
+Nadal niepotwierdzone: lista przyborów na 2027 (informator odsyła do komunikatu dyrektora CKE z sierpnia), tekst rozporządzenia rekrutacyjnego z 2025 r.
+
+### Kwestie, które są teraz w grze (gałąź main, `PEOPLE` w `index.html`) – wynik sprawdzenia
+
+Większość kwestii zgadza się z informatorami. Do poprawy albo przemyślenia:
+
+| Postać | Kwestia w grze | Problem | Propozycja |
+|---|---|---|---|
+| Bożenka | „Jest jeszcze wynik centylowy: ilu ludzi napisało gorzej od ciebie.” | Centyl liczy wyniki takie same lub niższe [CO s. 9] | „Jest jeszcze centyl: ilu ludzi napisało tak samo jak ty albo gorzej.” |
+| Cichoń | „Telefon zostaje za drzwiami. Smartwatch też. Inaczej egzamin przepada.” | Unieważniony przedmiot piszesz w czerwcu, nie „przepada” [CO s. 13] | „…Inaczej ten przedmiot piszesz jeszcze raz, w czerwcu.” |
+| Cichoń | opis roli „z komisji w sali egzaminacyjnej” | Zgodny, ale można dodać prawdziwy szczegół | Nowa kwestia: „Jestem z innej szkoły. I nie uczę przedmiotu, który dziś piszesz.” [CO s. 7] |
+| Kratka | „Zadanie zamknięte: punkt albo zero. Nie ma pół punktu za »prawie«.” | Prawda dla matmy i angielskiego, nie dla polskiego (tam bywa 0–1–2) [POL s. 9] | „W matmie i angielskim zamknięte to punkt albo zero. Bez »prawie«.” |
+| Akapitowski | „Opowiadanie? Dialog, zwrot akcji, puenta. Im więcej, tym więcej punktów.” | Liczy się funkcjonalne użycie; progi 4 i 6 elementów [POL s. 10] | „Na 5 punktów potrzebujesz co najmniej 6 elementów: dialog, zwrot akcji, puenta…” |
+| Kurator | 5 kwestii o punktach rekrutacyjnych | Oparte na starym rozporządzeniu; nowe: Dz.U. 2025 poz. 464 | Sprawdzić w nowym akcie; najpewniej bez zmian, ale nie czytałem |
+| Ministra | „Nie porównuj się z innymi. Punkty nie są rozdzielane między was.” | Wynik procentowy rzeczywiście nie zależy od innych, ale centyl i rekrutacja – tak | „…Twój procent zależy tylko od twoich odpowiedzi.” |
+
+Nowe kwestie z informatorów, gotowe do użycia (wszystkie ✔):
+- Kratka: „Kartę z zamkniętymi sprawdza maszyna. Zaznaczaj wyraźnie, bo czytnik nie zgaduje.” [CO s. 8] (druga część to rada, nie cytat).
+- Kratka: „W matmie najpierw są zamknięte, potem otwarte. Nie utknij na początku.” [MAT s. 7]
+- Akapitowski: „Lista lektur jest wydrukowana na początku arkusza. Nie musisz jej pamiętać.” [POL s. 7]
+- Akapitowski: „Sam wstęp bez rozwinięcia to zero w każdym kryterium.” [POL s. 11]
+- Akapitowski: „Oceniam na ekranie komputera. Twoje pismo widzę jako skan.” [CO s. 8]
+- Słówko: „Nagranie leci dwa razy. Instrukcje są po polsku.” [ANG s. 7]
+- Słówko: „Wypowiedź pisemna to około jednej piątej wyniku z angielskiego.” [ANG s. 9]
+- Bożenka: „Język obcy wybierasz do 30 września. Zmiana do połowy lutego.” [CO s. 6]
+- Ministra: „Wynik możesz obejrzeć: pół roku na wgląd. Wolno nawet robić zdjęcia.” [CO s. 16–17]
+- Ministra: „Laureat konkursu wojewódzkiego ma na zaświadczeniu 100%. Bez pisania.” [CO s. 10]
+
 ---
 
 ## 1. Pani Bożenka z okienka – Bożena Stempel
@@ -58,7 +109,7 @@ Moc (luźno): „Godziny urzędowania” – maszyny w trybie offline pracują p
 
 ## 2. Członek zespołu nadzorującego – Pan Marian Cichoń
 
-Czym się zajmuje: zespół nadzorujący to co najmniej dwóch nauczycieli w sali; co najmniej jeden pracuje w szkole, w której jest egzamin [S9]. Zespoły powołuje dyrektor szkoły jako przewodniczący zespołu egzaminacyjnego i szkoli ich z procedur [S9]. Pilnują samodzielności pracy, czasu, przyborów; przy ściąganiu egzamin przerywa przewodniczący zespołu egzaminacyjnego [S6]. Nauczyciel przedmiotu, z którego jest egzamin, zwykle nie nadzoruje tego egzaminu (✖ – nie znalazłem tego w źródle w tej sesji, nie używać).
+Czym się zajmuje (POPRAWIONE po lekturze informatora, część ogólna, s. 7): zespół nadzorujący to co najmniej 2 nauczycieli, w tym co najmniej 1 z innej szkoły; nie powołuje się do niego nauczycieli przedmiotu, z którego jest egzamin. Pierwsza wersja tego pliku (za Portalem Oświatowym i rozporządzeniem z 2019 r.) podawała odwrotnie – to było nieaktualne. Członkowie zespołu nie mogą wyjaśniać ani komentować zadań (s. 8). Decyzję o unieważnieniu w trakcie egzaminu podejmuje przewodniczący zespołu egzaminacyjnego, zwykle dyrektor szkoły (s. 12).
 
 Charakter:
 - Nauczyciel geografii, w maju chodzi w miękkich butach, żeby nie skrzypiały. Stąd nazwisko.
