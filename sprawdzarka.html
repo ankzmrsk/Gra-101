@@ -50,6 +50,7 @@ textarea{font:inherit;width:100%;border:2px solid var(--ink);border-radius:8px;p
   <div id="list"></div>
 </main>
 <script src="tresci.js"></script>
+<script src="tresci-nowe.js"></script><!-- zadania czekające na sprawdzenie; gra ich nie wczytuje -->
 <script>
 'use strict';
 const SB_URL = 'https://tfzuljxjyicfypmbjbel.supabase.co';
@@ -62,6 +63,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const ITEMS = [];
 for (const s of ['mat','pol','ang']) CARDS_RAW[s].forEach((c, i) => ITEMS.push(Object.assign({id:s + (i + 1), s, kind:'pojęcie'}, c)));
 EXTRA.forEach((e, i) => ITEMS.push(Object.assign({id:'x' + i, kind:'złoty arkusz'}, e)));
+// NOWE (tresci-nowe.js): jeszcze nie w grze – na górze listy. Po zatwierdzeniu przenosimy je na koniec EXTRA.
+if (typeof NOWE !== 'undefined') ITEMS.unshift(...NOWE.map((e, i) => Object.assign({id:'n' + i, kind:'NOWE – jeszcze nie w grze'}, e)));
 
 let R = {}; try { R = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
 let filter = 'todo', subj = 'all';

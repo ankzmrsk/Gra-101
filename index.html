@@ -796,7 +796,7 @@ function renderLis(){
   <h2>Co nie gra?</h2><div class="box"><div class="hint">Nudzi? Za trudne? Coś się zepsuło? Zadanie ma błąd? Napisz. Nie podpisuj się imieniem.</div>
     <textarea id="fbText" rows="3" maxlength="600"></textarea><div style="margin-top:8px"><button class="btn" data-act="fb">Wyślij</button></div>
     ${S.reports.some(r => !r.sent) ? `<div class="hint" style="margin-top:8px">Czekają na wysłanie: ${S.reports.filter(r => !r.sent).length}. Wyślą się same, gdy będzie internet.</div>` : ''}</div>
-  <div class="hint" style="text-align:center;margin-top:20px">101% · prototyp · <a href="prywatnosc.html">prywatność</a> · <button class="report" data-act="reset">zacznij od zera</button></div>`;
+  <div class="hint" style="text-align:center;margin-top:20px">101% · prototyp · <a href="prywatnosc.html">prywatność</a> · <a href="regulamin.html">regulamin</a> · <button class="report" data-act="reset">zacznij od zera</button></div>`;
   $('panel').innerHTML = h;
 }
 
@@ -1310,14 +1310,14 @@ function registerForm(err, keep){
   keep = keep || {};
   openSheet(`<button class="close" data-close>×</button><h2>Nowe konto</h2>
     <form id="rf" autocomplete="on">
-      <label>Kod grupy <span class="hint">(dostajesz go razem z linkiem do gry)</span><input type="text" id="rg" autocomplete="off" autocapitalize="characters" spellcheck="false" required value="${esc(keep.g || localStorage.getItem(KOD_KEY) || '')}" placeholder="np. LIS-1234"></label>
+      <label>Kod grupy <span class="hint">– tylko jeśli masz (np. od nauczyciela). Bez kodu też działa.</span><input type="text" id="rg" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(keep.g || localStorage.getItem(KOD_KEY) || '')}" placeholder="np. LIS-1234"></label>
       <label>Login <span class="hint">– wymyśl ksywkę, nie wpisuj imienia i nazwiska</span>
         <input type="text" name="username" id="ru" autocomplete="username" autocapitalize="off" spellcheck="false" required minlength="3" maxlength="24" value="${esc(keep.u || '')}"></label>
       <button class="btn sec" type="button" id="rrand">Wylosuj ksywkę</button>
       <label>Hasło <span class="hint">(co najmniej 6 znaków)</span><input type="password" name="password" id="rp" autocomplete="new-password" required minlength="6" maxlength="72"></label>
       ${showPass}
       <div class="err">${err || ''}</div>
-      <div class="hint" style="margin:6px 0">Zapisujemy tylko login, zaszyfrowane hasło i postęp gry. <a href="prywatnosc.html">Więcej o prywatności</a></div>
+      <div class="hint" style="margin:6px 0">Zapisujemy tylko login, zaszyfrowane hasło i postęp gry. Zakładając konto, zgadzasz się na <a href="regulamin.html">regulamin</a> (krótki, serio). <a href="prywatnosc.html">Więcej o prywatności</a></div>
       <button class="btn wide" type="submit" id="rgo">Załóż konto</button>
     </form>
     <div style="height:10px"></div><button class="btn sec wide" id="tolog">Mam już konto</button>`);
@@ -1333,7 +1333,9 @@ function registerForm(err, keep){
     try {
       const r = await rpc('register', {p_group:k.g, p_login:k.u, p_pass:$('rp').value, p_save:payload()});
       if (!r.ok){
-        const msg = {group:'Nie ma takiej grupy. Sprawdź kod.', taken:'Ten login jest już zajęty. Wymyśl inny albo wylosuj.',
+        const msg = {group: k.g ? 'Nie ma takiej grupy. Sprawdź kod albo zostaw to pole puste.' : 'Zakładanie konta bez kodu jeszcze nie działa. Na razie grasz bez konta – postęp zostaje w telefonie.',
+                     busy:'Dużo osób zakłada teraz konta. Spróbuj za godzinę – do tego czasu grasz bez konta, nic nie przepada.',
+                     full:'Ta grupa jest już pełna. Zostaw pole z kodem puste.', taken:'Ten login jest już zajęty. Wymyśl inny albo wylosuj.',
                      login:'Login: 3–24 znaki, litery, cyfry, kropka, myślnik albo podkreślnik.', pass:'Hasło musi mieć od 6 do 72 znaków.'}[r.err];
         return registerForm(msg || 'Nie udało się założyć konta (' + r.err + ').', k);
       }
