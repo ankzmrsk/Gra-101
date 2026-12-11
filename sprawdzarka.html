@@ -99,7 +99,7 @@ function render(){
       ${i.t ? `<div style="font-size:21px;margin-top:4px">${esc(i.t)}</div><div class="concept">${esc(i.x)}</div>` : ''}
       <div class="q">${esc(i.q)}</div>
       <ul>${i.o.map((o, k) => `<li class="${k === 0 ? 'c' : 'w'}">${esc(o)}</li>`).join('')}</ul>
-      <div class="why">Wyjaśnienie po odpowiedzi: ${esc(i.w || '–')}</div>
+      <div class="why">Wyjaśnienie po odpowiedzi: ${esc(i.w || '–')}</div>${i.z ? `<div class="why">Źródło: ${esc(i.z)} – porównaj z arkuszem</div>` : ''}
       ${r ? `<div class="verdict">${r.v === 'ok' ? '✓ OK' : '✗ Błąd: ' + esc(r.note || '')} · <button class="link" data-undo="${i.id}" style="font:inherit;font-size:15px;background:none;border:none;text-decoration:underline">zmień</button></div>` :
       `<div class="btns"><button class="yes" data-ok="${i.id}">OK</button><button class="no" data-bad="${i.id}">Błąd</button></div><div data-note="${i.id}"></div>`}
     </div>`;

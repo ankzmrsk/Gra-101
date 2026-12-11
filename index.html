@@ -897,7 +897,7 @@ function ask(q, opts){
     document.querySelectorAll('.opt').forEach((x, i) => { if (order[i] === correct) x.classList.add('ok'); });
     if (!ok) b.classList.add('bad');
     const res = opts.onResult(ok) || {};
-    $('after').innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? (res.msg || 'Dobrze!') : 'Nie tym razem.'} ${esc(q.w || '')}</div>
+    $('after').innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? (res.msg || 'Dobrze!') : 'Nie tym razem.'} ${esc(q.w || '')}${q.z ? `<div style="opacity:.6;font-size:15px;margin-top:4px">${esc(q.z)}</div>` : ''}</div>
       <button class="btn wide" id="nx">${res.next || 'Dalej'}</button>`;
     $('nx').onclick = () => { qLock = false; (res.then || closeSheet)(); };
   };
