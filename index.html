@@ -202,7 +202,7 @@ const GENS = [
   {id:'biblio',  name:'Biblioteka',      desc:'Ktoś to już kiedyś wyjaśnił.',         base:130000, rate:260,   scene:'Biblioteka'},
   {id:'fabryka', name:'Fabryka arkuszy', desc:'Taśma zadań z każdego działu.',        base:1.4e6,  rate:1400,  scene:'Fabryka arkuszy'},
   {id:'siec',    name:'Sieć miejska',    desc:'Tysiące ósmoklasistów online.',        base:2e7,    rate:7800,  scene:'Miasto'},
-  {id:'kurator', name:'Kuratorium oświaty', desc:'Urząd od szkół w województwie. Wie, ile punktów trzeba było w zeszłym roku.', base:3.3e8, rate:44000, scene:'Kuratorium'},
+  {id:'kurator', name:'Segregator z wynikami', desc:'Z kuratorium. Ile punktów trzeba było w zeszłym roku do której szkoły.', base:3.3e8, rate:44000, scene:'Kuratorium'},
   {id:'cke',     name:'Centrala CKE',    desc:'Tu powstają arkusze. I lista, za co dokładnie są punkty.', base:4.5e9, rate:3e5, scene:'Centrala CKE'},
   {id:'polska',  name:'Cała Polska',     desc:'Kilkaset tysięcy ósmoklasistów, jeden egzamin.', base:6e10, rate:2e6, scene:'Polska z lotu ptaka'},
   {id:'strato',  name:'Balon stratosferyczny', desc:'Z góry widać szkoły w innych miastach.', base:8e11, rate:1.3e7, scene:'Stratosfera'},
@@ -770,6 +770,7 @@ function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ cons
 /* opts: {title, concept, onResult(ok), cooldown, nextLabel, noClose} */
 function ask(q, opts){
   const correct = q.o[0];
+  if (q.id) (S.seen = S.seen || {})[q.id] = Math.floor(Date.now() / 1000);
   const order = shuffle(q.o);
   qLock = !!opts.noClose;
   openSheet(`${opts.noClose?'':'<button class="close" data-close>×</button>'}
@@ -835,10 +836,13 @@ function review(){
 
 /* ---------- złoty arkusz ---------- */
 let goldNext = Date.now() + 45000, goldTimer = null, recentQ = [];
+// Najpierw zadania, których gracz dawno nie widział (albo wcale): bierzemy losowo z „najstarszej” trzeciej części puli.
+const seenAt = q => (S.seen && S.seen[q.id]) || 0;
+const staleFirst = pool => shuffle(pool).sort((a, b) => seenAt(a) - seenAt(b));
 function goldPool(){
   const pool = EXTRA_Q.concat(CARDS.filter(c => owned(c.id)));
-  const p = pool.filter(q => !recentQ.includes(q.id));
-  return p.length ? p : pool;
+  const p = staleFirst(pool.filter(q => !recentQ.includes(q.id)));
+  return p.length ? p.slice(0, Math.max(1, Math.ceil(p.length / 3))) : pool;
 }
 function spawnGold(){
   const g = $('golden');
@@ -877,7 +881,11 @@ $('golden').addEventListener('click', e => {
 
 /* ---------- próbny egzamin (prestiż) ---------- */
 function probny(){
-  const pick = s => shuffle(EXTRA_Q.filter(q => q.s === s).concat(CARDS.filter(c => c.s === s && owned(c.id)))).slice(0, 3);
+  const pick = s => {
+    const all = staleFirst(EXTRA_Q.filter(q => q.s === s).concat(CARDS.filter(c => c.s === s && owned(c.id))));
+    const fresh = all.slice(0, 2), seen = all.slice(2).filter(q => seenAt(q));
+    return fresh.concat(seen.length ? [seen[Math.random() * seen.length | 0]] : all.slice(2, 3));
+  };
   const qs = shuffle([...pick('mat'), ...pick('pol'), ...pick('ang')]);
   let i = 0, score = 0;
   openSheet(`<button class="close" data-close>×</button><h2>Próbny egzamin</h2>
