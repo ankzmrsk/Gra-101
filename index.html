@@ -64,6 +64,12 @@ header{padding:8px 12px 6px;display:flex;align-items:center;gap:10px;border-bott
 #panel{flex:1;overflow-y:auto;padding:10px 12px 90px;-webkit-overflow-scrolling:touch}
 h2{font-size:24px;margin:6px 0 8px;font-weight:normal}
 h3{font-size:20px;margin:12px 0 6px;font-weight:normal}
+.teczka details{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;margin:0 0 12px}
+.teczka summary{font-size:21px;cursor:pointer}
+.teczka table{border-collapse:collapse;width:100%;font-size:16px;margin:6px 0}
+.teczka td{border-top:1px dashed #999;padding:4px 4px;vertical-align:top}
+.teczka td.p{white-space:nowrap;text-align:right;color:var(--red)}
+.teczka .trap{background:#fff7d1;border-left:4px solid var(--red);padding:4px 8px;margin:6px 0;font-size:16px}
 .hint{font-size:16px;opacity:.75;margin:2px 0 8px}
 .box{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;margin:0 0 12px}
 .row{display:flex;align-items:center;gap:10px}
@@ -269,7 +275,7 @@ const MSGS = [
  {id:'kurator', from:'Lisek', c:() => S.gens.kurator >= 1,
   text:"Kuratorium. Tu widać rzecz, o której mało kto mówi głośno: progi punktowe z poprzednich lat są publiczne. Zwykle publikują je szkoły albo miasta. Zanim zaczniesz się martwić, czy „wystarczy”, sprawdź, ile to w ogóle jest. Zakładka Przyszłość pomoże ci policzyć swoje punkty."},
  {id:'cke', from:'Lisek', c:() => S.gens.cke >= 1,
-  text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Puste miejsce na rozwiązanie zawsze daje zero punktów."},
+  text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Puste miejsce na rozwiązanie zawsze daje zero punktów. Cała lista jest w Teczce egzaminatora (zakładka Pojęcia)."},
  {id:'polska', from:'Lisek', c:() => S.gens.polska >= 1,
   text:"Z lotu ptaka widać coś ważnego: na egzaminie punkty nie są rozdzielane między uczniów. Każdy dostaje tyle, ile zadań zrobi dobrze. Jeśli wszyscy napiszą świetnie, wszyscy dostaną dużo punktów. Inni ósmoklasiści to nie konkurencja – ścigasz się tylko z arkuszem."},
  {id:'strato', from:'Lisek', c:() => S.gens.strato >= 1,
@@ -434,6 +440,56 @@ function sceneSvg(k){
 }
 const GOLD_SVG = `<svg viewBox="0 0 64 76" filter="url(#wob)"><path d="M6 4 L48 4 L60 16 L58 72 L4 72 Z" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/><path d="M48 4 L48 16 L60 16" fill="none" stroke="#1a1a1a" stroke-width="4"/><path d="M12 28h36M12 38h36M12 48h28" stroke="#1a1a1a" stroke-width="3"/><text x="32" y="66" text-anchor="middle" font-size="14" font-family="Patrick Hand">E8</text></svg>`;
 
+/* ---------- Teczka egzaminatora (na podstawie informatorów CKE o egzaminie od 2024/2025, aktualizacja 2025) ---------- */
+const TECZKA = `<button class="close" data-close>×</button><h2>Teczka egzaminatora</h2>
+<div class="hint">To nie tajemnica. CKE publikuje te zasady w informatorach na cke.gov.pl. Kto je zna, wie, gdzie są punkty.</div>
+<div class="teczka">
+<details open><summary>Polski: wypracowanie (20 z 45 pkt)</summary>
+<div class="hint">Wybierasz jeden z dwóch tematów: opowiadanie twórcze albo rozprawkę / przemówienie. Co najmniej 200 wyrazów.</div>
+<table>
+<tr><td>Realizacja tematu – forma z polecenia, wszystkie elementy polecenia, całość na temat</td><td class="p">2 pkt</td></tr>
+<tr><td>Elementy twórcze (opowiadanie: np. dialog, zwrot akcji, puenta, opis, retrospekcja – na 5 pkt co najmniej 6 takich elementów) albo retoryczne (rozprawka: argumenty z przykładami, uporządkowane)</td><td class="p">5 pkt</td></tr>
+<tr><td>Lektura – wykorzystana z sensem i bez pomyłek (imiona, wydarzenia)</td><td class="p">2 pkt</td></tr>
+<tr><td>Kompozycja – wstęp, rozwinięcie, zakończenie, akapity</td><td class="p">2 pkt</td></tr>
+<tr><td>Styl – pasuje do formy i jest jednolity (bez „spoko” w rozprawce)</td><td class="p">2 pkt</td></tr>
+<tr><td>Język – bogate słownictwo i mało błędów (do 4 błędów językowych)</td><td class="p">4 pkt</td></tr>
+<tr><td>Ortografia – najwyżej 1 błąd</td><td class="p">2 pkt</td></tr>
+<tr><td>Interpunkcja – najwyżej 9 błędów</td><td class="p">1 pkt</td></tr>
+</table>
+<div class="trap">Pułapka: brak odwołania do lektury z polecenia = 0 pkt za całe wypracowanie.</div>
+<div class="trap">Pułapka: 0 pkt za realizację tematu (np. list zamiast rozprawki) = 0 pkt we wszystkich kryteriach.</div>
+<div class="trap">Pułapka: 180 wyrazów lub mniej = punkty tylko za 3 pierwsze kryteria, za resztę 0.</div>
+<div class="trap">Samo imię bohatera to za mało. Przywołaj wydarzenie, które popiera twoją myśl.</div>
+<div class="trap">Gra komputerowa, manga i film nie liczą się jako utwór literacki.</div>
+<div class="hint">Uczniowie z dysleksją i podobnymi trudnościami mają łagodniejsze progi w ortografii i interpunkcji.</div>
+</details>
+<details><summary>Angielski: e-mail albo wpis na blogu (10 pkt)</summary>
+<div class="hint">50–120 wyrazów. Polecenie ma 3 podpunkty – to one są listą punktów.</div>
+<table>
+<tr><td>Treść – każdy z 3 podpunktów: wspomniany i rozwinięty (2 szczegóły albo 1 rozbudowany)</td><td class="p">4 pkt</td></tr>
+<tr><td>Spójność i logika – tekst trzyma się kupy, bez skakania po czasach</td><td class="p">2 pkt</td></tr>
+<tr><td>Zakres środków – kilka precyzyjnych sformułowań zamiast samego „nice”</td><td class="p">2 pkt</td></tr>
+<tr><td>Poprawność – nieliczne błędy</td><td class="p">2 pkt</td></tr>
+</table>
+<div class="trap">„very”, „much”, „a lot” i stopień wyższy (nicer, bigger) NIE rozwijają podpunktu. „The cinema has comfortable seats and a big screen” – rozwija.</div>
+<div class="trap">Pułapka: mniej niż 40 wyrazów = punkty tylko za treść.</div>
+<div class="trap">Pułapka: 0 pkt za treść = 0 pkt za całość. 1 pkt za treść = najwyżej po 1 pkt w pozostałych kryteriach.</div>
+</details>
+<details><summary>Matematyka: zadania otwarte (ok. 15 z 30 pkt)</summary>
+<table>
+<tr><td>Pełne rozwiązanie</td><td class="p">2–3 pkt</td></tr>
+<tr><td>Pokonane główne trudności, ale bez końca albo z błędem dalej</td><td class="p">2 z 3 pkt</td></tr>
+<tr><td>Istotny postęp – dobry początek</td><td class="p">1 pkt</td></tr>
+<tr><td>Brak rozwiązania</td><td class="p">0 pkt</td></tr>
+</table>
+<div class="trap">Zapisuj, jak liczysz. Punkt jest za postęp, nie tylko za wynik.</div>
+<div class="trap">Inna metoda niż w kluczu? Jeśli poprawna – pełne punkty.</div>
+</details>
+<details><summary>Wszystkie przedmioty: zadania zamknięte</summary>
+<div class="hint">Za złą odpowiedź jest 0 pkt – tyle samo co za pustą. Nie ma punktów ujemnych. Nie wiesz? Odrzuć to, co na pewno jest złe, i zaznacz najlepszą z reszty. Nie zostawiaj pustych.</div>
+</details>
+</div>`;
+
 const TABS = [
  {id:'fab', name:'Fabryka',   ic:`<path d="M4 26 V14 L11 18 V14 L18 18 V14 L25 18 V26 Z" fill="#fff"/><rect x="20" y="4" width="5" height="12" fill="#d6362f"/>`},
  {id:'poj', name:'Pojęcia',   ic:`<rect x="5" y="6" width="20" height="20" rx="2" fill="#ffd23f"/><path d="M10 12h10M10 17h10M10 22h6" stroke-width="2"/>`},
@@ -510,6 +566,8 @@ function renderPoj(){
       <span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}
       <div class="eff">${effText(c)} · <span class="cost" data-ccost="${c.id}">koszt: ${fmt(c.cost)}</span></div></button>`).join('')
     : `<div class="box hint">Na razie nic nowego. Nowe pojęcia odblokowują maszyny – kup kolejne.</div>`;
+  h += `<h3>Teczka egzaminatora</h3><div class="box"><div class="hint">Egzaminator ocenia według jawnej listy. Zobacz, za co dokładnie daje punkty – w wypracowaniu, e-mailu po angielsku i zadaniach otwartych z matmy.</div>
+     <button class="btn" data-act="teczka">Otwórz teczkę</button></div>`;
   h += `<h3>Smarowanie maszyn</h3><div class="box">
      <div>Nadbieg: <b style="font-weight:normal;font-size:22px">×${nb.toLocaleString('pl-PL',{maximumFractionDigits:2})}</b></div>
      <div class="hint">Pojęcie powtórzone w ciągu ostatnich 20 godzin jest „naoliwione” i daje maszynom kopa. Nic nie tracisz, gdy zardzewieje – po prostu nadbieg słabnie. Tak działa pamięć: powtórka po przerwie utrwala najlepiej.</div>
@@ -622,6 +680,7 @@ $('panel').addEventListener('click', e => {
   if (act === 'install') install();
   if (act === 'showreports') openSheet(`<button class="close" data-close>×</button><h2>Zapisane uwagi</h2>` +
     S.reports.map(r => `<div class="box" style="font-size:16px">${new Date(r.at).toLocaleString('pl-PL')}${r.q?' · zadanie '+esc(r.q):''}<br>${esc(r.text)}</div>`).join(''));
+  if (act === 'teczka') openSheet(TECZKA);
   if (act === 'reset'){
     openSheet(`<h2>Na pewno od zera?</h2><div class="hint">Stracisz całą wiedzę, maszyny i pojęcia w tej przeglądarce.</div>
       <button class="btn" data-sheet="doreset">Tak, od zera</button> <button class="btn sec" data-close>Nie</button>`);
