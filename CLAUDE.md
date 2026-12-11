@@ -59,10 +59,11 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - `prywatnosc.html` – polityka prywatności (administratorka: autorka jako osoba prywatna, imię, nazwisko i e-mail projektu, bez adresu domowego – jej decyzja). Każda zmiana w zbieranych danych = aktualizacja polityki i jej daty. Oceny z kalkulatora NIE są wysyłane na serwer (`payload()`). Obietnica z polityki: konta bez gry 12 mies. i uwagi starsze niż 2 lata usuwa zapytanie nr 7 w `admin.sql`.
 - Konta: Supabase (projekt `tfzuljxjyicfypmbjbel`, region UE). W kodzie jest tylko publiczny klucz anon. Kluczy `service_role`/secret nigdy nie wpisujemy do kodu ani do czatu.
 - Gra nie ma dostępu do tabel. Rozmawia z bazą wyłącznie przez funkcje RPC (security definer): `register`, `sign_in`, `save_game`, `load_game`, `logout`, `send_feedback`. Tabele: `groups`, `players`, `sessions`, `feedback`.
-- Konto: kod grupy (tylko przy zakładaniu; link `…/Gra-101/?kod=LIS-4827` wpisuje go sam) + login + hasło (min. 6 znaków, bcrypt). Formularze z `autocomplete`, żeby przeglądarka zapamiętała hasło. 10 złych haseł = 5 min przerwy. Reset hasła robi dorosły w SQL (`supabase/admin.sql`).
+- Konto: kod grupy NIEOBOWIĄZKOWY (bez kodu → grupa `OTWARTA`; limit ogólny 120 nowych kont/h i 1000/dobę, bez IP – `003_otwarta_rejestracja.sql`; link `…/Gra-101/?kod=LIS-4827` wpisuje kod sam) + login + hasło (min. 6 znaków, bcrypt). Formularze z `autocomplete`, żeby przeglądarka zapamiętała hasło. 10 złych haseł = 5 min przerwy. Reset hasła robi dorosły w SQL (`supabase/admin.sql`).
 - Synchronizacja co 30 s i przy wyjściu z gry. Wygrywa zapis z większym `allTime` – postęp nigdy się nie cofa.
 - Uwagi „co nie gra?” i zgłoszenia błędnych zadań trafiają do tabeli `feedback` (gdy brak sieci – czekają w telefonie).
-- SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.
+- `regulamin.html` – regulamin (wymogi usługi elektronicznej: opis, wymagania techniczne, zakaz treści bezprawnych, reklamacje 14 dni). Link w formularzu konta i w stopce zakładki Lisek. Zmiana regulaminu = nowa data + informacja od Liska.
+- SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`, potem `supabase/003_otwarta_rejestracja.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.
 
 ## Testowanie
 
@@ -82,7 +83,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Wypracowanie: kryteria mówi Pan Egzaminator (PEOPLE), są też pytania o kryteria w `EXTRA` (x27–x41). Ewentualnie dalej: ćwiczenia z elementów (np. rozpoznaj argument vs przykład), bez pisania długich tekstów w telefonie.
 - Finał „101%”: co się dzieje po 100% opanowania.
 - Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka w sprawdzarce. Cel przed szerszym startem: kilkaset zadań na przedmiot.
-- Szerszy start (cel: gracze spoza grupy testowej): otwarta rejestracja (kod grupy opcjonalny), polityka prywatności i regulamin (administrator danych!), własna domena, potem Google Play (Trusted Web Activity). Kanały: polecenia od dzieci, doradcy zawodowi (doradztwo zawodowe jest obowiązkowe w 7. i 8. klasie), nauczyciele, grupy rodziców, krótkie filmiki. Okno na promocję: styczeń–kwiecień 2027.
+- Szerszy start (cel: gracze spoza grupy testowej): otwarta rejestracja i regulamin – zrobione (11.12.2026; autorka musi uruchomić 003 w Supabase), strona dla dorosłych – czat „101% – strona dla dorosłych”, gałąź `dla-doroslych`; zadania z arkuszy CKE – czat „101% – zadania z arkuszy CKE”, gałąź `zadania-cke`. Dalej: własna domena, potem Google Play (Trusted Web Activity). Kanały: polecenia od dzieci, doradcy zawodowi (doradztwo zawodowe jest obowiązkowe w 7. i 8. klasie), nauczyciele, grupy rodziców, krótkie filmiki. Okno na promocję: styczeń–kwiecień 2027.
 - Balans ekonomii – ustawiony na wyczucie, do poprawy po uwagach dzieci.
 - Przejrzeć nazwy i opisy pod kątem szkolnego żargonu.
 - Ewentualnie realne progi punktowe szkół z miasta gracza.
