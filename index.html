@@ -125,6 +125,10 @@ nav svg{width:28px;height:28px;display:block;margin:0 auto 1px}
 #toast.show{display:flex;animation:pop .25s ease-out}
 #toast svg{width:44px;height:44px;flex:none}
 @keyframes pop{from{transform:translateY(20px);opacity:0}}
+.pets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
+.pets button{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);padding:4px 2px 2px;font:inherit;font-size:15px;line-height:1.1}
+.pets button.on{background:#ffd23f;box-shadow:3px 3px 0 var(--ink)}
+.pets svg{width:100%;height:46px;display:block}
 .msg{display:flex;gap:10px;margin:0 0 12px}
 .msg .av{width:46px;height:46px;flex:none}
 .msg .bd{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);padding:8px 10px;font-size:18px;flex:1}
@@ -344,6 +348,8 @@ const MSGS = [
   text:"Pytanie kontrolne: czym się różni liceum od technikum? Jeśli nie wiesz – spoko, większość ósmoklasistów nie wie. Zajrzyj do zakładki Przyszłość. Tam liczymy, do czego są te wszystkie procenty."},
  {id:'probny', from:'Lisek', c:probnyReady,
   text:"Centrala CKE wypuszcza próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus. Z nauką naprawdę jest dokładnie tak samo."},
+ {id:'zwierz', from:'Lisek', c:() => S.clicks >= 60,
+  text:"Nie musisz być lisem. W zakładce Lisek wybierasz swoje zwierzątko. Ja dalej prowadzę grę."},
  {id:'ikona',  from:'Lisek', c:() => S.clicks >= 120,
   text:"Rada od lisa: dodaj grę na ekran główny telefonu (zakładka Lisek → Dodaj ikonę). Będzie jak aplikacja i nie zgubi się w zakładkach przeglądarki."},
  {id:'siec',   from:'Lisek', c:() => S.gens.siec >= 1,
@@ -382,7 +388,7 @@ function fresh(){
     msgs:[], unread:0, goldSeen:0, goldHit:0,
     buffUntil:0, lastSave:Date.now(),
     grades:{pol:'14', mat:'14', p1:'14', p2:'14', wyr:false, wol:false},
-    reports:[], nick:randomNick(), playSec:0, people:{},
+    reports:[], nick:randomNick(), playSec:0, people:{}, pet:'lis',
   };
 }
 function randomNick(){
@@ -452,14 +458,108 @@ function foxHead(extra=''){
   </g>`;
 }
 const FOX_ICON = `<svg viewBox="20 0 160 175" filter="url(#wob)">${foxHead()}</svg>`;
+/* zwierzątko gracza – Lisek prowadzi grę, gracz może być, kim chce.
+   Każda głowa w tej samej ramce co lisek (ok. 200×175, broda na dole w x=100). */
+const INK = 'stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+function hippoHead(extra=''){   // hipopotam karłowaty (Moo Deng)
+  return `<g ${extra} ${INK}>
+    <ellipse cx="60" cy="44" rx="12" ry="15" fill="#7d7480"/><ellipse cx="140" cy="44" rx="12" ry="15" fill="#7d7480"/>
+    <ellipse cx="60" cy="46" rx="5" ry="7" fill="#e89aa6" stroke-width="3"/><ellipse cx="140" cy="46" rx="5" ry="7" fill="#e89aa6" stroke-width="3"/>
+    <ellipse cx="100" cy="80" rx="56" ry="44" fill="#7d7480"/>
+    <ellipse cx="100" cy="128" rx="68" ry="40" fill="#7d7480"/>
+    <ellipse cx="50" cy="134" rx="12" ry="8" fill="#e89aa6" stroke="none"/><ellipse cx="150" cy="134" rx="12" ry="8" fill="#e89aa6" stroke="none"/>
+    <path d="M68 70 Q78 62 88 70" fill="none"/><path d="M112 70 Q122 62 132 70" fill="none"/>
+    <circle cx="78" cy="80" r="5" fill="#1a1a1a"/><circle cx="122" cy="80" r="5" fill="#1a1a1a"/>
+    <ellipse cx="82" cy="114" rx="6" ry="4" fill="#1a1a1a" stroke-width="2"/><ellipse cx="118" cy="114" rx="6" ry="4" fill="#1a1a1a" stroke-width="2"/>
+    <path d="M62 146 Q100 158 138 146" fill="none"/>
+  </g>`;
+}
+function penguinHead(extra=''){ // pingwin, który idzie w góry
+  return `<g ${extra} ${INK}>
+    <circle cx="100" cy="88" r="64" fill="#2a2a2a"/>
+    <path d="M48 128 Q100 108 152 128 Q144 166 100 172 Q56 166 48 128 Z" fill="#fff"/>
+    <circle cx="76" cy="84" r="11" fill="#fff" stroke-width="3"/><circle cx="124" cy="84" r="11" fill="#fff" stroke-width="3"/>
+    <circle cx="77" cy="86" r="4" fill="#1a1a1a" stroke="none"/><circle cx="123" cy="86" r="4" fill="#1a1a1a" stroke="none"/>
+    <path d="M88 102 L112 102 L100 126 Z" fill="#e0603a" stroke-width="4"/>
+  </g>`;
+}
+function macaqueHead(extra=''){ // makak z pluszowym orangutanem; czarna wstążka – Punch (2025–2026)
+  return `<g ${extra} ${INK}>
+    <ellipse cx="36" cy="100" rx="13" ry="17" fill="#e9a3a0"/><ellipse cx="164" cy="100" rx="13" ry="17" fill="#e9a3a0"/>
+    <path d="M36 96 Q34 40 76 30 L84 16 L94 28 L104 12 L112 28 L122 18 L126 32 Q166 42 164 96 Q166 150 100 168 Q34 150 36 96 Z" fill="#b49a7e"/>
+    <path d="M60 88 Q100 66 140 88 Q148 132 100 156 Q52 132 60 88 Z" fill="#e9a3a0"/>
+    <path d="M70 88 Q80 82 92 88" fill="none" stroke-width="4"/><path d="M108 88 Q120 82 130 88" fill="none" stroke-width="4"/>
+    <circle cx="82" cy="100" r="5" fill="#1a1a1a"/><circle cx="118" cy="100" r="5" fill="#1a1a1a"/>
+    <circle cx="95" cy="122" r="2.5" fill="#1a1a1a" stroke="none"/><circle cx="105" cy="122" r="2.5" fill="#1a1a1a" stroke="none"/>
+    <path d="M90 136 Q100 142 110 136" fill="none" stroke-width="4"/>
+    <g transform="translate(14,118)">
+      <circle cx="18" cy="18" r="22" fill="#d9772b"/><ellipse cx="18" cy="24" rx="13" ry="11" fill="#f2c38b" stroke-width="3"/>
+      <circle cx="12" cy="14" r="3" fill="#1a1a1a" stroke="none"/><circle cx="24" cy="14" r="3" fill="#1a1a1a" stroke="none"/>
+      <path d="M13 28 Q18 31 23 28" fill="none" stroke-width="3"/>
+    </g>
+    <g stroke-width="7" fill="none"><path d="M168 40 C150 12 186 12 168 40"/><path d="M168 40 L156 64"/><path d="M168 40 L180 64"/></g>
+  </g>`;
+}
+function beaverHead(extra=''){  // bóbr
+  return `<g ${extra} ${INK}>
+    <circle cx="52" cy="50" r="14" fill="#8b5a2b"/><circle cx="148" cy="50" r="14" fill="#8b5a2b"/>
+    <ellipse cx="100" cy="94" rx="64" ry="62" fill="#8b5a2b"/>
+    <ellipse cx="100" cy="128" rx="36" ry="26" fill="#c49a6c"/>
+    <circle cx="76" cy="84" r="5" fill="#1a1a1a"/><circle cx="124" cy="84" r="5" fill="#1a1a1a"/>
+    <ellipse cx="100" cy="112" rx="13" ry="8" fill="#1a1a1a"/>
+    <path d="M100 120 V132" fill="none" stroke-width="3"/>
+    <path d="M88 132 H112 V156 H88 Z" fill="#f2b33d" stroke-width="4"/><path d="M100 132 V156" stroke-width="3"/>
+    <g stroke-width="2.5"><path d="M70 122 L40 116"/><path d="M70 130 L42 134"/><path d="M130 122 L160 116"/><path d="M130 130 L158 134"/></g>
+  </g>`;
+}
+function raccoonHead(extra=''){ // szop
+  return `<g ${extra} ${INK}>
+    <path d="M44 80 L54 26 L92 58 Z" fill="#9a9a9a"/><path d="M58 66 L61 40 L80 58 Z" fill="#fff" stroke-width="3"/>
+    <path d="M156 80 L146 26 L108 58 Z" fill="#9a9a9a"/><path d="M142 66 L139 40 L120 58 Z" fill="#fff" stroke-width="3"/>
+    <path d="M36 92 Q100 30 164 92 Q168 130 100 164 Q32 130 36 92 Z" fill="#9a9a9a"/>
+    <path d="M44 96 Q70 74 96 100 Q100 106 104 100 Q130 74 156 96 Q150 116 122 114 Q100 108 78 114 Q50 116 44 96 Z" fill="#1a1a1a"/>
+    <path d="M56 80 Q72 68 90 78" fill="none" stroke="#fff" stroke-width="4"/><path d="M110 78 Q128 68 144 80" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="74" cy="98" r="7" fill="#fff" stroke="none"/><circle cx="126" cy="98" r="7" fill="#fff" stroke="none"/>
+    <circle cx="75" cy="99" r="3.5" fill="#1a1a1a" stroke="none"/><circle cx="125" cy="99" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <path d="M78 122 Q100 110 122 122 Q118 152 100 160 Q82 152 78 122 Z" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="9" ry="6" fill="#1a1a1a"/>
+  </g>`;
+}
+function capybaraHead(extra=''){ // kapibara z mandarynką na głowie
+  return `<g ${extra} ${INK}>
+    <ellipse cx="60" cy="46" rx="12" ry="9" fill="#8a5e38"/><ellipse cx="140" cy="46" rx="12" ry="9" fill="#8a5e38"/>
+    <path d="M42 70 Q42 44 76 44 L124 44 Q158 44 158 70 L160 136 Q160 162 130 162 L70 162 Q40 162 40 136 Z" fill="#b07d4f"/>
+    <ellipse cx="100" cy="118" rx="38" ry="22" fill="#6b4428"/>
+    <path d="M84 112 Q88 106 92 114" fill="none" stroke="#e8d3b5" stroke-width="3"/><path d="M116 112 Q112 106 108 114" fill="none" stroke="#e8d3b5" stroke-width="3"/>
+    <path d="M60 78 Q70 72 80 78" fill="none"/><path d="M120 78 Q130 72 140 78" fill="none"/>
+    <circle cx="70" cy="81" r="3.5" fill="#1a1a1a" stroke="none"/><circle cx="130" cy="81" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <circle cx="100" cy="28" r="18" fill="#f28c28"/><path d="M100 11 Q112 2 120 10 Q110 16 100 11 Z" fill="#4c9a3a" stroke-width="3"/>
+  </g>`;
+}
+const PETS = [
+  {id:'lis',      name:'Lis',      paw:'#f28c28', head:foxHead},
+  {id:'hipcio',   name:'Hipcio',   paw:'#7d7480', head:hippoHead},
+  {id:'pingwin',  name:'Pingwin',  paw:'#2a2a2a', head:penguinHead},
+  {id:'makak',    name:'Makak',    paw:'#b49a7e', head:macaqueHead},
+  {id:'bobr',     name:'Bóbr',     paw:'#8b5a2b', head:beaverHead},
+  {id:'szop',     name:'Szop',     paw:'#9a9a9a', head:raccoonHead},
+  {id:'kapibara', name:'Kapibara', paw:'#b07d4f', head:capybaraHead},
+];
+const myPet = () => PETS.find(p => p.id === S.pet) || PETS[0];
+const petIcon = p => `<svg viewBox="20 0 160 175" filter="url(#wob)">${p.head()}</svg>`;
+function renderPet(){
+  const p = myPet();
+  $('petHead').innerHTML = p.head('transform="translate(80,0) scale(0.7)"');
+  $('clicker').querySelectorAll('.paw').forEach(e => e.setAttribute('fill', p.paw));
+}
 const ANON_ICON = `<svg viewBox="0 0 100 100" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="5" fill="#333"><circle cx="50" cy="50" r="42"/></g><text x="50" y="66" text-anchor="middle" font-size="48" fill="#fff" font-family="Patrick Hand">?</text></svg>`;
 
 const CLICKER_SVG = `<svg viewBox="0 0 300 215" filter="url(#wob)">
-  ${foxHead('transform="translate(80,0) scale(0.7)"')}
+  <g id="petHead"></g>
   <g stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round">
     <path d="M18 98 Q80 86 150 104 Q220 86 282 98 L274 206 Q212 194 150 210 Q88 194 26 206 Z" fill="#fff"/>
     <path d="M150 104 L150 210" fill="none"/>
-    <ellipse cx="118" cy="98" rx="14" ry="9" fill="#f28c28"/><ellipse cx="182" cy="98" rx="14" ry="9" fill="#f28c28"/>
+    <ellipse class="paw" cx="118" cy="98" rx="14" ry="9" fill="#f28c28"/><ellipse class="paw" cx="182" cy="98" rx="14" ry="9" fill="#f28c28"/>
   </g>
   <g stroke="#9cc0dd" stroke-width="1.6" fill="none">
     ${[0,1,2,3,4,5,6].map(i=>`<path d="M30 ${122+i*12} Q88 ${112+i*12} 146 ${126+i*12}"/><path d="M154 ${126+i*12} Q212 ${112+i*12} 270 ${122+i*12}"/>`).join('')}
@@ -677,7 +777,9 @@ $('panel').addEventListener('input', e => {
 
 /* --- panel: Lisek --- */
 function renderLis(){
-  let h = `<h2>Wiadomości</h2>`;
+  let h = `<h2>Twoje zwierzątko</h2><div class="hint" style="margin-top:0">Lisek prowadzi grę. Ty możesz być, kim chcesz.</div>
+    <div class="pets">${PETS.map(p => `<button data-pet="${p.id}" class="${p === myPet() ? 'on' : ''}">${petIcon(p)}<span>${p.name}</span></button>`).join('')}</div>`;
+  h += `<h2>Wiadomości</h2>`;
   h += [...S.msgs].reverse().map(id => {
     const m = MSGS.find(x => x.id === id); if (!m) return '';
     return `<div class="msg ${m.anon?'anon':''}"><div class="av">${m.anon?ANON_ICON:FOX_ICON}</div><div class="bd"><div class="fr">${m.from}</div>${esc(m.text)}</div></div>`;
@@ -713,6 +815,8 @@ $('panel').addEventListener('click', e => {
   if (pe){ personTap(pe.dataset.person); return; }
   const c = e.target.closest('[data-card]');
   if (c){ openCard(CARD[c.dataset.card]); return; }
+  const pt = e.target.closest('[data-pet]');
+  if (pt){ S.pet = pt.dataset.pet; save(); renderPet(); renderLis(); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
   const act = a.dataset.act;
   if (act === 'review') review();
@@ -1060,7 +1164,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 addEventListener('pagehide', save);
 
 function boot(){
-  renderNav(); renderScene(); renderPanel(); updateHeader();
+  renderPet(); renderNav(); renderScene(); renderPanel(); updateHeader();
 }
 
 
