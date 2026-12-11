@@ -50,9 +50,9 @@ Uczciwa wersja porady: zjeść normalne śniadanie, najlepiej coś sycącego (ka
 
 Woda: według zasad z 2026 r. można wnieść butelkę z wodą bez etykiety (◐ – lista przyborów na 2027 niepotwierdzona). Czy wolno jeść na sali – nie sprawdziłem, nie obiecywać.
 
-Napoje energetyczne – ✖ i nielegalne: od 1 stycznia 2024 r. w Polsce obowiązuje zakaz sprzedaży napojów z kofeiną (powyżej 150 mg/l) lub tauryną osobom poniżej 18 lat (nowelizacja ustawy o zdrowiu publicznym z 17.08.2023). Dla gry: dobra okazja do żartu, nie do porady.
+Napoje energetyczne: decyzja autorki – w grze o nich nie piszemy (dzieci i tak wiedzą swoje, a mówienie „nie pomaga” bez badań odbiera autentyczność).
 
-Źródła: https://advances.nutrition.org/article/S2161-8313(22)00747-5/fulltext, https://www.nestlenutrition-institute.org/publication-series/breakfast-glycemic-index-and-cognitive-function-school-children-evidence-methods-and-mechanisms, https://pubmed.ncbi.nlm.nih.gov/38201905/, https://pmc.ncbi.nlm.nih.gov/articles/PMC10780393/, https://www.infor.pl/prawo/nowosci-prawne/6425809,czy-napoje-energetyczne-sa-od-18-lat-tak-od-1-stycznia-2024-r-jest.html
+Źródła: https://advances.nutrition.org/article/S2161-8313(22)00747-5/fulltext, https://www.nestlenutrition-institute.org/publication-series/breakfast-glycemic-index-and-cognitive-function-school-children-evidence-methods-and-mechanisms, https://pubmed.ncbi.nlm.nih.gov/38201905/, https://pmc.ncbi.nlm.nih.gov/articles/PMC10780393/
 
 ## 4. Oddech przed startem – ●●○ (dobre badanie na dzieciach)
 
@@ -101,7 +101,6 @@ Nie są to badania o stresie, tylko fakty, które usuwają niepewność – a ni
 
 ## Mity, których nie powtarzać
 
-- ✖ „Napój energetyczny/kawa przed egzaminem” – nielegalne do kupienia dla osób poniżej 18 lat i bez dowodów na korzyść.
 - ✖ „Batonik podniesie wynik” – brak dowodów dla nastolatków na egzaminie; normalne śniadanie wystarczy.
 - ✖ „Zarwana noc na powtórkę się opłaca” – dowody mówią coś przeciwnego.
 - ✖ „Powiedz »jestem podekscytowany« i napiszesz lepiej” – efekt na wynik się nie powtórzył.
@@ -125,7 +124,6 @@ Ton (decyzja autorki, 11.12.2026): gra ma brzmieć, jakby zrobił ją kujon, kt�
 | Ministra | „Szybsze serce to nie panika. To organizm, który się szykuje.” | ●●○ |
 | Kratka | „Utknęło? Zostaw, idź dalej, wróć na koniec. Puste kratki nic nie dają.” | (strategia; brak ujemnych punktów ✔) |
 | Akapitowski | „Zostaw sobie kilka minut na kartę odpowiedzi. Ten czas jest w egzaminie.” | ✔ [CO s. 7] |
-| Lisek | „Energetyk przed egzaminem? Nie sprzedadzą ci go. I dobrze, nie pomaga.” | ✔ prawo, ✖ korzyść |
 
 ## Pomysły do gry (luźno)
 
