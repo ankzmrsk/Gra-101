@@ -205,7 +205,7 @@ const GENS = [
   {id:'kolko',   name:'Kółko przedmiotowe', desc:'Zajęcia po lekcjach dla chętnych. Pięć głów, jeden problem.',            base:12000,  rate:47,    scene:'Kółko przedmiotowe'},
   {id:'biblio',  name:'Biblioteka',      desc:'Ktoś to już kiedyś wyjaśnił.',         base:130000, rate:260,   scene:'Biblioteka'},
   {id:'fabryka', name:'Fabryka arkuszy', desc:'Taśma zadań z każdego działu.',        base:1.4e6,  rate:1400,  scene:'Fabryka arkuszy'},
-  {id:'siec',    name:'Sieć miejska',    desc:'Tysiące ósmoklasistów online.',        base:2e7,    rate:7800,  scene:'Miasto'},
+  {id:'siec',    name:'Grupa klasowa na mesie', desc:'Ktoś zawsze wie, co było zadane.',        base:2e7,    rate:7800,  scene:'Miasto'},
   {id:'kurator', name:'Segregator z wynikami', desc:'Z kuratorium. Ile punktów trzeba było w zeszłym roku do której szkoły.', base:3.3e8, rate:44000, scene:'Kuratorium'},
   {id:'cke',     name:'Centrala CKE',    desc:'Tu powstają arkusze. I lista, za co dokładnie są punkty.', base:4.5e9, rate:3e5, scene:'Centrala CKE'},
   {id:'polska',  name:'Cała Polska',     desc:'Kilkaset tysięcy ósmoklasistów, jeden egzamin.', base:6e10, rate:2e6, scene:'Polska z lotu ptaka'},
@@ -236,7 +236,8 @@ const PEOPLE = [
   'Egzamin? W maju. Trzy dni: polski, matma, angielski. A teraz daj mi spokój.',
   'Polski 10 maja, matma 11, angielski 12. Zapisz, bo nie powtórzę.',
   'Wszystko zaczyna się o dziewiątej. Ja też zaczynam o dziewiątej. Niestety.',
-  'Polski trwa 150 minut, matma 125, angielski 110. Wystarczy? Jest 14:58.',
+  () => { const d = new Date(), t = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+    return `Polski trwa 150 minut, matma 125, angielski 110. A teraz jest ${t}. ` + (d.getHours() >= 15 ? 'Mnie tu właściwie nie ma.' : 'Ja o 15:00 wychodzę.'); },
   'Tego egzaminu nie da się oblać. Dostajesz wynik w procentach i tyle.',
   'Wyniki szóstego lipca. W wakacje. Ja wtedy już na działce.',
   'Noc przed egzaminem śpisz. Ja zawsze śpię. I na wszystko zdążam.',
@@ -846,7 +847,8 @@ function personTap(id){
     if (S.wiedza < cost) return;
     S.wiedza -= cost; st.hired = true; save(); renderFab();
   }
-  toast(p.lines[st.line % p.lines.length], false, false, p);
+  const line = p.lines[st.line % p.lines.length];
+  toast(typeof line === 'function' ? line() : line, false, false, p);
   st.line++; save();
 }
 function buyGen(id){
@@ -985,10 +987,12 @@ $('golden').addEventListener('click', e => {
 
 /* ---------- próbny egzamin (prestiż) ---------- */
 function probny(){
+  // Próbny ma być do zdania: pytania, które gracz widział ostatnio (losowo z 6 najświeższych w przedmiocie).
+  // Brakujące dobieramy z reszty puli.
   const pick = s => {
-    const all = staleFirst(EXTRA_Q.filter(q => q.s === s).concat(CARDS.filter(c => c.s === s && owned(c.id))));
-    const fresh = all.slice(0, 2), seen = all.slice(2).filter(q => seenAt(q));
-    return fresh.concat(seen.length ? [seen[Math.random() * seen.length | 0]] : all.slice(2, 3));
+    const all = staleFirst(EXTRA_Q.filter(q => q.s === s).concat(CARDS.filter(c => c.s === s && owned(c.id)))).reverse();
+    const recent = all.filter(q => seenAt(q)).slice(0, 6);
+    return shuffle(recent).slice(0, 3).concat(shuffle(all.filter(q => !recent.includes(q)))).slice(0, 3);
   };
   const qs = shuffle([...pick('mat'), ...pick('pol'), ...pick('ang')]);
   let i = 0, score = 0;
