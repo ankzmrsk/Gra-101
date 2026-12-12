@@ -537,6 +537,20 @@ function capybaraHead(extra=''){ // kapibara z mandarynką na głowie
     <circle cx="100" cy="28" r="18" fill="#f28c28"/><path d="M100 11 Q112 2 120 10 Q110 16 100 11 Z" fill="#4c9a3a" stroke-width="3"/>
   </g>`;
 }
+function pandaHead(extra=''){ // panda z bambusem (prośba Michasi z grupy testowej)
+  return `<g ${extra} ${INK}>
+    <circle cx="50" cy="46" r="20" fill="#1a1a1a"/><circle cx="150" cy="46" r="20" fill="#1a1a1a"/>
+    <ellipse cx="100" cy="98" rx="68" ry="64" fill="#fff"/>
+    <ellipse cx="72" cy="92" rx="17" ry="23" fill="#1a1a1a" transform="rotate(30 72 92)"/>
+    <ellipse cx="128" cy="92" rx="17" ry="23" fill="#1a1a1a" transform="rotate(-30 128 92)"/>
+    <circle cx="74" cy="90" r="7" fill="#fff" stroke="none"/><circle cx="126" cy="90" r="7" fill="#fff" stroke="none"/>
+    <circle cx="75" cy="91" r="3.5" fill="#1a1a1a" stroke="none"/><circle cx="125" cy="91" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <ellipse cx="100" cy="118" rx="11" ry="7" fill="#1a1a1a"/>
+    <path d="M100 125 V134 M88 136 Q100 144 112 136" fill="none" stroke-width="4"/>
+    <g transform="rotate(-18 168 130)"><rect x="162" y="96" width="12" height="70" rx="4" fill="#7cb342"/><path d="M162 120 H174 M162 144 H174" stroke-width="3"/>
+    <path d="M174 104 Q194 94 198 110 Q184 114 174 104 Z" fill="#9ccc65" stroke-width="3"/></g>
+  </g>`;
+}
 const PETS = [
   {id:'lis',      name:'Lis',      paw:'#f28c28', head:foxHead},
   {id:'hipcio',   name:'Hipcio',   paw:'#7d7480', head:hippoHead},
@@ -545,6 +559,7 @@ const PETS = [
   {id:'bobr',     name:'Bóbr',     paw:'#8b5a2b', head:beaverHead},
   {id:'szop',     name:'Szop',     paw:'#9a9a9a', head:raccoonHead},
   {id:'kapibara', name:'Kapibara', paw:'#b07d4f', head:capybaraHead},
+  {id:'panda',    name:'Panda',    paw:'#1a1a1a', head:pandaHead},
 ];
 const myPet = () => PETS.find(p => p.id === S.pet) || PETS[0];
 const petIcon = p => `<svg viewBox="20 0 160 175" filter="url(#wob)">${p.head()}</svg>`;
