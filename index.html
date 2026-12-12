@@ -547,6 +547,20 @@ function capybaraHead(extra=''){ // kapibara z mandarynką na głowie
     <circle cx="100" cy="28" r="18" fill="#f28c28"/><path d="M100 11 Q112 2 120 10 Q110 16 100 11 Z" fill="#4c9a3a" stroke-width="3"/>
   </g>`;
 }
+function pandaHead(extra=''){ // panda z bambusem (prośba Michasi z grupy testowej)
+  return `<g ${extra} ${INK}>
+    <circle cx="50" cy="46" r="20" fill="#1a1a1a"/><circle cx="150" cy="46" r="20" fill="#1a1a1a"/>
+    <ellipse cx="100" cy="98" rx="68" ry="64" fill="#fff"/>
+    <ellipse cx="72" cy="92" rx="17" ry="23" fill="#1a1a1a" transform="rotate(30 72 92)"/>
+    <ellipse cx="128" cy="92" rx="17" ry="23" fill="#1a1a1a" transform="rotate(-30 128 92)"/>
+    <circle cx="74" cy="90" r="7" fill="#fff" stroke="none"/><circle cx="126" cy="90" r="7" fill="#fff" stroke="none"/>
+    <circle cx="75" cy="91" r="3.5" fill="#1a1a1a" stroke="none"/><circle cx="125" cy="91" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <ellipse cx="100" cy="118" rx="11" ry="7" fill="#1a1a1a"/>
+    <path d="M100 125 V134 M88 136 Q100 144 112 136" fill="none" stroke-width="4"/>
+    <g transform="rotate(-18 168 130)"><rect x="162" y="96" width="12" height="70" rx="4" fill="#7cb342"/><path d="M162 120 H174 M162 144 H174" stroke-width="3"/>
+    <path d="M174 104 Q194 94 198 110 Q184 114 174 104 Z" fill="#9ccc65" stroke-width="3"/></g>
+  </g>`;
+}
 const PETS = [
   {id:'lis',      name:'Lis',      paw:'#f28c28', head:foxHead},
   {id:'hipcio',   name:'Hipcio',   paw:'#7d7480', head:hippoHead},
@@ -555,6 +569,7 @@ const PETS = [
   {id:'bobr',     name:'Bóbr',     paw:'#8b5a2b', head:beaverHead},
   {id:'szop',     name:'Szop',     paw:'#9a9a9a', head:raccoonHead},
   {id:'kapibara', name:'Kapibara', paw:'#b07d4f', head:capybaraHead},
+  {id:'panda',    name:'Panda',    paw:'#1a1a1a', head:pandaHead},
 ];
 const myPet = () => PETS.find(p => p.id === S.pet) || PETS[0];
 const petIcon = p => `<svg viewBox="20 0 160 175" filter="url(#wob)">${p.head()}</svg>`;
@@ -766,8 +781,7 @@ function renderPrz(){
   <div class="hint">Żadna nie jest „dla gorszych”. Gorzej jest tylko wtedy, gdy trafiasz gdzieś przypadkiem, bo nikt ci nie powiedział, że można wybrać.</div>
   <div class="box school"><h3>Liceum ogólnokształcące</h3><p><b style="font-weight:normal">4 lata · kończysz maturą</b></p><p>Uczysz się ogólnie, z rozszerzeniami z wybranych przedmiotów (to jest twój „profil”). Nie dostajesz zawodu. To najprostsza droga na studia.</p><p>Dla kogo: jeśli chcesz iść na studia albo jeszcze nie wiesz, co dalej – i chcesz mieć czas, żeby to sprawdzić.</p></div>
   <div class="box school"><h3>Technikum</h3><p><b style="font-weight:normal">5 lat · matura + zawód</b></p><p>Rok dłużej, ale wychodzisz z dwoma rzeczami: maturą (możesz iść na studia) i tytułem technika – np. informatyka, mechatronika, logistyka, technika weterynarii. Po drodze zdajesz egzaminy zawodowe i masz praktyki.</p><p>Dla kogo: jeśli coś cię konkretnie kręci i chcesz mieć zawód w ręku, nie zamykając sobie studiów.</p></div>
-  <div class="box school"><h3>Szkoła branżowa I stopnia</h3><p><b style="font-weight:normal">3 lata · zawód</b></p><p>Najszybciej do zawodu: elektryk, fryzjer, mechanik, kucharz. Dużo praktyki, często u pracodawcy. Potem możesz pójść do branżowej szkoły II stopnia i zdać maturę – droga na studia nie jest zamknięta, jest po prostu dłuższa.</p><p>Dla kogo: jeśli chcesz szybko robić coś konkretnego rękami i zarabiać.</p></div>
-  <div class="box" style="border-style:dashed;box-shadow:none"><h3 style="margin-top:0">Wkrótce: wypracowanie</h3><div class="hint">Pokażemy, za co egzaminator daje punkty w wypracowaniu – i jak zbierać je po kolei, element po elemencie.</div></div>`;
+  <div class="box school"><h3>Szkoła branżowa I stopnia</h3><p><b style="font-weight:normal">3 lata · zawód</b></p><p>Najszybciej do zawodu: elektryk, fryzjer, mechanik, kucharz. Dużo praktyki, często u pracodawcy. Potem możesz pójść do branżowej szkoły II stopnia i zdać maturę – droga na studia nie jest zamknięta, jest po prostu dłuższa.</p><p>Dla kogo: jeśli chcesz szybko robić coś konkretnego rękami i zarabiać.</p></div>`;
   $('panel').innerHTML = h;
   calcPts();
 }
@@ -1288,6 +1302,35 @@ let ACC = (() => { try { return JSON.parse(localStorage.getItem(ACC_KEY)); } cat
 let lastSync = 0, syncErr = false, dirty = true;
 function setAcc(a){ ACC = a; if (a) localStorage.setItem(ACC_KEY, JSON.stringify(a)); else localStorage.removeItem(ACC_KEY); }
 
+/* proof-of-work przy zakładaniu konta: telefon szuka liczby n, dla której sha256("101:" + login + ":" + n)
+   zaczyna się od 0000 (średnio ok. 65 tys. prób, na telefonie ułamek sekundy). Baza sprawdza to w register() –
+   skrypt zakładający tysiące kont musiałby liczyć godzinami. Nic nie idzie do obcych firm. */
+const SHA_K = [], SHA_H = [], SHA_W = new Int32Array(64), SHA_ENC = new TextEncoder();
+{ let n = 2, c = 0; const frac = x => (x - Math.floor(x)) * 4294967296 | 0;
+  while (c < 64){ let p = true; for (let d = 2; d * d <= n; d++) if (n % d === 0){ p = false; break; }
+    if (p){ if (c < 8) SHA_H[c] = frac(Math.sqrt(n)); SHA_K[c++] = frac(Math.cbrt(n)); } n++; } }
+function sha256hex(str){
+  const K = SHA_K, H = SHA_H.slice(), b = SHA_ENC.encode(str);
+  const L = ((b.length + 9 + 63) >> 6) << 6, m = new Uint8Array(L);
+  m.set(b); m[b.length] = 0x80; const bits = b.length * 8;
+  m[L - 4] = bits >>> 24; m[L - 3] = bits >>> 16; m[L - 2] = bits >>> 8; m[L - 1] = bits;
+  const W = SHA_W, r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < L; o += 64){
+    for (let i = 0; i < 16; i++) W[i] = m[o + 4*i] << 24 | m[o + 4*i + 1] << 16 | m[o + 4*i + 2] << 8 | m[o + 4*i + 3];
+    for (let i = 16; i < 64; i++){ const x = W[i-15], y = W[i-2];
+      W[i] = (r(y,17) ^ r(y,19) ^ (y >>> 10)) + W[i-7] + (r(x,7) ^ r(x,18) ^ (x >>> 3)) + W[i-16] | 0; }
+    let [A, B, C, D, E, F, G, X] = H;
+    for (let i = 0; i < 64; i++){
+      const t1 = X + (r(E,6) ^ r(E,11) ^ r(E,25)) + ((E & F) ^ (~E & G)) + K[i] + W[i] | 0;
+      const t2 = (r(A,2) ^ r(A,13) ^ r(A,22)) + ((A & B) ^ (A & C) ^ (B & C)) | 0;
+      X = G; G = F; F = E; E = D + t1 | 0; D = C; C = B; B = A; A = t1 + t2 | 0;
+    }
+    H[0] = H[0] + A | 0; H[1] = H[1] + B | 0; H[2] = H[2] + C | 0; H[3] = H[3] + D | 0;
+    H[4] = H[4] + E | 0; H[5] = H[5] + F | 0; H[6] = H[6] + G | 0; H[7] = H[7] + X | 0;
+  }
+  return H.map(h => (h >>> 0).toString(16).padStart(8, '0')).join('');
+}
+function powFor(login){ for (let n = 0; ; n++) if (sha256hex('101:' + login + ':' + n).startsWith('0000')) return String(n); }
 async function rpc(fn, args, keepalive){
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
     method:'POST', keepalive:!!keepalive,
@@ -1421,7 +1464,11 @@ function registerForm(err, keep){
     if ($('rp').value.length < 6) return registerForm('Hasło musi mieć co najmniej 6 znaków.', k);
     $('rgo').disabled = true; $('rgo').textContent = 'Zakładam…';
     try {
-      const r = await rpc('register', {p_group:k.g, p_login:k.u, p_pass:$('rp').value, p_save:payload()});
+      await new Promise(res => setTimeout(res, 30));   // niech „Zakładam…” zdąży się pokazać
+      const args = {p_group:k.g, p_login:k.u, p_pass:$('rp').value, p_save:payload()};
+      let r;
+      try { r = await rpc('register', Object.assign({p_pow:powFor(k.u)}, args)); }
+      catch(err){ if (String(err.message).includes('404')) r = await rpc('register', args); else throw err; }  // baza bez 004 – stara wersja register
       if (!r.ok){
         const msg = {group: k.g ? 'Nie ma takiej grupy. Sprawdź kod albo zostaw to pole puste.' : 'Zakładanie konta bez kodu jeszcze nie działa. Na razie grasz bez konta – postęp zostaje w telefonie.',
                      busy:'Dużo osób zakłada teraz konta. Spróbuj za godzinę – do tego czasu grasz bez konta, nic nie przepada.',
