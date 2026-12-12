@@ -22,6 +22,16 @@ Graczami są dzieci z grupy testowej prowadzonej przez autorkę projektu. Grają
 - Poprawna polszczyzna: polskie cudzysłowy „…”, półpauza –, przecinek dziesiętny.
 - Szkolny żargon wyjaśniamy (np. „Kółko przedmiotowe” zamiast samego „Kółko”).
 
+## Ton nowych treści: wiedza o nastolatkach (decyzja autorki, 12.12.2026)
+
+Każdy nowy tekst w grze (wiadomości Liska, kwestie postaci, opisy) sprawdzamy z `docs/research-motywacja.md` – research o tym, co o nastolatkach mówi dr hab. Marek Kaczmarzyk (neurodydaktyka; główne źródło) i prof. Andrzej Dragan (fizyk, o szkole i motywacji; tezy na razie tylko z drugiej ręki ◐). Autorka chce motywacji „bez nadęcia” i mniejszej przepaści między tym, co dzieci wiedzą o egzaminie i jego wpływie na przyszłość, a tym, co powinny wiedzieć. Nie jest za „egzaminozą”.
+
+- Główny przekaz: chaos w głowie, zmiana planów, gorszy rok w 7. klasie i „nie umiem matmy” to w dużej mierze etap przebudowy mózgu, nie charakter. System jest, jaki jest – poznaj jego jawne zasady, wybierz szkołę świadomie, resztę energii zostaw na to, co cię kręci.
+- Unikamy: etykiet („słaby z…”), straszenia konsekwencjami, trybu rozkazującego w radach (rada to materiał do własnego planu), oczekiwania stałości („wybierz raz a dobrze”), utożsamiania punktów z wartością człowieka (punkty = przepustka do konkretnej szkoły, nic więcej), porównań z innymi graczami, tłumaczenia wszystkiego „hormonami”.
+- Mechaniki, które research wspiera i których nie ruszamy: zła odpowiedź nic nie kosztuje, przerwa co 45 min (byle tekst nie brzmiał jak polecenie), brak kar, opcja „nie wiem” i „zmień” w finale.
+- Nazwisk badaczy w grze nie używamy i nigdzie nie sugerujemy, że popierają grę (Kaczmarzyk ◐ jest raczej za zniesieniem egzaminów zewnętrznych). Z Dragana bierzemy tylko „motor jest w tobie / pasja może przyjść później”, NIGDY jego krytykę nauczycieli (sprzeczne z zasadą o nauczycielach).
+- Do gry trafiają zdania oparte na tezach ✔; ◐ dopiero po sprawdzeniu źródła. Propozycje zdań: sekcja 4 dokumentu – wdrożenie po decyzji autorki.
+
 ## Mapa gry
 
 Wspólna tablica z mapą gry (etapy, fabuła, pętla, dodatki, otwarte pytania): https://claude.ai/artifact/XrPR4cfd4Vkag68haSzprw (artefakt typu Whiteboard, slug `f9d76b0e-055f-47a9-840e-a1dea154d284`). Autorka jest wzrokowcem – zmiany w mechanice i fabule warto na niej odzwierciedlać. Zanim coś zmienisz na tablicy, przeczytaj ją całą: autorka mogła coś dopisać.
