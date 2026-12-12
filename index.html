@@ -450,7 +450,7 @@ function mastery(s){
 function masteryAll(){ return Math.round((mastery('mat') + mastery('pol') + mastery('ang')) / 3); }
 /* ---------- finał „101%” ----------
    Ostatnia misja w zakładce Przyszłość: trzy kroki, każdy jedno stuknięcie. 101. procent to świadomy wybór,
-   co dalej – tego arkusz nie mierzy. Odblokowuje się przy 100% opanowania albo po pierwszej Kosmicznej fabryce.
+   co dalej – tego arkusz nie mierzy. Odblokowuje się przy 100% opanowania albo po pierwszej Rakiecie z zeszytami.
    Wybrana droga, próg i data dnia otwartego zostają w telefonie (na serwer idzie tylko „zrobione” – patrz payload()). */
 const finalOpen = () => ownedCount() === CARDS.length || S.gens.kosmos > 0;
 const finalDone = () => !!(S.final && S.final.droga && S.final.prog && S.final.dzien);
@@ -780,7 +780,7 @@ function finalBox(){
   if (finalDone()){
     const dr = (drogi.find(d => d[0] === f.droga) || [])[1];
     const plan = [dr, typeof f.prog === 'number' ? `cel: ${f.prog} pkt` : '', typeof f.dzien === 'string' ? 'dzień otwarty: ' + new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'}) : ''].filter(Boolean).join(' · ');
-    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel.</div>
+    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel.</div>
       <button class="report" data-final="reset">zmień plan</button></div>`;
   }
   h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki.</div>`;
@@ -789,8 +789,8 @@ function finalBox(){
   h += step(2, f.prog, 'Znajdź jedną szkołę i jej próg', f.prog ? (typeof f.prog === 'number' ? `Twój cel: ${f.prog} pkt. Kalkulator niżej pokazuje, ile ci brakuje.` : 'Sprawdzone.') + ' <button class="report" data-final="prog:">zmień</button>' :
     `Jedna szkoła, która ci pasuje. Wpisz w wyszukiwarkę „progi punktowe” i nazwę miasta. Znajdź, ile punktów miała ostatnia osoba przyjęta w zeszłym roku, i wpisz to tutaj:
     <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="number" id="fProg" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:110px"> pkt <button class="btn sec" data-final="progIn">Zapisz</button></div><div class="err" id="fProgErr"></div>`);
-  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? (typeof f.dzien === 'string' ? `Dzień otwarty: ${new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'})}. Dzień wcześniej przypomnę. Pójdź, popatrz, zapytaj uczniów, a nie tylko nauczycieli.` : 'Masz datę.') + ' <button class="report" data-final="dzien:">zmień</button>' :
-    `Szkoły robią dni otwarte, zwykle od marca do maja. Znajdź datę na stronie tej szkoły i wpisz ją tutaj – dzień wcześniej przypomnę.
+  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? (typeof f.dzien === 'string' ? `Dzień otwarty: ${new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'})}. Pójdź, popatrz, zapytaj uczniów, a nie tylko nauczycieli.` + KAL_BTN : 'Masz datę.') + ' <button class="report" data-final="dzien:">zmień</button>' :
+    `Szkoły robią dni otwarte, zwykle od marca do maja. Znajdź datę na stronie tej szkoły i wpisz ją tutaj.
     <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="date" id="fDzien" min="${new Date().toISOString().slice(0,10)}" max="2027-08-31"> <button class="btn sec" data-final="dzienIn">Zapisz</button></div><div class="err" id="fDzienErr"></div>`);
   return h + `</div>`;
 }
@@ -807,7 +807,23 @@ function calcPts(){
     $('ptsD').textContent += ` · do celu (${cel} pkt): ` + (d >= 0 ? `masz ${d.toLocaleString('pl-PL')} pkt zapasu` : `brakuje ${(-d).toLocaleString('pl-PL')} pkt`);
   }
 }
-/* przypomnienie o dniu otwartym (dzień wcześniej i w sam dzień), tylko lokalnie */
+/* „Dodaj do kalendarza”: plik .ics powstaje w telefonie, nic nie idzie na serwer. Przypomina kalendarz telefonu
+   (alarm dzień wcześniej o 18:00), bo gra sama powiadomień nie wysyła – dzieci by się tego spodziewały po „przypomnę”. */
+const isoDay = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const KAL_BTN = `<div style="margin:8px 0"><button class="btn sec" data-act="kal">Dodaj do kalendarza w telefonie</button><div class="hint">Wtedy telefon sam przypomni dzień wcześniej.</div></div>`;
+function addToCalendar(){
+  const d = S.final && typeof S.final.dzien === 'string' ? S.final.dzien : ''; if (!d) return;
+  const a = d.replace(/-/g, ''), b = isoDay(new Date(new Date(d + 'T12:00').getTime() + 864e5)).replace(/-/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//101//PL', 'BEGIN:VEVENT', 'UID:dzien-otwarty-' + a + '@gra101',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + a, 'DTEND;VALUE=DATE:' + b,
+    'SUMMARY:Dzień otwarty', 'DESCRIPTION:Szkoła z ostatniej misji w grze 101%. Godzinę sprawdź na stronie szkoły.',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Jutro dzień otwarty', 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const l = document.createElement('a');
+  l.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); l.download = 'dzien-otwarty.ics';
+  document.body.appendChild(l); l.click(); l.remove();
+  toast('Otwórz pobrany plik – telefon zapyta, czy dodać do kalendarza.');
+}
+/* toast o dniu otwartym przy otwarciu gry (dzień wcześniej i w sam dzień), tylko lokalnie */
 function checkDzien(){
   const d = S.final && typeof S.final.dzien === 'string' ? S.final.dzien : '';
   if (!d) return;
@@ -891,6 +907,7 @@ $('panel').addEventListener('click', e => {
   const act = a.dataset.act;
   if (act === 'review') review();
   if (act === 'probny') probny();
+  if (act === 'kal') addToCalendar();
   if (act === 'export') exportSave();
   if (act === 'import') importSave();
   if (act === 'fb'){
