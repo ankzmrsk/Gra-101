@@ -64,7 +64,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Synchronizacja co 30 s i przy wyjściu z gry. Wygrywa zapis z większym `allTime` – postęp nigdy się nie cofa.
 - Uwagi „co nie gra?” i zgłoszenia błędnych zadań trafiają do tabeli `feedback` (gdy brak sieci – czekają w telefonie).
 - `regulamin.html` – regulamin (wymogi usługi elektronicznej: opis, wymagania techniczne, zakaz treści bezprawnych, reklamacje 14 dni). Link w formularzu konta i w stopce zakładki Lisek. Zmiana regulaminu = nowa data + informacja od Liska.
-- SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`, potem `supabase/003_otwarta_rejestracja.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.
+- SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`, potem `supabase/003_otwarta_rejestracja.sql`, potem `supabase/004_proof_of_work.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.
 
 ## Testowanie
 
@@ -85,7 +85,7 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Finał „101%”: co się dzieje po 100% opanowania.
 - Więcej treści (na podstawie arkuszy CKE, repetytoriów i podręczników). Treści sprawdza autorka w sprawdzarce. Cel przed szerszym startem: kilkaset zadań na przedmiot.
 - Szerszy start (cel: gracze spoza grupy testowej): otwarta rejestracja i regulamin – zrobione (11.12.2026; autorka musi uruchomić 003 w Supabase), strona dla dorosłych – `dla-doroslych.html`, scalona 12.12.2026; zadania z arkuszy CKE – czat „101% – zadania z arkuszy CKE”, gałąź `zadania-cke`. Dalej: własna domena, potem Google Play (Trusted Web Activity). Kanały: polecenia od dzieci, doradcy zawodowi (doradztwo zawodowe jest obowiązkowe w 7. i 8. klasie), nauczyciele, grupy rodziców, krótkie filmiki. Okno na promocję: styczeń–kwiecień 2027.
-- PRZED SZERSZĄ PROMOCJĄ (prośba autorki, żeby o tym pamiętać): (1) proof-of-work przy zakładaniu konta – telefon liczy ~0,5 s zagadkę (np. sha256 z loginu i liczby z N zerami na początku), `register` sprawdza ją przez pgcrypto; wymaga zmiany gry i bazy naraz (stara wersja gry w telefonie nie założy konta, dopóki się nie odświeży). Bez reCAPTCHA/Turnstile – to obce firmy. (2) Limit 500 MB bazy w darmowym Supabase: po przekroczeniu projekt przechodzi w tryb tylko do odczytu (zapisy postępu przestają działać, gra lokalnie działa dalej). Sprawdzać Usage w panelu; szacunek: kilka–kilkanaście KB na gracza.
+- PRZED SZERSZĄ PROMOCJĄ (prośba autorki, żeby o tym pamiętać): (1) proof-of-work – ZROBIONE 12.12.2026 (`powFor`/`sha256hex` w grze, `004_proof_of_work.sql`; ~0,3 s w telefonie; gra ma awaryjne wywołanie starego `register` na 404 – można je usunąć, gdy 004 działa). Chroni przed prostymi skryptami, nie przed kimś, kto przepisze zagadkę w szybkim języku – główną ochroną zostaje limit kont na godzinę. Bez reCAPTCHA/Turnstile – to obce firmy. (2) Limit 500 MB bazy w darmowym Supabase: po przekroczeniu projekt przechodzi w tryb tylko do odczytu (zapisy postępu przestają działać, gra lokalnie działa dalej). Sprawdzać Usage w panelu; szacunek: kilka–kilkanaście KB na gracza.
 - Balans ekonomii – ustawiony na wyczucie, do poprawy po uwagach dzieci.
 - Przejrzeć nazwy i opisy pod kątem szkolnego żargonu.
 - Ewentualnie realne progi punktowe szkół z miasta gracza.
