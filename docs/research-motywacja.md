@@ -1,6 +1,10 @@
-# Research: motywacja nastolatków (Kaczmarzyk, Dragan)
+# Research: motywacja nastolatków (Marek Kaczmarzyk, Andrzej Dragan)
 
-Stan: 12.12.2026, wersja robocza 1. Czekam na transkrypcje nagrań od autorki, więc część o Draganie jest prawie pusta.
+Stan: 12.12.2026, wersja robocza 2. Uzupełniona o materiał od autorki zebrany przez Claude w Chrome (plik „Kaczmarzyk i Dragan – nastolatki i szkoła”, oznaczany dalej jako CH).
+
+Poprawka do zlecenia: chodzi o prof. Andrzeja Dragana (fizyka, UW), nie o psychologa Wojciecha Dragana. Wersja 1 opisywała tego drugiego. Jego tezy usunąłem, a źródła zostawiłem na dole jako odrzucone.
+
+Cel autorki (z rozmowy, 12.12.2026): autorka nie jest za „egzaminozą”. Gra ma zmniejszyć rozbieżność między tym, co dzieci wiedzą o egzaminie i jego wpływie na przyszłość, a tym, co powinny wiedzieć choć trochę. Tezy Kaczmarzyka o mózgu nastolatka są dla wielu osób nowością. Dragan mówi nie o nastolatkach, tylko o tym, jak szkoła niszczy motywację.
 
 Oznaczenia:
 - ✔ – sprawdzone w źródle (przeczytałem tekst). Cytat w „…” jest dosłowny.
@@ -13,7 +17,7 @@ Zasada z zadania: w grze nie używamy nazwisk. Żadne zdanie z sekcji 4 nie jest
 
 Kto jest kim:
 - dr hab. Marek Kaczmarzyk, prof. Uniwersytetu Śląskiego – biolog, neurodydaktyk. Książki m.in.: „Szkoła neuronów”, „Szkoła memów”, „Strefa napięć”, „Historia naturalna konfliktu z nastolatkiem”, „O nastolatkach, kompromisach i wychowaniu” (lista z noty biograficznej w „Przekroju”, ✔).
-- dr hab. Wojciech Dragan, Wydział Psychologii UW, Katedra Psychologii Różnic Indywidualnych. Zajmuje się genetyką zachowania, temperamentem, skutkami stresu we wczesnym dzieciństwie (✔ opis na radionaukowe.pl). Jest przewodniczącym Komitetu Psychologii PAN (✔ dialoteka.pl). Rozbieżność: jedno źródło tytułuje go „prof. UJ” (◐ wynik wyszukiwania pb.edu.pl, strony nie otworzyłem). Do sprawdzenia, jeśli nazwisko kiedyś trafi do gry.
+- prof. Andrzej Dragan – fizyk teoretyk (Wydział Fizyki UW), fotograf, popularyzator nauki. O szkole mówi jako wykładowca i były „trudny” uczeń, nie jako badacz edukacji. Jego wypowiedzi to opinie, nie wyniki badań (◐ CH).
 
 | Kod | Źródło | Status |
 |---|---|---|
@@ -25,9 +29,15 @@ Kto jest kim:
 | S6 | Podcasty Wydawnictwa Element z M. Kaczmarzykiem – https://wydawnictwoelement.pl/bajexample66/ , https://wydawnictwoelement.pl/bajexample52/ , https://wydawnictwoelement.pl/bajexample21/ | ◐ tylko streszczenie wyszukiwarki |
 | S7 | „Po co nam nastolatki? Dlaczego śpią na lekcjach?”, portalpomorza.pl (relacja z wykładu) – https://www.portalpomorza.pl/artykul/25700,po-co-nam-nastolatki-dlaczego-spia-na-lekcjach | ◐ tylko streszczenie wyszukiwarki |
 | S8 | „Mózg w przebudowie, czyli dlaczego trudno zrozumieć nastolatka”, mp.pl – https://www.mp.pl/pacjent/pediatria/wywiady/317563,mozg-w-przebudowie-czyli-dlaczego-trudno-zrozumiec-nastolatka | ✖ nie wiem nawet, czy to rozmowa z Kaczmarzykiem; strona za Cloudflare |
-| D1 | „Czy dziedziczenie traumy istnieje? O epigenetyce słów kilka”, Radio Naukowe, odc. 19, gość: W. Dragan – https://radionaukowe.pl/podcast/czy-dziedziczenie-traumy-istnieje-o-epigenetyce-slow-kilka-e19/ | ✔ opis odcinka; nagrania nie słyszałem |
-| D2 | „Dialogi Jagielskiego: prof. Wojciech Dragan”, Dialoteka, 19.11.2025 – https://www.dialoteka.pl/dialogi-jagielskiego-prof-wojciech-dragan | ✔ opis; nagranie płatne, nie słyszałem |
-| D3 | „»Natured nurture«? – o biologicznym charakterze wpływu środowiska na zachowanie”, wykład, Wszechnica – https://wszechnica.org.pl/wyklad/natured-nurture-o-biologicznym-charakterze-wplywu-srodowiska-na-zachowanie/ | ◐ tylko tytuł i streszczenie wyszukiwarki |
+| A1 | „Czy dziś potrzebujemy nauki?”, rozmowa Tomasza Rożka z A. Draganem, „Nauka. To lubię” – https://naukatolubie.org/czy-dzis-potrzebujemy-nauki-rozmowa-z-prof-andrzejem-draganem/ (wideo: https://www.youtube.com/watch?v=LUOkJjMTQHw) | ◐ CH, nie słyszałem nagrania |
+| A2 | „Ludzie dzielą się na samouków i nieuków”, rozmawia Joanna Ellmann, Liberté! – https://liberte.pl/ludzie-dziela-sie-na-samoukow-i-nieukow-z-andrzejem-draganem-rozmawia-joanna-ellmann/ | ◐ CH (według CH streszczone z wyciągów) |
+| A3 | „Żeby uczyć fizyki, trzeba kłamać”, naszemiasto.pl (starszy wywiad) – https://warszawa.naszemiasto.pl/fizyk-andrzej-dragan-zeby-uczyc-fizyki-trzeba-klamac/ar/c13-3542448 | ◐ CH |
+| A4 | Wywiad dla SGMK, Obserwator Finansowy – https://www.obserwatorfinansowy.pl/multimedia/video/prof-dragan-dla-smgk-przygotujmy-sie-na-to-ze-bedziemy-co-chwile-zaskakiwani/ | ◐ CH |
+| A5 | TVN24, „Bez polityki” – https://tvn24.pl/plus/programy/bez-polityki/andrzej-dragan-o-zamilowaniu-do-fizyki-i-postrzeganiu-jej-przez-spoleczenstwo-vc8362234 | ◐ CH |
+| A6 | Onet, fragment wystąpienia na Akademii Sztuk Przepięknych („Szkoły mają tendencje do robienia krzywdy ludziom”) – https://www.youtube.com/shorts/DJ6gtJnb8Rw | ◐ CH, tylko tytuł |
+| S9 | Podcast EDK #217 „Zerwane synapsy społeczne”, gość: M. Kaczmarzyk – https://www.spreaker.com/episode/edk-217-zerwane-synapsy-spoleczne-prof-marek-kaczmarzyk--58726822 | ✖ nikt go jeszcze nie streścił |
+
+Żadnego źródła A1–A6 nie otworzyłem sam: dla tej sesji liberte.pl, naukatolubie.org, naszemiasto.pl i youtube.com są niedostępne. Wszystkie tezy Dragana mają więc status ◐ (relacja Claude w Chrome). Zanim jakaś trafi do argumentacji, warto otworzyć wywiad w Liberté! – większość tez pochodzi z niego.
 
 Zablokowane w tej sesji: mp.pl i money.pl (Cloudflare, wywiady „Mózg nie psuje się sam…” i „Młody mózg jest szybszy”), gs24.pl, wydawnictwoelement.pl, portalpomorza.pl, dobraliteratura.pl, domowi.edu.pl, joannagutral.pl. YouTube też nie działa.
 
@@ -75,19 +85,35 @@ K19 ◐ W pamięci najmocniej zapisuje się przeżycie zagrożenia, napięcia i 
 
 K20 ◐ Senność nastolatków na pierwszych lekcjach ma podłoże biologiczne, bo ich rytm snu i aktywności jest inny niż u dorosłych (S7, streszczenie).
 
-### Dragan
+### Dragan (Andrzej)
 
-Nie znalazłem żadnej jego wypowiedzi o motywacji nastolatków, szkole ani egzaminach. Jego tematy to genetyka zachowania, temperament niemowląt („Temperament w pierwszym roku życia”), stres prenatalny i wczesnodziecięcy, orientacja seksualna, mizofonia.
+Wszystko poniżej to ◐ z CH. Nie mam dosłownych cytatów: CH podaje streszczenia, a dosłowne są tylko tytuły.
 
-D-a ✔ Zajmuje się tym, jak geny i środowisko razem wpływają na zachowanie (D1, opis badacza).
+A-a ◐ Wysiłek uczenia się spoczywa na uczniu. Nauczyciel może najwyżej „zarażać” tematem, ułatwiać pokonywanie trudności i wskazywać drogi. Wielcy naukowcy często działali wbrew autorytetom, a nie dzięki nim (A2).
 
-D-b ◐ Na zachowanie wpływają zarówno cechy dziedziczne, jak i środowisko, a wpływ środowiska też ma podłoże biologiczne (D3, tytuł i streszczenie wykładu).
+A-b ◐ Zdolni potrzebują możliwości poza szkołą, a szkoła powinna być nastawiona na przeciętnego ucznia, który potrzebuje rygoru. Ocenianie według klucza uważa za bezsensowne (A2).
 
-D-c ◐ Gospodyni Radia Naukowego opisuje go jako „bardzo uważnego naukowca, ostrożnego w sądach” (D1 – to jej słowa, nie jego). Podcast dotyczy tego, że dowody na „dziedziczenie traumy” są wątpliwe. Dla gry wynika z tego co najwyżej ton: nie straszyć genami i nie obiecywać zbyt wiele.
+A-c ◐ Problemem szkoły nie jest program ani podręcznik, tylko ludzie, którzy tracą pasję (także przez słabe płace). Bardzo niewielu ma ambicję, żeby przelewać pasję na innych (A1). W starszych wywiadach mówi ostrzej, o „selekcji negatywnej” do zawodu nauczyciela (A3).
 
-Żeby Dragan był pełnoprawnym drugim źródłem, potrzebuję nagrań, które ma autorka.
+A-d ◐ Zastanawia się, czy system edukacji nie zabija pasji, skoro trzeba wyjątkowej wytrwałości, żeby przejść przez wieloletnią edukację (A4).
+
+A-e ◐ Jego własna historia: w szkole był „nie do wytrzymania” dla nauczycieli, grożono mu wyrzuceniem. Fizykę porzucił i odkrył na nowo później (A5, A2).
+
+Uwaga dla gry: A-c i A3 to dokładnie to, czego CLAUDE.md zakazuje („NIE »nauczyciel się nie zna«”). Do gry nadają się tylko A-a, A-d i A-e: motor jest w tobie, pasja może przyjść później, a przedmiot można odkryć na nowo.
+
+### Ogólna wiedza (nie Kaczmarzyk, nie Dragan)
+
+N1 ✖ (ogólna neurobiologia, według CH i mojej wiedzy; nie mam źródła z tej dwójki) Przycinanie synaps zależy w dużej mierze od aktywności: często używane połączenia się wzmacniają i mielinizują, rzadko używane znikają („use it or lose it”). To, czym nastolatek się zajmuje, wpływa na kształt dorosłego mózgu. Metafora „szalonego ogrodnika” nie pojawiła się w żadnym przeczytanym tekście (CH też jej nie znalazł). Może być w nagraniu S9 albo w innym wykładzie.
+
+N2 ✔ (S1, s. 10) Kaczmarzyk podaje za literaturą, że trzy czwarte zaburzeń psychicznych daje pierwsze objawy w późnym dzieciństwie i wczesnej dorosłości. Jakąś formą zaburzeń dotkniętych jest 20–25% młodzieży. To wiedza dla dorosłych (`dla-doroslych.html`), nie do tekstów w grze – CLAUDE.md wyklucza ton poradni.
 
 ## 3. Wnioski dla gry
+
+### Główny przekaz
+
+Z obu źródeł wynika jedna oś, zgodna z celem autorki. Kaczmarzyk daje dziecku wiedzę, której zwykle nie ma: chaos, zmiana zdania, spadek formy w 7. klasie i „nie umiem matmy” to w dużej mierze etap rozwoju, a nie cecha charakteru (K1–K4). Dragan dokłada: motor jest w tobie, a pasja nie musi przyjść ze szkoły i może przyjść później (A-a, A-d, A-e). Razem dają przekaz w stylu „pokaż, nie mów”: to nie ty jesteś zepsuty, to remont. System jest jaki jest – poznaj jego zasady (egzamin jest jawny), żeby wybrać szkołę świadomie, a resztę energii zostaw na to, co cię kręci.
+
+Wiedza o mózgu nastolatka może być w grze tym samym, czym są kwestie z informatorów CKE: jedno zdanie naraz, bez ściany tekstu. ✖ Pomysł: ciekawostki o mózgu jako kwestie jednej z postaci albo Liska, nie osobna zakładka.
 
 ### Co jest zgodne z obecną mechaniką
 
@@ -103,7 +129,7 @@ Dzień otwarty w finale pasuje do K14: dobrą szkołę rozpoznaje się po tym, c
 
 ### Napięcia, które trzeba nazwać
 
-K9 i K17 kontra cała gra. Kaczmarzyk opisuje egzamin i wybór szkoły w 8. klasie jako presję w najgorszym możliwym momencie i (◐) chciałby znieść egzaminy. Gra uczy pod egzamin. Moim zdaniem (✖ interpretacja) to się nie wyklucza: gra nie broni systemu, tylko pomaga przejść przez niego z mniejszym napięciem, a narrator już jest „trochę cyniczny wobec systemu”. Właśnie dlatego nie wolno pisać ani sugerować, że ten badacz popiera grę.
+K9 i K17 kontra cała gra. Kaczmarzyk opisuje egzamin i wybór szkoły w 8. klasie jako presję w najgorszym możliwym momencie i (◐) chciałby znieść egzaminy. Gra uczy pod egzamin. Autorka też nie jest za „egzaminozą” – gra ma pokazać dzieciom, jak egzamin wpływa na ich przyszłość. Moim zdaniem (✖ interpretacja) to się nie wyklucza: gra nie broni systemu, tylko pomaga przejść przez niego z mniejszym napięciem, a narrator już jest „trochę cyniczny wobec systemu”. Właśnie dlatego nie wolno pisać ani sugerować, że ten badacz popiera grę.
 
 K13 (oceny nic nie mówią o dorosłym życiu) kontra kalkulator punktów, w którym oceny dają połowę punktów. Rozwiązanie bez sprzeczności: gra mówi o punktach wyłącznie jako o mechanice rekrutacji („tyle trzeba, żeby się dostać tam”), nigdy jako o wartości czy przyszłym sukcesie.
 
@@ -149,12 +175,21 @@ Wszystkie mają najwyżej 15 słów, są neutralne płciowo i w drugiej osobie. 
 22. Nikt nie wie wszystkiego. Dobry dorosły to taki, z którym da się pogadać. (K15; postacie/nauczyciele)
 23. Mózg układa się do ok. 25. roku życia. Masz jeszcze sporo czasu na zmiany. (K16; finał 101%)
 24. Za nastrój nie odpowiadają tylko hormony. Głównie mózg, który właśnie się przebudowuje. (S3, cytat o 10/90; Lisek)
-25. Geny dają punkt startu, a resztę dopisuje to, co robisz i z kim jesteś. (D-b◐; tylko jeśli autorka chce Dragana. Słabe źródło, do potwierdzenia nagraniem)
+25. Co powtarzasz, to w głowie zostaje. Czego nie używasz, mózg sprząta. (N1✖ ogólna neurobiologia; pasuje do smarowania maszyn)
+26. Nikt nie przyleje ci wiedzy do głowy. Ale możesz podkraść komuś zapał. (A-a◐; Lisek)
+27. Fajne rzeczy często odkrywa się poza lekcjami. Szukaj, co cię kręci. (A-b◐; zakładka Przyszłość)
+28. Ktoś rzucił fizykę w liceum i wrócił do niej jako naukowiec. Przedmiot może poczekać. (A-e◐; postać albo Lisek, bez nazwiska)
+29. Ze szkoły nie musisz wyjść z pasją. Wystarczy, że jej nie zgubisz. (A-d◐; finał 101%)
 
-Do sprawdzenia przed wdrożeniem: zdania 20, 21 i 25 opierają się na ◐. Zdanie 4 zakłada, że wybór w finale da się zmienić – trzeba sprawdzić w `index.html`, zanim trafi do gry.
+Do sprawdzenia przed wdrożeniem: zdania 20, 21 i 26–29 opierają się na ◐, a 25 na ogólnej wiedzy spoza tej dwójki. Zdanie 28: „wrócił do niej jako naukowiec” to moje uproszczenie historii A-e – do sprawdzenia w A2 albo A5. Zdanie 4 zakłada, że wybór w finale da się zmienić – trzeba sprawdzić w `index.html`, zanim trafi do gry.
 
 ## 5. Co dalej
 
-1. Autorka wkleja transkrypcje albo streszczenia nagrań z minutami (Kaczmarzyk i Dragan).
-2. Uzupełniam tezy z nagrań, zmieniam ◐ na ✔ tam, gdzie się da, i poprawiam zdania.
-3. O tym, co trafi do gry, decyduje autorka, a wdraża główny czat.
+1. Otworzyć A2 (Liberté!) i A1, żeby zamienić ◐ Dragana na ✔. Ta sesja tych stron nie widzi, więc może to zrobić Claude w Chrome (dosłowne cytaty).
+2. Ewentualnie odsłuchać S9 (EDK #217) – może tam być „szalony ogrodnik”.
+3. Uzupełnić tezy, zamienić ◐ na ✔ tam, gdzie się da, i poprawić zdania.
+4. O tym, co trafi do gry, decyduje autorka, a wdraża główny czat.
+
+## Odrzucone źródła (pomyłka osoby w wersji 1)
+
+Wersja 1 opisywała dr. hab. Wojciecha Dragana (psychologa z UW, genetyka zachowania). Nie znalazłem u niego nic o motywacji nastolatków. Źródła dla porządku: Radio Naukowe, odc. 19 (https://radionaukowe.pl/podcast/czy-dziedziczenie-traumy-istnieje-o-epigenetyce-slow-kilka-e19/), Dialoteka, 19.11.2025 (https://www.dialoteka.pl/dialogi-jagielskiego-prof-wojciech-dragan).
