@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf6e3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="101%">
+<meta name="robots" content="noindex">
+<title>101%</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#fdf6e3; --grid:#d5e3ee; --fox:#f28c28; --fox-d:#c4621a;
+  --board:#2e5e46; --red:#d6362f; --gold:#ffd23f; --green:#2e8b57; --blue:#3a7bd5;
+  --hand:255px 12px 225px 12px/12px 225px 12px 255px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{
+  font-family:'Patrick Hand','Comic Sans MS',cursive;color:var(--ink);font-size:19px;line-height:1.25;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+
+/* nagłówek */
+header{padding:8px 12px 6px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--ink);background:var(--paper)}
+.wiedza{flex:1;min-width:0}
+.wiedza .n{font-size:30px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wiedza .s{font-size:16px;opacity:.75}
+.exam{text-align:center;border:3px solid var(--ink);border-radius:var(--hand);padding:2px 10px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:15px;line-height:1.05}
+.exam b{display:block;font-size:24px;color:var(--red);font-weight:normal}
+
+/* scena */
+#stage{position:relative;height:30vh;min-height:200px;overflow:hidden;border-bottom:3px solid var(--ink);user-select:none;-webkit-user-select:none}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#stageName{position:absolute;left:10px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:var(--hand);padding:0 8px;font-size:15px;z-index:2}
+#meter{position:absolute;right:10px;top:8px;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:var(--hand);padding:2px 8px;font-size:15px;width:120px}
+#meter .bar{height:9px;border:2px solid var(--ink);border-radius:6px;margin-top:2px;position:relative;overflow:hidden;background:#fff}
+#meter .fill{position:absolute;left:0;top:0;bottom:0;background:var(--fox)}
+#clicker{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(58%,260px);border:none;background:none;padding:0;touch-action:manipulation;z-index:2}
+#clicker svg{width:100%;display:block;transition:transform .06s}
+#clicker.hit svg{transform:scale(.985)}
+#clicker svg{overflow:visible}
+#pen{transition:transform .08s ease-out}
+#penIn{transform:translateY(-16px);transition:transform .05s ease-in}
+#clicker.hit #penIn{transform:translateY(0)}
+.pbtn{transition:transform .05s}
+#clicker.hit .pbtn{transform:translateY(5px)}
+.mark{animation:ink 3.5s ease-in forwards}
+@keyframes ink{0%,60%{opacity:1}100%{opacity:0}}
+#mute{position:absolute;left:10px;top:40px;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:var(--hand);padding:0 8px;font-size:14px}
+#buff{position:absolute;left:10px;bottom:10px;z-index:3;background:var(--gold);border:2px solid var(--ink);border-radius:var(--hand);padding:0 8px;font-size:16px;display:none}
+.float{position:absolute;pointer-events:none;font-size:22px;color:var(--ink);text-shadow:2px 2px 0 #fff,-1px -1px 0 #fff;animation:up .9s ease-out forwards;z-index:5;white-space:nowrap}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+
+/* panel */
+#panel{flex:1;overflow-y:auto;padding:10px 12px 90px;-webkit-overflow-scrolling:touch}
+h2{font-size:24px;margin:6px 0 8px;font-weight:normal}
+h3{font-size:20px;margin:12px 0 6px;font-weight:normal}
+.hint{font-size:16px;opacity:.75;margin:2px 0 8px}
+.box{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:10px 12px;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:10px}
+.gen{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 10px;margin:0 0 10px}
+.gen:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.gen.off{opacity:.5}
+.gen .ic{width:46px;height:46px;flex:none}
+.gen .t{flex:1;min-width:0}
+.gen .nm{font-size:20px}
+.gen .ds{font-size:15px;opacity:.7}
+.gen .cnt{font-size:30px;min-width:36px;text-align:right}
+.cost{font-size:16px}
+.cost.no{color:var(--red)}
+.locked{opacity:.45;border-style:dashed;box-shadow:none}
+.card{width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 10px;margin:0 0 10px;display:block}
+.card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tag{display:inline-block;font-size:14px;color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.t-mat{background:var(--blue)} .t-pol{background:var(--red)} .t-ang{background:var(--green)}
+.eff{font-size:15px;opacity:.75}
+.owned{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:2px dashed #bbb;font-size:17px}
+.owned:last-child{border-bottom:none}
+.owned .oil{margin-left:auto;font-size:14px;white-space:nowrap}
+.fresh{color:var(--green)} .rusty{color:#a0702a}
+.btn{display:inline-block;background:var(--fox);color:var(--ink);border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:6px 14px;font-size:19px}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sec{background:#fff}
+.btn:disabled{opacity:.45}
+.btn.wide{display:block;width:100%;text-align:center}
+
+/* zakładki */
+nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--paper);border-top:3px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;padding:6px 0 8px;font-size:16px;position:relative;opacity:.6}
+nav button.on{opacity:1}
+nav button.on::after{content:'';position:absolute;left:22%;right:22%;bottom:3px;height:4px;background:var(--fox);border-radius:3px}
+nav svg{width:28px;height:28px;display:block;margin:0 auto 1px}
+.badge{position:absolute;top:2px;right:24%;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:10px;font-size:13px;min-width:20px;padding:0 4px;line-height:16px}
+
+/* złoty arkusz */
+#golden{position:fixed;z-index:20;width:64px;height:76px;border:none;background:none;padding:0;display:none;touch-action:manipulation}
+#golden svg{width:100%;height:100%;animation:wob 1s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(26,26,26,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}
+#modal .sheet{background:var(--paper);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-top:3px solid var(--ink);border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.concept{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);padding:10px 12px;margin:6px 0 12px;font-size:18px}
+.q{font-size:21px;margin:8px 0 10px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:9px 12px;margin:0 0 9px;font-size:19px}
+.opt.ok{background:#c9f2d6}
+.opt.bad{background:#ffd0cc}
+.fb{border-left:5px solid var(--ink);padding:4px 10px;margin:8px 0 12px;font-size:18px}
+.fb.ok{border-color:var(--green)} .fb.bad{border-color:var(--red)}
+.report{background:none;border:none;font-size:15px;text-decoration:underline;opacity:.6;padding:6px 0;margin-top:6px}
+.close{float:right;background:none;border:none;font-size:26px;line-height:1;padding:0 4px}
+
+/* dymek liska */
+#toast{position:absolute;left:10px;right:10px;bottom:72px;z-index:25;display:none;gap:8px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 10px;font-size:17px}
+#toast.show{display:flex;animation:pop .25s ease-out}
+#toast svg{width:44px;height:44px;flex:none}
+@keyframes pop{from{transform:translateY(20px);opacity:0}}
+.pets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
+.pets button{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);padding:4px 2px 2px;font:inherit;font-size:15px;line-height:1.1}
+.pets button.on{background:#ffd23f;box-shadow:3px 3px 0 var(--ink)}
+.pets svg{width:100%;height:46px;display:block}
+.msg{display:flex;gap:10px;margin:0 0 12px}
+.msg .av{width:46px;height:46px;flex:none}
+.msg .bd{background:#fff;border:3px solid var(--ink);border-radius:var(--hand);padding:8px 10px;font-size:18px;flex:1}
+.msg .fr{font-size:15px;opacity:.65}
+.anon .bd{background:#222;color:#f4f4f4}
+label{display:block;margin:6px 0}
+select,input[type=text],input[type=password],textarea{font:inherit;border:3px solid var(--ink);border-radius:8px;padding:4px 8px;background:#fff;width:100%}
+input[type=range]{width:100%;accent-color:var(--fox)}
+.pts{font-size:34px;text-align:center;margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.school h3{margin-top:2px}
+.school p{margin:4px 0;font-size:17px}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.pic{background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);padding:4px;aspect-ratio:1}
+.pic svg{width:100%;height:100%;display:block}
+.pic:active{transform:translate(2px,2px);box-shadow:none}
+.slots{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.slot{width:54px;height:54px;border:3px dashed #999;border-radius:12px;background:#fff;padding:3px}
+.slot.full{border-style:solid;border-color:var(--ink)}
+.slot svg{width:100%;height:100%;display:block}
+.who{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;margin:0 0 8px;font-size:20px}
+.err{color:var(--red);margin:6px 0}
+.nickprev{font-size:28px;text-align:center;margin:8px 0}
+</style>
+</head>
+<body>
+<div style="position:fixed;left:0;right:0;top:0;z-index:999;background:#d6362f;color:#fff;text-align:center;font:13px 'Patrick Hand',sans-serif;padding:1px;pointer-events:none">WERSJA TESTOWA FINAŁU – osobny zapis</div>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  </defs>
+</svg>
+<div id="app">
+  <header>
+    <div class="wiedza"><div class="n" id="wN">0</div><div class="s"><span id="wS">0</span> wiedzy/s</div></div>
+    <div class="exam">do egzaminu<b id="days">–</b>dni</div>
+  </header>
+  <div id="stage">
+    <svg id="scene" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"></svg>
+    <div id="stageName">Ławka</div>
+    <button id="mute"></button>
+    <div id="meter">opanowanie: <span id="mP">0%</span><div class="bar"><div class="fill" id="mF"></div></div></div>
+    <button id="clicker" aria-label="Kliknij zeszyt"></button>
+    <div id="buff"></div>
+  </div>
+  <div id="panel"></div>
+  <div id="toast"></div>
+  <nav id="nav"></nav>
+</div>
+<button id="golden" aria-label="Złoty arkusz"></button>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script src="tresci.js"></script>
+<script>
+'use strict';
+/* =========================================================
+   101% – prototyp. Wszystko w jednym pliku, zapis lokalny.
+   Warstwa zapisu (Store) jest wydzielona, żeby później
+   podpiąć konta na serwerze bez ruszania reszty gry.
+   ========================================================= */
+
+const EXAM_DATE = new Date(2027, 4, 10, 9, 0, 0); // 10 maja 2027, polski
+const FRESH_MS = 20 * 3600 * 1000;               // po tylu godzinach pojęcie „rdzewieje”
+const BREAK_MS = 45 * 60 * 1000;                 // przypomnienie o przerwie
+const OFFLINE_CAP_S = 8 * 3600;                  // maks. 8 h produkcji offline
+const OFFLINE_RATE = 0.5;                        // offline maszyny pracują na pół gwizdka (z panią od angielskiego 0,75)
+const offRate = () => hired('angielska') ? 0.75 : OFFLINE_RATE;
+const probnyReady = () => S.gens.cke > 0;        // próbny egzamin odblokowuje pierwsze Archiwum arkuszy CKE
+
+/* ---------- maszyny ---------- */
+const GENS = [
+  {id:'zeszyt',  name:'Zeszyt w kratkę', desc:'Notuje sam. Prawie.',                 base:15,     rate:0.1,   scene:'Ławka'},
+  {id:'fiszki',  name:'Ściąga',          desc:'Okazuje się, że to fiszka. Działa.',   base:100,    rate:1,     scene:'Twój pokój'},
+  {id:'kolega',  name:'Kolega z ławki',  desc:'Tłumaczy po ludzku.',                  base:1100,   rate:8,     scene:'Szkoła'},
+  {id:'kolko',   name:'Kółko przedmiotowe', desc:'Zajęcia po lekcjach dla chętnych. Pięć głów, jeden problem.',            base:12000,  rate:47,    scene:'Kółko przedmiotowe'},
+  {id:'biblio',  name:'Ksero w bibliotece', desc:'Ktoś to już kiedyś wyjaśnił. Wystarczy skserować.',         base:130000, rate:260,   scene:'Biblioteka'},
+  {id:'fabryka', name:'Drukarka arkuszy', desc:'Drukuje zadania z każdego działu.',    base:1.4e6,  rate:1400,  scene:'Fabryka arkuszy'},
+  {id:'siec',    name:'Grupa klasowa na mesie', desc:'Ktoś zawsze wie, co było zadane.',        base:2e7,    rate:7800,  scene:'Miasto'},
+  {id:'kurator', name:'Segregator z wynikami', desc:'Z kuratorium. Ile punktów trzeba było w zeszłym roku do której szkoły.', base:3.3e8, rate:44000, scene:'Kuratorium'},
+  {id:'cke',     name:'Archiwum arkuszy CKE', desc:'Arkusze z poprzednich lat. I lista, za co dokładnie są punkty.', base:4.5e9, rate:3e5, scene:'Centrala CKE'},
+  {id:'polska',  name:'Dron z mapą wyników', desc:'Leci nad całą Polską. Wyniki egzaminu są jawne – widać je z góry.', base:6e10, rate:2e6, scene:'Polska z lotu ptaka'},
+  {id:'strato',  name:'Balon stratosferyczny', desc:'Z góry widać szkoły w innych miastach.', base:8e11, rate:1.3e7, scene:'Stratosfera'},
+  {id:'orbita',  name:'Stacja orbitalna',desc:'Wiedza w stanie nieważkości.',         base:1.1e13, rate:9e7, scene:'Orbita'},
+  {id:'kosmos',  name:'Rakieta z zeszytami', desc:'Zabiera na orbitę wszystko, czego się nauczysz.', base:1.5e14, rate:6e8, scene:'Kosmiczna fabryka'},
+];
+/* Pierwsze 8 maszyn (z „kurator” na miejscu dawnej orbity, ta sama cena)
+   ustala kolejność starych 36 pojęć – nie zmieniaj, bo pojęcia graczy
+   zmieniłyby przypisanie. Nowe maszyny dostają pojęcia doklejane na końcu. */
+const LEGACY_GENS = ['zeszyt','fiszki','kolega','kolko','biblio','fabryka','siec','kurator'];
+function migrate(s){
+  if (s && (s.v || 1) < 2){
+    if (s.gens && s.gens.orbita > 0){ s.gens.kurator = (s.gens.kurator || 0) + s.gens.orbita; s.gens.orbita = 0; }
+    s.v = 2;
+  }
+  return s;
+}
+
+/* treści są w tresci.js */
+
+/* ---------- ludzie: pojawiają się z czasem gry (minuty z otwartą grą), zatrudnia się ich raz ----------
+   Kwestie na podstawie informatorów CKE (część ogólna od 2026, polski/matematyka/angielski od 2024/2025).
+   Imiona, nazwiska i część kwestii – z researchu (docs/postacie-research.md na gałęzi research-postacie);
+   do gry trafiły tylko kwestie potwierdzone (✔) albo wprost z informatorów. */
+const PEOPLE = [
+ {id:'bozenka', name:'Pani Bożenka Stempel', role:'z okienka', desc:'Trafiła tu przypadkiem. Kubek „Nie dziś”, o 15:00 już jej nie ma.', min:3, hair:'#b5835a', power:'wszystko +10%', lines:[
+  'Egzamin? W maju. Trzy dni: polski, matma, angielski. A teraz daj mi spokój.',
+  'Polski 10 maja, matma 11, angielski 12. Zapisz, bo nie powtórzę.',
+  'Wszystko zaczyna się o dziewiątej. Ja też zaczynam o dziewiątej. Niestety.',
+  () => { const d = new Date(), t = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+    return `Polski trwa 150 minut, matma 125, angielski 110. A teraz jest ${t}. ` + (d.getHours() >= 15 ? 'Mnie tu właściwie nie ma.' : 'Ja o 15:00 wychodzę.'); },
+  'Tego egzaminu nie da się oblać. Dostajesz wynik w procentach i tyle.',
+  'Wyniki szóstego lipca. W wakacje. Ja wtedy już na działce.',
+  'Noc przed egzaminem śpisz. Ja zawsze śpię. I na wszystko zdążam.',
+  'Zjedz śniadanie. Kanapka, owsianka, banan. Batonik też lepszy niż nic.',
+  'Jest jeszcze centyl: ilu ludzi napisało tak samo jak ty albo gorzej. Ciekawe, co?',
+  'Ja też kiedyś pisałam egzamin. Nikt już nie pamięta mojego wyniku. Ja też nie.']},
+ {id:'komisja', name:'Pan Marian Cichoń', role:'z komisji w sali egzaminacyjnej', desc:'W maju chodzi w miękkich butach, żeby nie skrzypiały.', min:15, hair:'#555', power:'złote arkusze częściej', lines:[
+  'Telefon zostaje za drzwiami. Smartwatch też. Inaczej ten przedmiot piszesz jeszcze raz, w czerwcu.',
+  'Jestem z innej szkoły. I nie uczę przedmiotu, który dziś piszesz.',
+  'Woda może być. Bez etykiety, żeby nikt nie podejrzewał ściągi na butelce.',
+  'Zanim otworzysz arkusz: trzy powolne oddechy. Wydech dłuższy niż wdech.',
+  'Siedzisz sam przy stoliku. Na blacie tylko arkusz i dozwolone przybory.',
+  'Nie wolno mi nic tłumaczyć w zadaniach. Nawet znacząco mrugać.',
+  'Wyjść z sali można tylko za zgodą komisji. I nie do kolegi.',
+  'Polski 150 minut, matma 125, angielski 110. Pilnuję zegara za ciebie.',
+  'Przeczytaj instrukcję na pierwszej stronie arkusza. Ludzie ją pomijają, a potem płaczą.']},
+ {id:'zamkniete', name:'Pani Kamila Kratka', role:'układa zadania A, B, C, D', desc:'Krzyżówki rozwiązuje długopisem. Bez ołówka.', min:35, hair:'#d6362f', power:'kliknięcia ×2', lines:[
+  'Za złą odpowiedź masz 0. Za pustą też 0. Nigdy nie zostawiaj pustych.',
+  'Nie wiesz? Skreśl to, co na pewno złe. Zostaje mniej do zgadywania.',
+  'Utknęło? Zostaw, idź dalej, wróć na koniec. Za złą odpowiedź nie ma minusów.',
+  'Czytaj polecenie do końca. Czasem pytają, co NIE jest prawdą.',
+  'W matmie zadania zamknięte to mniej więcej połowa punktów. Połowa!',
+  'W matmie i angielskim zamknięte to punkt albo zero. Bez punktu za „prawie”.']},
+ {id:'kurator', name:'Pani Kurator Elżbieta Progowska', role:'od szkół w województwie', desc:'Liczy punkty szybciej niż kalkulator.', min:60, hair:'#5a2d0c', power:'maszyny ×1,5', lines:[
+  'Do szkoły średniej liczy się do 200 punktów. Połowa egzamin, połowa świadectwo.',
+  'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
+  'Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.',
+  'Szóstka na świadectwie to 18 punktów, piątka 17, czwórka 14.',
+  'Pasek na świadectwie to 7 punktów. Wolontariat – 3.',
+  'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
+  'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
+  'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
+ {id:'egzaminator', name:'Pan Tadeusz Akapitowski', role:'egzaminator, sprawdza wypracowania', desc:'Tadeusz, ale nie Pan Tadeusz. Kocha akapity.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
+  'Za wypracowanie daję do 20 punktów. To prawie połowa całego polskiego.',
+  'Temat mówi, o jakiej lekturze pisać. Bez niej – zero za całość.',
+  'Minimum 200 słów. Przy 180 i mniej oceniam tylko początek listy.',
+  'Samo imię bohatera to za mało. Opisz scenę, która coś udowadnia.',
+  'Akapity to punkty za kompozycję. Enter jest za darmo.',
+  'Sprawdzaj swoje arkusze z zasadami oceniania CKE, nie tylko z kluczem.',
+  'Zostaw sobie kilka minut na kartę odpowiedzi. Ten czas jest w egzaminie.',
+  'List zamiast rozprawki? Zero za temat to zero za wszystko.',
+  'Opowiadanie na 5 punktów? Co najmniej 6 elementów: dialog, zwrot akcji, puenta… I mają coś robić.',
+  'Gra komputerowa to nie lektura. Wiem, szkoda.',
+  'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
+ {id:'angielska', name:'Pani Monika Słówko', role:'egzaminatorka z angielskiego', desc:'Kubek „Keep calm and count words”.', min:150, hair:'#ffd23f', power:'offline: maszyny na 75%', lines:[
+  'E-mail ma mieć 50–120 słów. Poniżej 40 oceniam tylko treść.',
+  'W poleceniu są trzy punkty. Napisz o każdym, najlepiej po dwa szczegóły.',
+  '„Very nice” nic mi nie mówi. „Big screen and soft seats” – to rozumiem.',
+  'Nie skacz po czasach. Wczoraj to przeszły, jutro to przyszły.',
+  'Za treść 4 punkty, za resztę po 2. Razem 10.']},
+ {id:'ministra', name:'Pani Ministra Agata Setna', role:'edukacji (całkiem zmyślona)', desc:'Zaangażowana na 101%. Zawsze ma zeszyt w kratkę.', min:220, hair:'#2e5e46', power:'wszystko ×2', lines:[
+  'Nie pytam, czy dasz radę. Pytam, którą szkołę wybierasz.',
+  'Arkusze, odpowiedzi i zasady oceniania są jawne. Każdy może je przeczytać.',
+  'W 7. i 8. klasie masz doradztwo zawodowe. Wykorzystaj je, pytaj o wszystko.',
+  '100% to sufit arkusza. 101. procent to twój własny plan.',
+  'Kawałek dziennie wystarczy. Mózg lubi powtórki, nie maratony.',
+  'Zrób w domu cały arkusz z zegarkiem. W maju nic cię nie zaskoczy.',
+  'Zacznij od łatwiejszych arkuszy. Trudne zostaw na później.',
+  'Ostatni tydzień: więcej snu, mniej wkuwania. Wkuwanie na niewyspaniu nie działa.',
+  'Szybsze serce to nie panika. To organizm, który się szykuje.',
+  'Zrób sobie przerwę. Wypoczęta głowa liczy szybciej.',
+  'Nie porównuj się z innymi. Twój procent zależy tylko od twoich odpowiedzi.',
+  'Zapytaj starszego kolegę, jak jest w jego szkole. To najlepszy research.']},
+];
+// cena postaci: ok. 5 minut obecnej pracy fabryki, każda kolejna postać o połowę droższa od poprzedniej.
+// Liczona na bieżąco, więc po próbnym egzaminie (reset maszyn) ceny spadają, a kolejność zostaje.
+const personCost = p => Math.max(100, Math.ceil(baseCps() * (1 + S.prestige.bonus) * 300 * (1 + 0.5 * PEOPLE.indexOf(p))));
+const hired = id => !!(S.people && S.people[id] && S.people[id].hired);
+
+const SUBJ = {mat:'Matma', pol:'Polski', ang:'Angielski'};
+
+/* ---------- budowa pojęć: każde pojęcie to ulepszenie ---------- */
+const CARDS = (() => {
+  const genSlots = gs => gs.flatMap(g => [10, 50, 500, 50000].map((m, t) =>
+    ({target:g.id, tier:t, cost:g.base * m, req:[1, 5, 25, 50][t]})));
+  const byCost = (a, b) => a.cost - b.cost;
+  const old = [100, 1000, 5e4, 5e6].map((c, t) => ({target:'click', tier:t, cost:c}))
+    .concat(genSlots(GENS.filter(g => LEGACY_GENS.includes(g.id)))).sort(byCost);
+  const added = genSlots(GENS.filter(g => !LEGACY_GENS.includes(g.id))).sort(byCost);
+  const order = ['mat', 'pol', 'ang'], idx = {mat:0, pol:0, ang:0};
+  return old.concat(added).map((sl, i) => {
+    const s = order[i % 3];
+    const c = CARDS_RAW[s][idx[s]++];
+    return c ? Object.assign({id: s + idx[s], s}, c, sl) : null;   // brak treści = brak pojęcia
+  }).filter(Boolean);
+})();
+const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const EXTRA_Q = EXTRA.map((e, i) => Object.assign({id:'x' + i}, e));
+
+/* ---------- wiadomości fabularne ---------- */
+const MSGS = [
+ {id:'start',  from:'???',   anon:true, c:() => true,
+  text:"Hej. Mam przeciek. Arkusze egzaminu ósmoklasisty. Prawdziwe zadania. Interesuje cię? Płacisz wiedzą. Klikaj zeszyt, a potem kupuj rzeczy, które klikają za ciebie. Odezwę się."},
+ {id:'lis1',   from:'Lisek', c:() => S.clicks >= 15,
+  text:"Cześć, jestem Lisek. Pomogę ci przechytrzyć ten egzamin. Maksymalny wynik to 100%. My idziemy po 101%. Brzmi jak oszustwo? Zobaczysz."},
+ {id:'card1',  from:'Lisek', c:() => ownedCount() >= 1,
+  text:"Widzisz? Jedno pojęcie, trzy zdania, jedno pytanie. Cały egzamin to kilkaset takich kawałków. To nie jest jedna wielka góra. To schody."},
+ {id:'gold1',  from:'Lisek', c:() => S.goldSeen >= 1,
+  text:"Te latające kartki to strzępki przecieku. Złap, odpowiedz – i przez 77 sekund wszystko pracuje siedem razy szybciej. Nie wiesz? Nic się nie dzieje. Przyleci następna."},
+ {id:'probne', from:'Lisek', c:() => ownedCount() >= 10,
+  text:"Każde pytanie tutaj to mały próbny egzamin. Badania mówią, że takie małe próby zmniejszają stres przed prawdziwym. Serio."},
+ {id:'kolega', from:'Lisek', c:() => S.gens.kolega >= 1,
+  text:"Kolega z ławki nie wie wszystkiego. Szczerze? Nikt nie wie wszystkiego – dorośli i nauczyciele też nie. Dlatego niczego nie bierzemy na słowo. Sprawdzamy."},
+ {id:'reveal', from:'???',   anon:true, c:() => S.allTime >= 1e5,
+  text:"Dobra, czas na prawdę o przecieku. Wszystkie te zadania od lat leżą na stronie Centralnej Komisji Egzaminacyjnej: cke.gov.pl. Stare arkusze, odpowiedzi, a nawet instrukcje, jak egzaminatorzy przyznają punkty. Za darmo. Dla każdego."},
+ {id:'reveal2',from:'Lisek', c:() => S.allTime >= 2.5e5,
+  text:"Rozumiesz, co to znaczy? System nie jest tajny. Egzamin co roku sprawdza te same umiejętności w podobny sposób. Kto zna reguły gry, gra lepiej. To jest nasz hack."},
+ {id:'mapa',   from:'Lisek', c:() => ownedCount() >= 6,
+  text:"Pytanie kontrolne: czym się różni liceum od technikum? Jeśli nie wiesz – spoko, większość ósmoklasistów nie wie. Zajrzyj do zakładki Przyszłość. Tam liczymy, do czego są te wszystkie procenty."},
+ {id:'probny', from:'Lisek', c:probnyReady,
+  text:"Z archiwum arkuszy CKE da się złożyć próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus. Z nauką naprawdę jest dokładnie tak samo."},
+ {id:'zwierz', from:'Lisek', c:() => S.clicks >= 60,
+  text:"Nie musisz być lisem. W zakładce Lisek wybierasz swoje zwierzątko. Ja dalej prowadzę grę."},
+ {id:'ikona',  from:'Lisek', c:() => S.clicks >= 120,
+  text:"Rada od lisa: dodaj grę na ekran główny telefonu (zakładka Lisek → Dodaj ikonę). Będzie jak aplikacja i nie zgubi się w zakładkach przeglądarki."},
+ {id:'siec',   from:'Lisek', c:() => S.gens.siec >= 1,
+  text:"W tej chwili kilkaset tysięcy ósmoklasistów w całej Polsce szykuje się do tego samego egzaminu. Nie walczysz w pojedynkę."},
+ {id:'kurator', from:'Lisek', c:() => S.gens.kurator >= 1,
+  text:"Kuratorium. Tu widać rzecz, o której mało kto mówi głośno: progi punktowe z poprzednich lat są publiczne. Zwykle publikują je szkoły albo miasta. Zanim zaczniesz się martwić, czy „wystarczy”, sprawdź, ile to w ogóle jest. Zakładka Przyszłość pomoże ci policzyć swoje punkty."},
+ {id:'cke', from:'Lisek', c:() => S.gens.cke >= 1,
+  text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Puste miejsce na rozwiązanie zawsze daje zero punktów."},
+ {id:'polska', from:'Lisek', c:() => S.gens.polska >= 1,
+  text:"Z lotu ptaka widać coś ważnego: na egzaminie punkty nie są rozdzielane między uczniów. Każdy dostaje tyle, ile zadań zrobi dobrze. Jeśli wszyscy napiszą świetnie, wszyscy dostaną dużo punktów. Inni ósmoklasiści to nie konkurencja – ścigasz się tylko z arkuszem."},
+ {id:'strato', from:'Lisek', c:() => S.gens.strato >= 1,
+  text:"Ze stratosfery widać szkoły w innych miastach. Czasem ta, która uczy tego, co cię naprawdę kręci, jest godzinę autobusem dalej. Albo ma internat. Nie musisz jej wybrać. Warto tylko wiedzieć, że istnieje."},
+ {id:'kosmos', from:'Lisek', c:() => S.gens.kosmos >= 1,
+  text:"Kosmiczna fabryka. Wszystko, co zbudowane, pracuje naraz – od zeszytu w kratkę po orbitę. Z głową jest tak samo: na egzaminie przydaje się każdy mały kawałek, którego się nauczysz. Ostatnia prosta."},
+ {id:'orbita', from:'Lisek', c:() => S.gens.orbita >= 1,
+  text:"Z orbity widać, że świat jest dużo większy niż twoja szkoła, twoje miasto i ten egzamin. Egzamin to drzwi, nie cel. Ale warto samemu wybrać, które drzwi."},
+ {id:'sto',    from:'Lisek', c:() => ownedCount() === CARDS.length,
+  text:"Licznik stanął na 100%. Dalej się nie da – tak mówi system. Ale 101. procent nie stoi w żadnym arkuszu. Jest w zakładce Przyszłość. Chodź."},
+ {id:'final101', from:'Lisek', c:() => finalDone(),
+  text:"101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel. Mało kto dochodzi aż tutaj. Serio."},
+ {id:'final1', from:'Lisek', c:() => S.gens.kosmos >= 1 && ownedCount() < CARDS.length,
+  text:"Zanim dojdziesz do 100%: w zakładce Przyszłość czeka ostatnia misja. Ta, której nie ma w żadnym arkuszu."},
+];
+
+/* ---------- zapis ---------- */
+const Store = {
+  KEY:'gra101_test_final',
+  load(){ try { return JSON.parse(localStorage.getItem(this.KEY)); } catch(e){ return null; } },
+  save(s){ try { localStorage.setItem(this.KEY, JSON.stringify(s)); } catch(e){} },
+  wipe(){ localStorage.removeItem(this.KEY); },
+  // TODO: konta – synchronizacja z serwerem po kodzie odzyskiwania
+};
+
+function fresh(){
+  return {
+    v:2, wiedza:0, total:0, allTime:0, clicks:0,
+    gens:Object.fromEntries(GENS.map(g => [g.id, 0])),
+    cards:{},           // id: {at: czas ostatniej powtórki}
+    prestige:{runs:0, bonus:0, best:0},
+    msgs:[], unread:0, goldSeen:0, goldHit:0,
+    buffUntil:0, lastSave:Date.now(),
+    grades:{pol:'14', mat:'14', p1:'14', p2:'14', wyr:false, wol:false},
+    reports:[], nick:randomNick(), playSec:0, people:{}, pet:'lis',
+  };
+}
+function randomNick(){
+  const a = ['Rudy','Sprytny','Cichy','Szybki','Nocny','Bystry','Zielony','Złoty','Kosmiczny','Kratkowy'];
+  const b = ['Szperacz','Lis','Kompas','Ołówek','Radar','Zeszyt','Kalkulator','Kometa','Detektyw','Cyrkiel'];
+  return a[Math.random()*a.length|0] + ' ' + b[Math.random()*b.length|0] + ' ' + (10 + Math.random()*90|0);
+}
+
+let S = Object.assign(fresh(), migrate(Store.load() || {}));
+S.gens = Object.assign(fresh().gens, S.gens);
+S.grades = Object.assign(fresh().grades, S.grades);
+S.people = S.people || {}; S.playSec = S.playSec || 0;
+
+/* ---------- liczby po polsku ---------- */
+const NAMES = [[1e18,'tln'],[1e15,'bld'],[1e12,'bln'],[1e9,'mld'],[1e6,'mln']];
+function fmt(n){
+  if (!isFinite(n)) return '∞';
+  for (const [v, nm] of NAMES) if (n >= v) return (n / v).toLocaleString('pl-PL', {maximumFractionDigits:2}) + ' ' + nm;
+  if (n >= 1000) return Math.floor(n).toLocaleString('pl-PL');
+  if (n < 10 && n % 1) return n.toLocaleString('pl-PL', {maximumFractionDigits:1});
+  return Math.floor(n).toLocaleString('pl-PL');
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- ekonomia ---------- */
+const owned = id => !!S.cards[id];
+const ownedCount = () => Object.keys(S.cards).length;
+function cardsFor(target){ return CARDS.filter(c => c.target === target && owned(c.id)).length; }
+function genCost(g){ return Math.ceil(g.base * Math.pow(1.15, S.gens[g.id])); }
+function nadbieg(){
+  const ids = Object.keys(S.cards); if (!ids.length) return 1;
+  const now = Date.now();
+  const f = ids.filter(id => now - S.cards[id].at < FRESH_MS).length / ids.length;
+  return 1 + (hired('egzaminator') ? 1 : 0.5) * f;
+}
+const buffOn = () => Date.now() < S.buffUntil;
+function peopleMult(){ return (hired('bozenka') ? 1.1 : 1) * (hired('ministra') ? 2 : 1); }
+function globalMult(){ return (1 + S.prestige.bonus) * peopleMult() * nadbieg() * (buffOn() ? 7 : 1); }
+function genRate(g){ return g.rate * Math.pow(2, cardsFor(g.id)); }
+function baseCps(){ return GENS.reduce((a, g) => a + genRate(g) * S.gens[g.id], 0) * (hired('kurator') ? 1.5 : 1); }
+function cps(){ return baseCps() * globalMult(); }
+function clickPower(){
+  const k = cardsFor('click');
+  return (Math.pow(2, k) * globalMult() + cps() * 0.01 * k) * (hired('zamkniete') ? 2 : 1);
+}
+function cardUnlocked(c){
+  if (c.target === 'click') return S.allTime >= c.cost * 0.4;
+  return S.gens[c.target] >= c.req;
+}
+function mastery(s){
+  const all = CARDS.filter(c => c.s === s);
+  return Math.round(all.filter(c => owned(c.id)).length / all.length * 100);
+}
+function masteryAll(){ return Math.round((mastery('mat') + mastery('pol') + mastery('ang')) / 3); }
+/* ---------- finał „101%” ----------
+   Ostatnia misja w zakładce Przyszłość: trzy kroki, każdy jedno stuknięcie. 101. procent to świadomy wybór,
+   co dalej – tego arkusz nie mierzy. Odblokowuje się przy 100% opanowania albo po pierwszej Rakiecie z zeszytami.
+   Wybrana droga, próg i data dnia otwartego zostają w telefonie (na serwer idzie tylko „zrobione” – patrz payload()). */
+const finalOpen = () => ownedCount() === CARDS.length || S.gens.kosmos > 0;
+const finalDone = () => !!(S.final && S.final.droga && S.final.prog && S.final.dzien);
+function earn(n){ S.wiedza += n; S.total += n; S.allTime += n; }
+
+/* ---------- rysunki ---------- */
+function foxHead(extra=''){
+  return `<g ${extra} stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M48 78 L58 16 L98 56 Z" fill="#f28c28"/><path d="M60 62 L63 32 L84 54 Z" fill="#5a2d0c" stroke-width="3"/>
+    <path d="M152 78 L142 16 L102 56 Z" fill="#f28c28"/><path d="M140 62 L137 32 L116 54 Z" fill="#5a2d0c" stroke-width="3"/>
+    <path d="M38 80 Q100 34 162 80 Q172 112 100 165 Q28 112 38 80 Z" fill="#f28c28"/>
+    <path d="M44 98 Q78 112 100 165 Q54 134 44 98 Z" fill="#fff"/><path d="M156 98 Q122 112 100 165 Q146 134 156 98 Z" fill="#fff"/>
+    <path d="M64 92 Q78 84 90 94" fill="none"/><path d="M110 94 Q122 84 136 92" fill="none"/>
+    <circle cx="80" cy="97" r="5" fill="#1a1a1a"/><circle cx="122" cy="97" r="5" fill="#1a1a1a"/>
+    <ellipse cx="100" cy="152" rx="9" ry="6" fill="#1a1a1a"/>
+  </g>`;
+}
+const FOX_ICON = `<svg viewBox="20 0 160 175" filter="url(#wob)">${foxHead()}</svg>`;
+/* zwierzątko gracza – Lisek prowadzi grę, gracz może być, kim chce.
+   Każda głowa w tej samej ramce co lisek (ok. 200×175, broda na dole w x=100). */
+const INK = 'stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+function hippoHead(extra=''){   // hipopotam karłowaty (Moo Deng)
+  return `<g ${extra} ${INK}>
+    <ellipse cx="60" cy="44" rx="12" ry="15" fill="#7d7480"/><ellipse cx="140" cy="44" rx="12" ry="15" fill="#7d7480"/>
+    <ellipse cx="60" cy="46" rx="5" ry="7" fill="#e89aa6" stroke-width="3"/><ellipse cx="140" cy="46" rx="5" ry="7" fill="#e89aa6" stroke-width="3"/>
+    <ellipse cx="100" cy="80" rx="56" ry="44" fill="#7d7480"/>
+    <ellipse cx="100" cy="128" rx="68" ry="40" fill="#7d7480"/>
+    <ellipse cx="50" cy="134" rx="12" ry="8" fill="#e89aa6" stroke="none"/><ellipse cx="150" cy="134" rx="12" ry="8" fill="#e89aa6" stroke="none"/>
+    <path d="M68 70 Q78 62 88 70" fill="none"/><path d="M112 70 Q122 62 132 70" fill="none"/>
+    <circle cx="78" cy="80" r="5" fill="#1a1a1a"/><circle cx="122" cy="80" r="5" fill="#1a1a1a"/>
+    <ellipse cx="82" cy="114" rx="6" ry="4" fill="#1a1a1a" stroke-width="2"/><ellipse cx="118" cy="114" rx="6" ry="4" fill="#1a1a1a" stroke-width="2"/>
+    <path d="M62 146 Q100 158 138 146" fill="none"/>
+  </g>`;
+}
+function penguinHead(extra=''){ // pingwin, który idzie w góry
+  return `<g ${extra} ${INK}>
+    <circle cx="100" cy="88" r="64" fill="#2a2a2a"/>
+    <path d="M48 128 Q100 108 152 128 Q144 166 100 172 Q56 166 48 128 Z" fill="#fff"/>
+    <circle cx="76" cy="84" r="11" fill="#fff" stroke-width="3"/><circle cx="124" cy="84" r="11" fill="#fff" stroke-width="3"/>
+    <circle cx="77" cy="86" r="4" fill="#1a1a1a" stroke="none"/><circle cx="123" cy="86" r="4" fill="#1a1a1a" stroke="none"/>
+    <path d="M88 102 L112 102 L100 126 Z" fill="#e0603a" stroke-width="4"/>
+  </g>`;
+}
+function macaqueHead(extra=''){ // makak z pluszowym orangutanem; czarna wstążka – Punch (2025–2026)
+  return `<g ${extra} ${INK}>
+    <ellipse cx="36" cy="100" rx="13" ry="17" fill="#e9a3a0"/><ellipse cx="164" cy="100" rx="13" ry="17" fill="#e9a3a0"/>
+    <path d="M36 96 Q34 40 76 30 L84 16 L94 28 L104 12 L112 28 L122 18 L126 32 Q166 42 164 96 Q166 150 100 168 Q34 150 36 96 Z" fill="#b49a7e"/>
+    <path d="M60 88 Q100 66 140 88 Q148 132 100 156 Q52 132 60 88 Z" fill="#e9a3a0"/>
+    <path d="M70 88 Q80 82 92 88" fill="none" stroke-width="4"/><path d="M108 88 Q120 82 130 88" fill="none" stroke-width="4"/>
+    <circle cx="82" cy="100" r="5" fill="#1a1a1a"/><circle cx="118" cy="100" r="5" fill="#1a1a1a"/>
+    <circle cx="95" cy="122" r="2.5" fill="#1a1a1a" stroke="none"/><circle cx="105" cy="122" r="2.5" fill="#1a1a1a" stroke="none"/>
+    <path d="M90 136 Q100 142 110 136" fill="none" stroke-width="4"/>
+    <g transform="translate(14,118)">
+      <circle cx="18" cy="18" r="22" fill="#d9772b"/><ellipse cx="18" cy="24" rx="13" ry="11" fill="#f2c38b" stroke-width="3"/>
+      <circle cx="12" cy="14" r="3" fill="#1a1a1a" stroke="none"/><circle cx="24" cy="14" r="3" fill="#1a1a1a" stroke="none"/>
+      <path d="M13 28 Q18 31 23 28" fill="none" stroke-width="3"/>
+    </g>
+    <g stroke-width="7" fill="none"><path d="M168 40 C150 12 186 12 168 40"/><path d="M168 40 L156 64"/><path d="M168 40 L180 64"/></g>
+  </g>`;
+}
+function beaverHead(extra=''){  // bóbr
+  return `<g ${extra} ${INK}>
+    <circle cx="52" cy="50" r="14" fill="#8b5a2b"/><circle cx="148" cy="50" r="14" fill="#8b5a2b"/>
+    <ellipse cx="100" cy="94" rx="64" ry="62" fill="#8b5a2b"/>
+    <ellipse cx="100" cy="128" rx="36" ry="26" fill="#c49a6c"/>
+    <circle cx="76" cy="84" r="5" fill="#1a1a1a"/><circle cx="124" cy="84" r="5" fill="#1a1a1a"/>
+    <ellipse cx="100" cy="112" rx="13" ry="8" fill="#1a1a1a"/>
+    <path d="M100 120 V132" fill="none" stroke-width="3"/>
+    <path d="M88 132 H112 V156 H88 Z" fill="#f2b33d" stroke-width="4"/><path d="M100 132 V156" stroke-width="3"/>
+    <g stroke-width="2.5"><path d="M70 122 L40 116"/><path d="M70 130 L42 134"/><path d="M130 122 L160 116"/><path d="M130 130 L158 134"/></g>
+  </g>`;
+}
+function raccoonHead(extra=''){ // szop
+  return `<g ${extra} ${INK}>
+    <path d="M44 80 L54 26 L92 58 Z" fill="#9a9a9a"/><path d="M58 66 L61 40 L80 58 Z" fill="#fff" stroke-width="3"/>
+    <path d="M156 80 L146 26 L108 58 Z" fill="#9a9a9a"/><path d="M142 66 L139 40 L120 58 Z" fill="#fff" stroke-width="3"/>
+    <path d="M36 92 Q100 30 164 92 Q168 130 100 164 Q32 130 36 92 Z" fill="#9a9a9a"/>
+    <path d="M44 96 Q70 74 96 100 Q100 106 104 100 Q130 74 156 96 Q150 116 122 114 Q100 108 78 114 Q50 116 44 96 Z" fill="#1a1a1a"/>
+    <path d="M56 80 Q72 68 90 78" fill="none" stroke="#fff" stroke-width="4"/><path d="M110 78 Q128 68 144 80" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="74" cy="98" r="7" fill="#fff" stroke="none"/><circle cx="126" cy="98" r="7" fill="#fff" stroke="none"/>
+    <circle cx="75" cy="99" r="3.5" fill="#1a1a1a" stroke="none"/><circle cx="125" cy="99" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <path d="M78 122 Q100 110 122 122 Q118 152 100 160 Q82 152 78 122 Z" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="9" ry="6" fill="#1a1a1a"/>
+  </g>`;
+}
+function capybaraHead(extra=''){ // kapibara z mandarynką na głowie
+  return `<g ${extra} ${INK}>
+    <ellipse cx="60" cy="46" rx="12" ry="9" fill="#8a5e38"/><ellipse cx="140" cy="46" rx="12" ry="9" fill="#8a5e38"/>
+    <path d="M42 70 Q42 44 76 44 L124 44 Q158 44 158 70 L160 136 Q160 162 130 162 L70 162 Q40 162 40 136 Z" fill="#b07d4f"/>
+    <ellipse cx="100" cy="118" rx="38" ry="22" fill="#6b4428"/>
+    <path d="M84 112 Q88 106 92 114" fill="none" stroke="#e8d3b5" stroke-width="3"/><path d="M116 112 Q112 106 108 114" fill="none" stroke="#e8d3b5" stroke-width="3"/>
+    <path d="M60 78 Q70 72 80 78" fill="none"/><path d="M120 78 Q130 72 140 78" fill="none"/>
+    <circle cx="70" cy="81" r="3.5" fill="#1a1a1a" stroke="none"/><circle cx="130" cy="81" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <circle cx="100" cy="28" r="18" fill="#f28c28"/><path d="M100 11 Q112 2 120 10 Q110 16 100 11 Z" fill="#4c9a3a" stroke-width="3"/>
+  </g>`;
+}
+function pandaHead(extra=''){ // panda z bambusem (prośba Michasi z grupy testowej)
+  return `<g ${extra} ${INK}>
+    <circle cx="50" cy="46" r="20" fill="#1a1a1a"/><circle cx="150" cy="46" r="20" fill="#1a1a1a"/>
+    <ellipse cx="100" cy="98" rx="68" ry="64" fill="#fff"/>
+    <ellipse cx="72" cy="92" rx="17" ry="23" fill="#1a1a1a" transform="rotate(30 72 92)"/>
+    <ellipse cx="128" cy="92" rx="17" ry="23" fill="#1a1a1a" transform="rotate(-30 128 92)"/>
+    <circle cx="74" cy="90" r="7" fill="#fff" stroke="none"/><circle cx="126" cy="90" r="7" fill="#fff" stroke="none"/>
+    <circle cx="75" cy="91" r="3.5" fill="#1a1a1a" stroke="none"/><circle cx="125" cy="91" r="3.5" fill="#1a1a1a" stroke="none"/>
+    <ellipse cx="100" cy="118" rx="11" ry="7" fill="#1a1a1a"/>
+    <path d="M100 125 V134 M88 136 Q100 144 112 136" fill="none" stroke-width="4"/>
+    <g transform="rotate(-18 168 130)"><rect x="162" y="96" width="12" height="70" rx="4" fill="#7cb342"/><path d="M162 120 H174 M162 144 H174" stroke-width="3"/>
+    <path d="M174 104 Q194 94 198 110 Q184 114 174 104 Z" fill="#9ccc65" stroke-width="3"/></g>
+  </g>`;
+}
+const PETS = [
+  {id:'lis',      name:'Lis',      paw:'#f28c28', head:foxHead},
+  {id:'hipcio',   name:'Hipcio',   paw:'#7d7480', head:hippoHead},
+  {id:'pingwin',  name:'Pingwin',  paw:'#2a2a2a', head:penguinHead},
+  {id:'makak',    name:'Makak',    paw:'#b49a7e', head:macaqueHead},
+  {id:'bobr',     name:'Bóbr',     paw:'#8b5a2b', head:beaverHead},
+  {id:'szop',     name:'Szop',     paw:'#9a9a9a', head:raccoonHead},
+  {id:'kapibara', name:'Kapibara', paw:'#b07d4f', head:capybaraHead},
+  {id:'panda',    name:'Panda',    paw:'#1a1a1a', head:pandaHead},
+];
+const myPet = () => PETS.find(p => p.id === S.pet) || PETS[0];
+const petIcon = p => `<svg viewBox="20 0 160 175" filter="url(#wob)">${p.head()}</svg>`;
+function renderPet(){
+  const p = myPet();
+  $('petHead').innerHTML = p.head('transform="translate(80,0) scale(0.7)"');
+  $('clicker').querySelectorAll('.paw').forEach(e => e.setAttribute('fill', p.paw));
+}
+const ANON_ICON = `<svg viewBox="0 0 100 100" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="5" fill="#333"><circle cx="50" cy="50" r="42"/></g><text x="50" y="66" text-anchor="middle" font-size="48" fill="#fff" font-family="Patrick Hand">?</text></svg>`;
+
+const CLICKER_SVG = `<svg viewBox="0 0 300 215" filter="url(#wob)">
+  <g id="petHead"></g>
+  <g stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round">
+    <path d="M18 98 Q80 86 150 104 Q220 86 282 98 L274 206 Q212 194 150 210 Q88 194 26 206 Z" fill="#fff"/>
+    <path d="M150 104 L150 210" fill="none"/>
+    <ellipse class="paw" cx="118" cy="98" rx="14" ry="9" fill="#f28c28"/><ellipse class="paw" cx="182" cy="98" rx="14" ry="9" fill="#f28c28"/>
+  </g>
+  <g stroke="#9cc0dd" stroke-width="1.6" fill="none">
+    ${[0,1,2,3,4,5,6].map(i=>`<path d="M30 ${122+i*12} Q88 ${112+i*12} 146 ${126+i*12}"/><path d="M154 ${126+i*12} Q212 ${112+i*12} 270 ${122+i*12}"/>`).join('')}
+    ${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${40+i*12} 108 L${38+i*12} 200"/><path d="M${164+i*12} 110 L${166+i*12} 200"/>`).join('')}
+  </g>
+  <g font-family="Patrick Hand" font-size="20" fill="#d6362f"><text x="52" y="150">a²+b²</text><text x="176" y="160">ó / u</text></g>
+  <g id="marks" stroke="#1d3fbf" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+  <g id="pen" style="transform:translate(205px,132px) rotate(30deg)">
+    <g id="penIn" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0 L-5 -14 L5 -14 Z" fill="#d9d9d9"/>
+      <rect x="-8" y="-40" width="16" height="27" rx="3" fill="#1d3fbf"/>
+      <rect x="-8" y="-112" width="16" height="73" rx="4" fill="#fff"/>
+      <path d="M0 -106 V-42" stroke="#1d3fbf" stroke-width="3"/>
+      <path d="M8 -104 h5 v42 h-5" fill="#fff"/>
+      <rect class="pbtn" x="-5" y="-126" width="10" height="15" rx="3" fill="#d6362f"/>
+    </g>
+  </g>
+</svg>`;
+
+const GEN_ICON = {
+ zeszyt:`<rect x="10" y="6" width="28" height="36" rx="3" fill="#fff"/><path d="M15 14h18M15 21h18M15 28h18M15 35h12" fill="none" stroke-width="2"/>`,
+ fiszki:`<rect x="6" y="14" width="26" height="20" rx="3" fill="#ffd23f"/><rect x="14" y="8" width="26" height="20" rx="3" fill="#fff"/><path d="M19 16h16M19 21h10" stroke-width="2"/>`,
+ kolega:`<circle cx="24" cy="18" r="10" fill="#ffe0bd"/><path d="M8 44 Q24 22 40 44 Z" fill="#3a7bd5"/><path d="M14 14 Q24 2 34 14" fill="#5a2d0c"/>`,
+ kolko:`<circle cx="24" cy="24" r="16" fill="#2e5e46"/><circle cx="24" cy="8" r="5" fill="#ffe0bd"/><circle cx="40" cy="24" r="5" fill="#ffe0bd"/><circle cx="24" cy="40" r="5" fill="#ffe0bd"/><circle cx="8" cy="24" r="5" fill="#ffe0bd"/>`,
+ biblio:`<rect x="5" y="10" width="8" height="30" fill="#d6362f"/><rect x="14" y="6" width="8" height="34" fill="#3a7bd5"/><rect x="23" y="12" width="8" height="28" fill="#ffd23f"/><rect x="31" y="9" width="9" height="31" fill="#2e8b57" transform="rotate(8 35 24)"/><path d="M3 42h42" stroke-width="3"/>`,
+ fabryka:`<path d="M4 42 V22 L16 30 V22 L28 30 V22 L40 30 V42 Z" fill="#bbb"/><rect x="32" y="6" width="7" height="20" fill="#d6362f"/><rect x="10" y="34" width="6" height="6" fill="#ffd23f"/><rect x="22" y="34" width="6" height="6" fill="#ffd23f"/>`,
+ siec:`<rect x="4" y="20" width="10" height="22" fill="#ddd"/><rect x="16" y="8" width="12" height="34" fill="#3a7bd5"/><rect x="30" y="16" width="12" height="26" fill="#ddd"/><path d="M8 26h3M8 32h3M20 14h4M20 22h4M20 30h4M34 22h4M34 30h4" stroke-width="2"/>`,
+ kurator:`<path d="M4 16 L24 4 L44 16 Z" fill="#eee"/><rect x="6" y="16" width="36" height="4" fill="#ddd"/><path d="M11 20v18M19 20v18M29 20v18M37 20v18" stroke-width="4"/><path d="M3 42h42" stroke-width="3"/>`,
+ cke:`<rect x="12" y="12" width="28" height="32" fill="#fff"/><rect x="8" y="8" width="28" height="32" fill="#fff"/><rect x="4" y="4" width="28" height="32" fill="#ffd23f"/><text x="18" y="25" text-anchor="middle" font-size="12" font-family="Patrick Hand" stroke="none" fill="#1a1a1a">E8</text>`,
+ polska:`<path d="M12 10 L22 6 L34 8 L40 12 L43 24 L40 36 L30 40 L20 38 L10 34 L6 22 Z" fill="#7cc07a"/><circle cx="24" cy="22" r="3" fill="#d6362f"/><circle cx="14" cy="18" r="2" fill="#d6362f"/><circle cx="34" cy="30" r="2" fill="#d6362f"/>`,
+ strato:`<circle cx="24" cy="16" r="13" fill="#d6362f"/><path d="M14 25 L20 38 M34 25 L28 38" stroke-width="2"/><rect x="19" y="37" width="10" height="7" fill="#b5835a"/>`,
+ kosmos:`<path d="M24 3 Q34 14 32 32 L16 32 Q14 14 24 3 Z" fill="#fff"/><circle cx="24" cy="18" r="4" fill="#3a7bd5"/><path d="M16 26 L9 36 L16 34 Z M32 26 L39 36 L32 34 Z" fill="#d6362f"/><path d="M19 33 L24 45 L29 33 Z" fill="#ffd23f"/>`,
+ orbita:`<circle cx="24" cy="24" r="10" fill="#f28c28"/><ellipse cx="24" cy="24" rx="21" ry="7" fill="none" transform="rotate(-20 24 24)"/><circle cx="42" cy="12" r="3" fill="#ffd23f"/>`,
+};
+const genIcon = id => `<svg class="ic" viewBox="0 0 48 48" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round">${GEN_ICON[id]}</g></svg>`;
+
+function sceneSvg(k){
+  const desk = `<path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#b5835a" stroke="#1a1a1a" stroke-width="5"/>`;
+  const board = (txt) => `<path d="M60 22 L340 18 L344 140 L56 144 Z" fill="#2e5e46" stroke="#1a1a1a" stroke-width="6"/><text x="200" y="70" fill="#fff" opacity=".85" font-size="28" text-anchor="middle" font-family="Patrick Hand">${txt}</text>`;
+  const stars = n => Array.from({length:n},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*53)%240}" r="${1+(i%3)}" fill="#fff"/>`).join('');
+  switch(k){
+    case 0: return `<rect width="400" height="260" fill="none"/>${desk}`;
+    case 1: return `<rect x="0" y="0" width="400" height="260" fill="#f1e1c6"/><path d="M40 30 L140 28 L142 120 L38 122 Z" fill="#bfe3f7" stroke="#1a1a1a" stroke-width="5"/><path d="M90 29 V121 M39 75 H141" stroke="#1a1a1a" stroke-width="4"/><path d="M300 40 L360 40 L356 150 L304 150 Z" fill="#f28c28" stroke="#1a1a1a" stroke-width="5" opacity=".9"/>${desk}`;
+    case 2: return `<rect width="400" height="260" fill="#e9eef0"/>${board('E8 = ?')}${desk}`;
+    case 3: return `<rect width="400" height="260" fill="#e9eef0"/>${board('razem szybciej')}${[40,110,290,360].map(x=>`<circle cx="${x}" cy="190" r="22" fill="#ffe0bd" stroke="#1a1a1a" stroke-width="5"/>`).join('')}${desk}`;
+    case 4: return `<rect width="400" height="260" fill="#f3e6cf"/>${[30,90,150].map(y=>`<path d="M0 ${y} H400" stroke="#1a1a1a" stroke-width="6"/>`+Array.from({length:22},(_,i)=>`<rect x="${4+i*18}" y="${y-48+(i%3)*4}" width="14" height="${46-(i%3)*4}" fill="${['#d6362f','#3a7bd5','#ffd23f','#2e8b57','#f28c28'][i%5]}" stroke="#1a1a1a" stroke-width="3"/>`).join('')).join('')}${desk}`;
+    case 5: return `<rect width="400" height="260" fill="#d9d9d9"/><path d="M0 170 V90 L60 130 V90 L120 130 V90 L180 130 V170 Z" fill="#aaa" stroke="#1a1a1a" stroke-width="5"/><rect x="300" y="20" width="34" height="150" fill="#d6362f" stroke="#1a1a1a" stroke-width="5"/><circle cx="330" cy="14" r="16" fill="#fff" stroke="#1a1a1a" stroke-width="4"/><circle cx="352" cy="0" r="12" fill="#fff" stroke="#1a1a1a" stroke-width="4"/>${desk}`;
+    case 6: return `<rect width="400" height="260" fill="#ffd9a8"/>${[[0,90,60],[55,50,50],[110,110,45],[160,30,60],[225,80,55],[285,60,50],[340,100,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${260-y}" fill="${x%2?'#3a7bd5':'#eee'}" stroke="#1a1a1a" stroke-width="5"/>`).join('')}${desk}`;
+    case 7: return `<rect width="400" height="260" fill="#e8e4da"/><path d="M60 78 L200 22 L340 78 Z" fill="#f4f0e6" stroke="#1a1a1a" stroke-width="5"/><text x="200" y="66" text-anchor="middle" font-size="17" font-family="Patrick Hand" fill="#1a1a1a">KURATORIUM</text><rect x="70" y="78" width="260" height="12" fill="#ddd" stroke="#1a1a1a" stroke-width="5"/>${[90,140,190,240,290].map(x=>`<rect x="${x}" y="90" width="20" height="135" fill="#fff" stroke="#1a1a1a" stroke-width="5"/>`).join('')}<path d="M362 225 V30" stroke="#1a1a1a" stroke-width="4"/><path d="M362 32 h34 v12 h-34 Z" fill="#fff" stroke="#1a1a1a" stroke-width="3"/><path d="M362 44 h34 v12 h-34 Z" fill="#d6362f" stroke="#1a1a1a" stroke-width="3"/>${desk}`;
+    case 8: return `<rect width="400" height="260" fill="#dfe6ee"/><rect x="30" y="50" width="170" height="130" rx="8" fill="#bbb" stroke="#1a1a1a" stroke-width="5"/><text x="115" y="100" text-anchor="middle" font-size="30" font-family="Patrick Hand" fill="#1a1a1a">CKE</text><rect x="60" y="130" width="110" height="10" fill="#1a1a1a"/><circle cx="180" cy="66" r="6" fill="#2e8b57" stroke="#1a1a1a" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<path d="M${255+(i%2)*4} ${190-i*22} h80 v18 h-80 Z" fill="${i===5?'#ffd23f':'#fff'}" stroke="#1a1a1a" stroke-width="4"/>`).join('')}<text x="299" y="94" text-anchor="middle" font-size="14" font-family="Patrick Hand" fill="#1a1a1a">E8</text>${desk}`;
+    case 9: return `<rect width="400" height="260" fill="#bfe3f7"/><path d="M110 60 L165 40 L215 34 L262 42 L292 50 L304 90 L312 130 L300 170 L282 205 L245 210 L210 196 L175 202 L145 188 L116 166 L100 124 L104 84 Z" fill="#7cc07a" stroke="#1a1a1a" stroke-width="5"/><path d="M205 200 Q215 160 200 130 Q190 100 220 70 Q230 55 222 40" fill="none" stroke="#3a7bd5" stroke-width="4"/>${[[150,90],[180,140],[240,110],[270,160],[130,140],[260,70],[210,170],[160,180],[290,120],[230,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#d6362f" stroke="#1a1a1a" stroke-width="2"/>`).join('')}<path d="M20 40 q14 -12 28 0 q14 -12 28 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M320 30 q12 -10 24 0 q12 -10 24 0" fill="none" stroke="#fff" stroke-width="5"/><path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#cfe0c8" stroke="#1a1a1a" stroke-width="5"/>`;
+    case 10: return `<rect width="400" height="260" fill="#232a63"/>${stars(25)}<path d="M-20 215 Q200 120 420 215 L420 270 L-20 270 Z" fill="#5fa8d3" stroke="#1a1a1a" stroke-width="5"/><path d="M60 190 q30 -20 70 -10 q-20 20 -70 10 Z M250 170 q40 -10 70 10 q-40 10 -70 -10 Z" fill="#7cc07a" stroke="#1a1a1a" stroke-width="3"/><circle cx="320" cy="62" r="36" fill="#d6362f" stroke="#1a1a1a" stroke-width="5"/><path d="M296 88 L310 122 M344 88 L330 122" stroke="#1a1a1a" stroke-width="3"/><rect x="306" y="120" width="28" height="18" fill="#b5835a" stroke="#1a1a1a" stroke-width="4"/>`;
+    case 12: return `<rect width="400" height="260" fill="#0d0f26"/>${stars(70)}<circle cx="60" cy="50" r="22" fill="#f28c28" stroke="#1a1a1a" stroke-width="4"/><path d="M110 222 V130 L160 160 V130 L210 160 V130 L260 160 V222 Z" fill="#8f99b8" stroke="#1a1a1a" stroke-width="5"/>${[[150,110],[230,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4"/><circle cx="${x}" cy="${y}" r="5" fill="#1a1a1a"/>`).join('')}<path d="M330 40 Q350 70 346 120 L314 120 Q310 70 330 40 Z" fill="#fff" stroke="#1a1a1a" stroke-width="5"/><circle cx="330" cy="78" r="8" fill="#3a7bd5" stroke="#1a1a1a" stroke-width="3"/><path d="M318 120 L330 150 L342 120 Z" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4"/><path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#8f99b8" stroke="#1a1a1a" stroke-width="5"/>`;
+    default: return `<rect width="400" height="260" fill="#14183a"/>${stars(60)}<circle cx="330" cy="60" r="40" fill="#f28c28" stroke="#1a1a1a" stroke-width="5"/><ellipse cx="330" cy="60" rx="70" ry="16" fill="none" stroke="#ffd23f" stroke-width="5" transform="rotate(-18 330 60)"/><path d="M-10 225 L410 222 L410 270 L-10 270 Z" fill="#8f99b8" stroke="#1a1a1a" stroke-width="5"/>`;
+  }
+}
+const GOLD_SVG = `<svg viewBox="0 0 64 76" filter="url(#wob)"><path d="M6 4 L48 4 L60 16 L58 72 L4 72 Z" fill="#ffd23f" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/><path d="M48 4 L48 16 L60 16" fill="none" stroke="#1a1a1a" stroke-width="4"/><path d="M12 28h36M12 38h36M12 48h28" stroke="#1a1a1a" stroke-width="3"/><text x="32" y="66" text-anchor="middle" font-size="14" font-family="Patrick Hand">E8</text></svg>`;
+
+const TABS = [
+ {id:'fab', name:'Fabryka',   ic:`<path d="M4 26 V14 L11 18 V14 L18 18 V14 L25 18 V26 Z" fill="#fff"/><rect x="20" y="4" width="5" height="12" fill="#d6362f"/>`},
+ {id:'poj', name:'Pojęcia',   ic:`<rect x="5" y="6" width="20" height="20" rx="2" fill="#ffd23f"/><path d="M10 12h10M10 17h10M10 22h6" stroke-width="2"/>`},
+ {id:'prz', name:'Przyszłość',ic:`<path d="M15 3 L18 11 L27 11 L20 17 L23 26 L15 20 L7 26 L10 17 L3 11 L12 11 Z" fill="#fff"/>`},
+ {id:'lis', name:'Lisek',     ic:`<path d="M6 12 L9 3 L14 9 L16 9 L21 3 L24 12 Q26 20 15 27 Q4 20 6 12 Z" fill="#f28c28"/>`},
+];
+
+/* ---------- DOM ---------- */
+const $ = id => document.getElementById(id);
+let tab = 'fab';
+
+function renderNav(){
+  $('nav').innerHTML = TABS.map(t => `<button data-tab="${t.id}" class="${t.id===tab?'on':''}">
+    <svg viewBox="0 0 30 30"><g stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round">${t.ic}</g></svg>${t.name}
+    ${t.id==='lis' && S.unread ? `<span class="badge">${S.unread}</span>` : ''}</button>`).join('');
+}
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  tab = b.dataset.tab;
+  if (tab === 'lis') S.unread = 0;
+  renderNav(); renderPanel(); $('panel').scrollTop = 0;
+});
+
+let sceneK = -1;
+function renderScene(){
+  let k = 0;
+  GENS.forEach((g, i) => { if (S.gens[g.id] > 0) k = i; });
+  if (!GENS.some(g => S.gens[g.id] > 0)) k = 0;
+  if (k === sceneK) return;
+  sceneK = k;
+  $('scene').innerHTML = `<g filter="url(#wob)">${sceneSvg(k)}</g>`;
+  $('stageName').textContent = GENS[k].scene;
+}
+
+/* --- panel: Fabryka --- */
+function renderFab(){
+  const vis = GENS.filter((g, i) => i === 0 || S.gens[GENS[i-1].id] > 0 || S.allTime >= g.base * 0.3);
+  const next = GENS[vis.length];
+  let h = '';
+  if (probnyReady()) h += `<div class="box" style="background:#fff7d1"><b style="font-weight:normal;font-size:21px">Próbny egzamin jest gotowy</b>
+    <div class="hint">Wiedza i maszyny się wyzerują. Pojęcia zostają. Za wynik dostajesz stały bonus do wszystkiego.</div>
+    <button class="btn" data-act="probny">Zacznij próbny egzamin</button></div>`;
+  if (S.prestige.runs) h += `<div class="hint">Bonus z próbnych egzaminów: +${Math.round(S.prestige.bonus*100)}% (podejścia: ${S.prestige.runs})</div>`;
+  h += `<h2>Maszyny do wiedzy</h2>`;
+  h += vis.map(g => `<button class="gen" data-gen="${g.id}">${genIcon(g.id)}
+      <div class="t"><div class="nm">${g.name}</div><div class="ds">${g.desc}</div>
+      <div class="cost" data-cost="${g.id}"></div></div><div class="cnt" data-cnt="${g.id}">${S.gens[g.id]}</div></button>`).join('');
+  if (next) h += `<div class="gen locked"><svg class="ic" viewBox="0 0 48 48"><text x="24" y="34" text-anchor="middle" font-size="30" font-family="Patrick Hand">?</text></svg><div class="t"><div class="nm">???</div><div class="ds">Zbieraj dalej, a coś się pojawi.</div></div></div>`;
+  const ppl = PEOPLE.filter(p => S.people[p.id]);
+  if (ppl.length){
+    h += `<h2>Ludzie</h2><div class="hint">Każda osoba coś wie o egzaminie. Zatrudnij ją, a potem stuknij, żeby posłuchać.</div>`;
+    h += ppl.map(p => { const st = S.people[p.id];
+      return `<button class="gen person${st.hired ? ' hired' : ''}" data-person="${p.id}">${personIcon(p)}
+      <div class="t"><div class="nm">${p.name} <span class="ds">${p.role}</span></div><div class="ds">${p.desc}</div>
+      <div class="cost" data-pcost="${p.id}">${st.hired ? 'stuknij, żeby posłuchać · ' + p.power : 'zatrudnij: ' + fmt(personCost(p)) + ' · ' + p.power}</div></div></button>`; }).join('');
+  }
+  $('panel').innerHTML = h;
+  refreshFab();
+}
+function personIcon(p){
+  const pan = p.name.startsWith('Pan ');
+  return `<svg class="ic" viewBox="0 0 48 48" filter="url(#wob)"><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round">
+    <path d="M8 46 Q24 28 40 46 Z" fill="${pan ? '#3a7bd5' : '#d98bb0'}"/><circle cx="24" cy="20" r="11" fill="#ffe0bd"/>
+    ${pan ? `<path d="M13 17 Q24 4 35 17" fill="${p.hair}"/>` : `<path d="M12 24 Q10 6 24 7 Q38 6 36 24 Q32 12 24 12 Q16 12 12 24 Z" fill="${p.hair}"/>`}
+    <circle cx="20" cy="20" r="1.5" fill="#1a1a1a"/><circle cx="28" cy="20" r="1.5" fill="#1a1a1a"/><path d="M20 26 Q24 28 28 26" fill="none" stroke-width="2"/></g></svg>`;
+}
+function refreshFab(){
+  document.querySelectorAll('[data-pcost]').forEach(el => {
+    const st = S.people[el.dataset.pcost]; if (!st || st.hired) return;
+    const p = PEOPLE.find(x => x.id === el.dataset.pcost), cost = personCost(p), ok = S.wiedza >= cost;
+    el.textContent = 'zatrudnij: ' + fmt(cost) + ' · ' + p.power;
+    el.className = 'cost' + (ok ? '' : ' no'); el.closest('.gen').classList.toggle('off', !ok);
+  });
+  GENS.forEach(g => {
+    const c = document.querySelector(`[data-cost="${g.id}"]`); if (!c) return;
+    const cost = genCost(g), ok = S.wiedza >= cost;
+    c.className = 'cost' + (ok ? '' : ' no');
+    c.textContent = `koszt: ${fmt(cost)} · daje ${fmt(genRate(g) * globalMult())}/s`;
+    c.closest('.gen').classList.toggle('off', !ok);
+    document.querySelector(`[data-cnt="${g.id}"]`).textContent = S.gens[g.id];
+  });
+}
+
+/* --- panel: Pojęcia --- */
+function effText(c){
+  if (c.target === 'click') return 'Kliknięcie ×2';
+  return GENS.find(g => g.id === c.target).name + ' ×2';
+}
+function renderPoj(){
+  const avail = CARDS.filter(c => !owned(c.id) && cardUnlocked(c)).sort((a,b) => a.cost - b.cost);
+  const mine = CARDS.filter(c => owned(c.id)).sort((a,b) => S.cards[a.id].at - S.cards[b.id].at);
+  const nb = nadbieg();
+  let h = `<h2>Pojęcia</h2><div class="hint">Każde pojęcie to jeden mały kawałek egzaminu. Kupujesz je wiedzą i jedną dobrą odpowiedzią. Zła odpowiedź nic nie kosztuje.</div>`;
+  h += avail.length ? avail.slice(0, 8).map(c => `<button class="card" data-card="${c.id}">
+      <span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}
+      <div class="eff">${effText(c)} · <span class="cost" data-ccost="${c.id}">koszt: ${fmt(c.cost)}</span></div></button>`).join('')
+    : `<div class="box hint">Na razie nic nowego. Nowe pojęcia odblokowują maszyny – kup kolejne.</div>`;
+  h += `<h3>Smarowanie maszyn</h3><div class="box">
+     <div>Nadbieg: <b style="font-weight:normal;font-size:22px">×${nb.toLocaleString('pl-PL',{maximumFractionDigits:2})}</b></div>
+     <div class="hint">Pojęcie powtórzone w ciągu ostatnich 20 godzin jest „naoliwione” i daje maszynom kopa. Nic nie tracisz, gdy zardzewieje – po prostu nadbieg słabnie. Tak działa pamięć: powtórka po przerwie utrwala najlepiej.</div>
+     <button class="btn" data-act="review" ${mine.length?'':'disabled'}>Powtórka (1 pytanie)</button></div>`;
+  if (mine.length) h += `<h3>Twoje pojęcia (${mine.length}/${CARDS.length})</h3><div class="box">` + mine.map(c => {
+      const fr = Date.now() - S.cards[c.id].at < FRESH_MS;
+      return `<div class="owned"><span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}<span class="oil ${fr?'fresh':'rusty'}">${fr?'naoliwione':'rdzewieje'}</span></div>`;
+    }).join('') + `</div>`;
+  $('panel').innerHTML = h;
+  refreshPoj();
+}
+function refreshPoj(){
+  document.querySelectorAll('[data-ccost]').forEach(el => {
+    const c = CARD[el.dataset.ccost];
+    el.className = 'cost' + (S.wiedza >= c.cost ? '' : ' no');
+  });
+}
+
+/* --- panel: Przyszłość --- */
+const GRADE_PTS = {'18':'celujący (18 pkt)','17':'bardzo dobry (17 pkt)','14':'dobry (14 pkt)','8':'dostateczny (8 pkt)','2':'dopuszczający (2 pkt)'};
+let sliders = null;
+function renderPrz(){
+  if (!sliders) sliders = {pol:mastery('pol'), mat:mastery('mat'), ang:mastery('ang')};
+  const sel = k => `<select data-grade="${k}">${Object.entries(GRADE_PTS).map(([v,l]) => `<option value="${v}" ${S.grades[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
+  let h = finalBox() + `<h2>Po co te procenty?</h2>
+  <div class="hint">Po ósmej klasie wybierasz szkołę. Do szkoły dostajesz się za punkty – maksymalnie 200. Połowa to egzamin, połowa to świadectwo. Każda szkoła i każda klasa ma swój próg: ile punktów miała osoba, która dostała się jako ostatnia.</div>
+  <div class="box"><h3 style="margin-top:0">Kalkulator punktów</h3>
+   <div class="hint">Suwaki startują od twojego opanowania w grze. Przesuń je i zobacz, co się zmienia.</div>
+   ${['pol','mat','ang'].map(k => `<label>${SUBJ[k] === 'Matma' ? 'Matematyka' : SUBJ[k]} na egzaminie: <span data-sv="${k}">${sliders[k]}</span>%<input type="range" min="0" max="100" value="${sliders[k]}" data-sl="${k}"></label>`).join('')}
+   <h3>Świadectwo</h3>
+   <div class="grid2"><label>Polski ${sel('pol')}</label><label>Matematyka ${sel('mat')}</label><label>Przedmiot 1 ${sel('p1')}</label><label>Przedmiot 2 ${sel('p2')}</label></div>
+   <label><input type="checkbox" data-chk="wyr" ${S.grades.wyr?'checked':''}> świadectwo z czerwonym paskiem (+7)</label>
+   <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat (+3)</label>
+   <div class="pts" id="pts"></div><div class="hint" id="ptsD"></div>
+   <div class="hint">Jak to się liczy: wynik z polskiego i matematyki × 0,35, z angielskiego × 0,3. Za konkursy można dostać jeszcze do 18 punktów – tu ich nie liczymy. „Przedmiot 1 i 2” wybiera szkoła, do której idziesz.</div>
+  </div>
+  <h2>Trzy drogi</h2>
+  <div class="hint">Żadna nie jest „dla gorszych”. Gorzej jest tylko wtedy, gdy trafiasz gdzieś przypadkiem, bo nikt ci nie powiedział, że można wybrać.</div>
+  <div class="box school"><h3>Liceum ogólnokształcące</h3><p><b style="font-weight:normal">4 lata · kończysz maturą</b></p><p>Uczysz się ogólnie, z rozszerzeniami z wybranych przedmiotów (to jest twój „profil”). Nie dostajesz zawodu. To najprostsza droga na studia.</p><p>Dla kogo: jeśli chcesz iść na studia albo jeszcze nie wiesz, co dalej – i chcesz mieć czas, żeby to sprawdzić.</p></div>
+  <div class="box school"><h3>Technikum</h3><p><b style="font-weight:normal">5 lat · matura + zawód</b></p><p>Rok dłużej, ale wychodzisz z dwoma rzeczami: maturą (możesz iść na studia) i tytułem technika – np. informatyka, mechatronika, logistyka, technika weterynarii. Po drodze zdajesz egzaminy zawodowe i masz praktyki.</p><p>Dla kogo: jeśli coś cię konkretnie kręci i chcesz mieć zawód w ręku, nie zamykając sobie studiów.</p></div>
+  <div class="box school"><h3>Szkoła branżowa I stopnia</h3><p><b style="font-weight:normal">3 lata · zawód</b></p><p>Najszybciej do zawodu: elektryk, fryzjer, mechanik, kucharz. Dużo praktyki, często u pracodawcy. Potem możesz pójść do branżowej szkoły II stopnia i zdać maturę – droga na studia nie jest zamknięta, jest po prostu dłuższa.</p><p>Dla kogo: jeśli chcesz szybko robić coś konkretnego rękami i zarabiać.</p></div>`;
+  $('panel').innerHTML = h;
+  calcPts();
+}
+function finalBox(){
+  if (!finalOpen()) return '';
+  const f = S.final || {};
+  const step = (n, done, title, body) => `<div style="margin:10px 0;${done ? 'opacity:.6' : ''}"><b style="font-weight:normal;font-size:20px">${done ? '✓' : n + '.'} ${title}</b><div class="hint">${body}</div></div>`;
+  const drogi = [['lo','Liceum'],['tech','Technikum'],['bran','Branżówka'],['nie','Jeszcze nie wiem']];
+  let h = `<div class="box" style="background:#fff7d1"><h2 style="margin-top:0">Ostatnia misja: 101%</h2>`;
+  if (finalDone()){
+    const dr = (drogi.find(d => d[0] === f.droga) || [])[1];
+    const plan = [dr, typeof f.prog === 'number' ? `cel: ${f.prog} pkt` : '', typeof f.dzien === 'string' ? 'dzień otwarty: ' + new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'}) : ''].filter(Boolean).join(' · ');
+    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel.</div>
+      <button class="report" data-final="reset">zmień plan</button></div>`;
+  }
+  h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki.</div>`;
+  h += step(1, f.droga, 'Która droga cię ciekawi?', f.droga ? ((drogi.find(d => d[0] === f.droga) || [, 'Wybrane'])[1] === 'Wybrane' ? 'Wybrane na innym telefonie.' : 'Wybrane: ' + drogi.find(d => d[0] === f.droga)[1] + '.') + ' <button class="report" data-final="droga:">zmień</button>' :
+    drogi.map(([k, l]) => `<button class="btn sec" style="margin:4px 4px 0 0" data-final="droga:${k}">${l}</button>`).join(''));
+  h += step(2, f.prog, 'Znajdź jedną szkołę i jej próg', f.prog ? (typeof f.prog === 'number' ? `Twój cel: ${f.prog} pkt. Kalkulator niżej pokazuje, ile ci brakuje.` : 'Sprawdzone.') + ' <button class="report" data-final="prog:">zmień</button>' :
+    `Jedna szkoła, która ci pasuje. Wpisz w wyszukiwarkę „progi punktowe” i nazwę miasta. Znajdź, ile punktów miała ostatnia osoba przyjęta w zeszłym roku, i wpisz to tutaj:
+    <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="number" id="fProg" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:110px"> pkt <button class="btn sec" data-final="progIn">Zapisz</button></div><div class="err" id="fProgErr"></div>`);
+  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? (typeof f.dzien === 'string' ? `Dzień otwarty: ${new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'})}. Pójdź, popatrz, zapytaj uczniów, a nie tylko nauczycieli.` + KAL_BTN : 'Masz datę.') + ' <button class="report" data-final="dzien:">zmień</button>' :
+    `Szkoły robią dni otwarte, zwykle od marca do maja. Znajdź datę na stronie tej szkoły i wpisz ją tutaj.
+    <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="date" id="fDzien" min="${new Date().toISOString().slice(0,10)}" max="2027-08-31"> <button class="btn sec" data-final="dzienIn">Zapisz</button></div><div class="err" id="fDzienErr"></div>`);
+  return h + `</div>`;
+}
+function calcPts(){
+  const ex = sliders.pol * 0.35 + sliders.mat * 0.35 + sliders.ang * 0.3;
+  const g = S.grades;
+  const sw = +g.pol + +g.mat + +g.p1 + +g.p2 + (g.wyr ? 7 : 0) + (g.wol ? 3 : 0);
+  const el = $('pts'); if (!el) return;
+  el.textContent = `${(ex + sw).toLocaleString('pl-PL',{maximumFractionDigits:2})} / 200 pkt`;
+  $('ptsD').textContent = `egzamin: ${ex.toLocaleString('pl-PL',{maximumFractionDigits:2})} / 100 · świadectwo: ${sw} / 100`;
+  const cel = S.final && typeof S.final.prog === 'number' ? S.final.prog : 0;
+  if (cel){
+    const d = Math.round((ex + sw - cel) * 100) / 100;
+    $('ptsD').textContent += ` · do celu (${cel} pkt): ` + (d >= 0 ? `masz ${d.toLocaleString('pl-PL')} pkt zapasu` : `brakuje ${(-d).toLocaleString('pl-PL')} pkt`);
+  }
+}
+/* „Dodaj do kalendarza”: plik .ics powstaje w telefonie, nic nie idzie na serwer. Przypomina kalendarz telefonu
+   (alarm dzień wcześniej o 18:00), bo gra sama powiadomień nie wysyła – dzieci by się tego spodziewały po „przypomnę”. */
+const isoDay = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const KAL_BTN = `<div style="margin:8px 0"><button class="btn sec" data-act="kal">Dodaj do kalendarza w telefonie</button><div class="hint">Wtedy telefon sam przypomni dzień wcześniej.</div></div>`;
+function addToCalendar(){
+  const d = S.final && typeof S.final.dzien === 'string' ? S.final.dzien : ''; if (!d) return;
+  const a = d.replace(/-/g, ''), b = isoDay(new Date(new Date(d + 'T12:00').getTime() + 864e5)).replace(/-/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//101//PL', 'BEGIN:VEVENT', 'UID:dzien-otwarty-' + a + '@gra101',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + a, 'DTEND;VALUE=DATE:' + b,
+    'SUMMARY:Dzień otwarty', 'DESCRIPTION:Szkoła z ostatniej misji w grze 101%. Godzinę sprawdź na stronie szkoły.',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Jutro dzień otwarty', 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const l = document.createElement('a');
+  l.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); l.download = 'dzien-otwarty.ics';
+  document.body.appendChild(l); l.click(); l.remove();
+  toast('Otwórz pobrany plik – telefon zapyta, czy dodać do kalendarza.');
+}
+/* toast o dniu otwartym przy otwarciu gry (dzień wcześniej i w sam dzień), tylko lokalnie */
+function checkDzien(){
+  const d = S.final && typeof S.final.dzien === 'string' ? S.final.dzien : '';
+  if (!d) return;
+  const today = new Date(), iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const jutro = iso(new Date(today.getTime() + 864e5));
+  const kiedy = d === iso(today) ? 1 : d === jutro ? 2 : 0;
+  const klucz = d + ':' + kiedy;
+  if (!kiedy || S.dzienRemind === klucz) return;
+  S.dzienRemind = klucz; save();
+  toast(kiedy === 2 ? 'Jutro dzień otwarty w szkole z twojej ostatniej misji. Idziesz?' : 'Dziś dzień otwarty! Popatrz, jak tam jest, i zapytaj uczniów, jak im się uczy.');
+}
+$('panel').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.sl){ sliders[t.dataset.sl] = +t.value; document.querySelector(`[data-sv="${t.dataset.sl}"]`).textContent = t.value; calcPts(); }
+  if (t.dataset.grade){ S.grades[t.dataset.grade] = t.value; calcPts(); }
+  if (t.dataset.chk){ S.grades[t.dataset.chk] = t.checked; calcPts(); }
+});
+
+/* --- panel: Lisek --- */
+function renderLis(){
+  let h = `<h2>Twoje zwierzątko</h2><div class="hint" style="margin-top:0">Lisek prowadzi grę. Ty możesz być, kim chcesz.</div>
+    <div class="pets">${PETS.map(p => `<button data-pet="${p.id}" class="${p === myPet() ? 'on' : ''}">${petIcon(p)}<span>${p.name}</span></button>`).join('')}</div>`;
+  h += `<h2>Wiadomości</h2>`;
+  h += [...S.msgs].reverse().map(id => {
+    const m = MSGS.find(x => x.id === id); if (!m) return '';
+    return `<div class="msg ${m.anon?'anon':''}"><div class="av">${m.anon?ANON_ICON:FOX_ICON}</div><div class="bd"><div class="fr">${m.from}</div>${esc(m.text)}</div></div>`;
+  }).join('');
+  h += `<h2>Twoje konto</h2><div class="box">${ACC ? `
+    <div>Grasz jako <b style="font-weight:normal;font-size:21px">${esc(ACC.nick)}</b></div>
+    <div class="hint">Postęp zapisuje się na koncie. Na innym telefonie po prostu zaloguj się tym samym loginem i hasłem.${syncInfo()}</div>
+    <button class="btn sec" data-act="logout">Wyloguj</button>` : `
+    <div class="hint">Bez konta postęp jest tylko w tej przeglądarce. Z kontem nie zginie, nawet gdy zmienisz telefon. Nie podajesz imienia ani maila – tylko login i hasło.</div>
+    <button class="btn" data-act="account">Zaloguj się / załóż konto</button>`}</div>
+  <div class="box"><div class="hint" style="margin-top:0">Dodaj grę na ekran główny telefonu. Będzie jak aplikacja i się nie zgubi.</div><button class="btn sec" data-act="install">Dodaj ikonę</button></div>`;
+  h += `
+  <h2>Co nie gra?</h2><div class="box"><div class="hint">Nudzi? Za trudne? Coś się zepsuło? Zadanie ma błąd? Napisz. Nie podpisuj się imieniem.</div>
+    <textarea id="fbText" rows="3" maxlength="600"></textarea><div style="margin-top:8px"><button class="btn" data-act="fb">Wyślij</button></div>
+    ${S.reports.some(r => !r.sent) ? `<div class="hint" style="margin-top:8px">Czekają na wysłanie: ${S.reports.filter(r => !r.sent).length}. Wyślą się same, gdy będzie internet.</div>` : ''}</div>
+  <div class="hint" style="text-align:center;margin-top:20px">101% · prototyp · <a href="prywatnosc.html">prywatność</a> · <a href="regulamin.html">regulamin</a> · <button class="report" data-act="reset">zacznij od zera</button></div>`;
+  $('panel').innerHTML = h;
+}
+
+function renderPanel(){
+  ({fab:renderFab, poj:renderPoj, prz:renderPrz, lis:renderLis})[tab]();
+}
+function refreshPanel(){
+  if (tab === 'fab') refreshFab();
+  if (tab === 'poj') refreshPoj();
+}
+
+/* --- akcje w panelu --- */
+$('panel').addEventListener('click', e => {
+  const g = e.target.closest('[data-gen]');
+  if (g){ buyGen(g.dataset.gen); return; }
+  const pe = e.target.closest('[data-person]');
+  if (pe){ personTap(pe.dataset.person); return; }
+  const c = e.target.closest('[data-card]');
+  if (c){ openCard(CARD[c.dataset.card]); return; }
+  const fn = e.target.closest('[data-final]');
+  if (fn){
+    let [k, v] = fn.dataset.final.split(':');
+    if (k === 'reset'){ S.final = {}; save(); renderPrz(); updateHeader(); return; }
+    if (k === 'progIn'){
+      const n = Math.round(+$('fProg').value);
+      if (!(n >= 20 && n <= 200)){ $('fProgErr').textContent = 'Wpisz liczbę od 20 do 200 – tyle mają progi szkół.'; return; }
+      k = 'prog'; v = n;
+    }
+    if (k === 'dzienIn'){
+      const d = $('fDzien').value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d < new Date().toISOString().slice(0,10)){ $('fDzienErr').textContent = 'Wybierz datę, która jeszcze nie minęła.'; return; }
+      k = 'dzien'; v = d; S.dzienRemind = '';
+    }
+    S.final = Object.assign({}, S.final, {[k]: v === '' ? false : (v || true)});
+    save(); renderPrz(); updateHeader();
+    checkMsgs();
+    return;
+  }
+  const pt = e.target.closest('[data-pet]');
+  if (pt){ S.pet = pt.dataset.pet; save(); renderPet(); renderLis(); return; }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'review') review();
+  if (act === 'probny') probny();
+  if (act === 'kal') addToCalendar();
+  if (act === 'export') exportSave();
+  if (act === 'import') importSave();
+  if (act === 'fb'){
+    const t = $('fbText').value.trim(); if (!t) return;
+    report(t, {stage:sceneK, cards:ownedCount()});
+    toast('Dzięki! Każda uwaga coś zmienia.'); renderLis();
+  }
+  if (act === 'account') accountStart();
+  if (act === 'logout') logout();
+  if (act === 'install') install();
+  if (act === 'showreports') openSheet(`<button class="close" data-close>×</button><h2>Zapisane uwagi</h2>` +
+    S.reports.map(r => `<div class="box" style="font-size:16px">${new Date(r.at).toLocaleString('pl-PL')}${r.q?' · zadanie '+esc(r.q):''}<br>${esc(r.text)}</div>`).join(''));
+  if (act === 'reset'){
+    openSheet(`<h2>Na pewno od zera?</h2><div class="hint">Stracisz całą wiedzę, maszyny i pojęcia w tej przeglądarce.</div>
+      <button class="btn" data-sheet="doreset">Tak, od zera</button> <button class="btn sec" data-close>Nie</button>`);
+  }
+});
+
+function personTap(id){
+  const p = PEOPLE.find(x => x.id === id), st = S.people[id];
+  if (!st.hired){
+    const cost = personCost(p);
+    if (S.wiedza < cost) return;
+    S.wiedza -= cost; st.hired = true; save(); renderFab();
+  }
+  const line = p.lines[st.line % p.lines.length];
+  toast(typeof line === 'function' ? line() : line, false, false, p);
+  st.line++; save();
+}
+function buyGen(id){
+  const g = GENS.find(x => x.id === id), cost = genCost(g);
+  if (S.wiedza < cost) return;
+  S.wiedza -= cost; S.gens[id]++;
+  renderScene(); renderFab(); checkMsgs(); save();
+}
+
+/* ---------- pytania ---------- */
+let modalOpen = false;
+let sheetAt = 0;
+function openSheet(html){ $('sheet').innerHTML = html; $('modal').classList.add('open'); modalOpen = true; $('sheet').scrollTop = 0; sheetAt = Date.now(); }
+function closeSheet(){ $('modal').classList.remove('open'); modalOpen = false; }
+$('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal' && !qLock && Date.now() - sheetAt > 500) closeSheet();
+  if (e.target.closest('[data-close]')) closeSheet();
+  const s = e.target.closest('[data-sheet]');
+  if (s && s.dataset.sheet === 'doreset'){ Store.wipe(); S = fresh(); sceneK = -1; sliders = null; closeSheet(); boot(); }
+});
+let qLock = false;
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* opts: {title, concept, onResult(ok), cooldown, nextLabel, noClose} */
+function ask(q, opts){
+  const correct = q.o[0];
+  if (q.id) (S.seen = S.seen || {})[q.id] = Math.floor(Date.now() / 1000);
+  const order = shuffle(q.o);
+  qLock = !!opts.noClose;
+  openSheet(`${opts.noClose?'':'<button class="close" data-close>×</button>'}
+    <h2>${opts.title}</h2>
+    ${opts.concept ? `<div class="concept">${esc(opts.concept)}</div>` : ''}
+    <div class="q">${esc(q.q)}</div>
+    <div id="opts">${order.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <div id="after"></div>
+    <button class="report" id="rep">To zadanie ma błąd? Zgłoś</button>`);
+  $('rep').onclick = () => {
+    report('Błąd w zadaniu: ' + q.q, {q:q.id});
+    $('rep').textContent = 'Zgłoszone. Dzięki!'; $('rep').disabled = true;
+  };
+  $('opts').onclick = e => {
+    const b = e.target.closest('.opt'); if (!b || $('opts').dataset.done) return;
+    $('opts').dataset.done = 1;
+    const ok = order[+b.dataset.i] === correct;
+    document.querySelectorAll('.opt').forEach((x, i) => { if (order[i] === correct) x.classList.add('ok'); });
+    if (!ok) b.classList.add('bad');
+    const res = opts.onResult(ok) || {};
+    $('after').innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? (res.msg || 'Dobrze!') : 'Nie tym razem.'} ${esc(q.w || '')}${q.z ? `<div style="opacity:.6;font-size:15px;margin-top:4px">${esc(q.z)}</div>` : ''}</div>
+      <button class="btn wide" id="nx">${res.next || 'Dalej'}</button>`;
+    $('nx').onclick = () => { qLock = false; (res.then || closeSheet)(); };
+  };
+}
+
+const cooldown = {};
+function openCard(c){
+  if (cooldown[c.id] && Date.now() < cooldown[c.id]){
+    const s = Math.ceil((cooldown[c.id] - Date.now()) / 1000);
+    toast(`Przeczytaj jeszcze raz wyjaśnienie i spróbuj za ${s} s.`); return;
+  }
+  const can = S.wiedza >= c.cost;
+  if (!can){
+    openSheet(`<button class="close" data-close>×</button><h2><span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}</h2>
+      <div class="concept">${esc(c.x)}</div>
+      <div class="hint">Brakuje ci ${fmt(c.cost - S.wiedza)} wiedzy. Ale przeczytać możesz już teraz – za darmo.</div>
+      <button class="btn sec wide" data-close>Wracam do klikania</button>`);
+    return;
+  }
+  ask(c, {title:`<span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}`, concept:c.x,
+    onResult: ok => {
+      if (ok){
+        if (S.wiedza < c.cost) return {msg:'Dobrze! Ale w międzyczasie zabrakło wiedzy.'};
+        S.wiedza -= c.cost; S.cards[c.id] = {at:Date.now()};
+        save(); checkMsgs();
+        return {msg:`Twoje! ${effText(c)}.`, then:() => { closeSheet(); renderPanel(); }};
+      }
+      cooldown[c.id] = Date.now() + 10000;
+      return {next:'Okej', then:() => { closeSheet(); }};
+    }});
+}
+
+function review(){
+  const mine = Object.keys(S.cards); if (!mine.length) return;
+  mine.sort((a, b) => S.cards[a].at - S.cards[b].at);
+  const c = CARD[mine[Math.random() * Math.min(3, mine.length) | 0]];
+  ask(c, {title:'Powtórka: ' + esc(c.t), onResult: ok => {
+    if (ok){ S.cards[c.id].at = Date.now(); save(); return {msg:'Naoliwione!', then:() => { closeSheet(); renderPanel(); }}; }
+    return {msg:'', next:'Okej', then:() => { openSheet(`<button class="close" data-close>×</button><h2>${esc(c.t)}</h2><div class="concept">${esc(c.x)}</div><button class="btn wide" data-close>Jasne</button>`); }};
+  }});
+}
+
+/* ---------- złoty arkusz ---------- */
+let goldNext = Date.now() + 45000, goldTimer = null, recentQ = [];
+// Najpierw zadania, których gracz dawno nie widział (albo wcale): bierzemy losowo z „najstarszej” trzeciej części puli.
+const seenAt = q => (S.seen && S.seen[q.id]) || 0;
+const staleFirst = pool => shuffle(pool).sort((a, b) => seenAt(a) - seenAt(b));
+function goldPool(){
+  const pool = EXTRA_Q.concat(CARDS.filter(c => owned(c.id)));
+  const p = staleFirst(pool.filter(q => !recentQ.includes(q.id)));
+  return p.length ? p.slice(0, Math.max(1, Math.ceil(p.length / 3))) : pool;
+}
+function spawnGold(){
+  const g = $('golden');
+  const fromLeft = Math.random() < 0.5;
+  const y0 = 80 + Math.random() * (innerHeight * 0.45);
+  const dur = 12000, t0 = performance.now();
+  g.style.display = 'block';
+  function step(t){
+    const p = (t - t0) / dur;
+    if (p >= 1 || g.style.display === 'none'){ g.style.display = 'none'; return; }
+    const x = fromLeft ? -70 + p * (innerWidth + 140) : innerWidth + 70 - p * (innerWidth + 140);
+    g.style.left = x + 'px';
+    g.style.top = (y0 + Math.sin(p * Math.PI * 3) * 40) + 'px';
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+$('golden').innerHTML = GOLD_SVG;
+$('golden').addEventListener('click', e => {
+  e.preventDefault();
+  $('golden').style.display = 'none';
+  S.goldSeen++;
+  const pool = goldPool(), q = pool[Math.random() * pool.length | 0];
+  recentQ.push(q.id); if (recentQ.length > 8) recentQ.shift();
+  ask(q, {title:'Złoty arkusz', onResult: ok => {
+    if (ok){
+      S.goldHit++;
+      S.buffUntil = Math.max(Date.now(), S.buffUntil) + 77000;
+      save();
+      return {msg:'Przeciek zadziałał: ×7 przez 77 sekund!'};
+    }
+    return {next:'Następnym razem'};
+  }});
+  checkMsgs();
+});
+
+/* ---------- próbny egzamin (prestiż) ---------- */
+function probny(){
+  // Próbny ma być do zdania: pytania, które gracz widział ostatnio (losowo z 6 najświeższych w przedmiocie).
+  // Brakujące dobieramy z reszty puli.
+  const pick = s => {
+    const all = staleFirst(EXTRA_Q.filter(q => q.s === s).concat(CARDS.filter(c => c.s === s && owned(c.id)))).reverse();
+    const recent = all.filter(q => seenAt(q)).slice(0, 6);
+    return shuffle(recent).slice(0, 3).concat(shuffle(all.filter(q => !recent.includes(q)))).slice(0, 3);
+  };
+  const qs = shuffle([...pick('mat'), ...pick('pol'), ...pick('ang')]);
+  let i = 0, score = 0;
+  openSheet(`<button class="close" data-close>×</button><h2>Próbny egzamin</h2>
+    <div class="concept">${qs.length} pytań: matma, polski, angielski. Po każdym zobaczysz, czy dobrze. Na końcu zdecydujesz, czy zaczynasz nowy rocznik z bonusem.</div>
+    <button class="btn wide" id="go">Zaczynam</button>`);
+  $('go').onclick = next;
+  function next(){
+    if (i >= qs.length) return finish();
+    const q = qs[i++];
+    ask(q, {title:`Próbny egzamin · ${i}/${qs.length}`, noClose:true, onResult: ok => { if (ok) score++; return {then: next}; }});
+  }
+  function finish(){
+    const gain = (score / qs.length) * 0.5 * Math.max(1, Math.log10(S.total / 1e9));
+    const pct = Math.round(score / qs.length * 100);
+    openSheet(`<h2>Wynik: ${pct}%</h2>
+      <div class="concept">Jeśli zaczniesz nowy rocznik, dostaniesz stały bonus <b style="font-weight:normal;font-size:22px">+${Math.round(gain*100)}%</b> do całej produkcji. Wiedza i maszyny wrócą do zera. Twoje ${ownedCount()} pojęć zostaje.</div>
+      <button class="btn wide" id="yes">Nowy rocznik</button><div style="height:8px"></div>
+      <button class="btn sec wide" data-close>Jeszcze nie – zbieram dalej</button>`);
+    $('yes').onclick = () => {
+      S.prestige.runs++; S.prestige.bonus += gain; S.prestige.best = Math.max(S.prestige.best, pct);
+      S.wiedza = 0; S.total = 0; GENS.forEach(g => S.gens[g.id] = 0); S.buffUntil = 0;
+      sceneK = -1; save(); closeSheet(); renderScene(); renderPanel();
+      toast(`Nowy rocznik! Bonus: +${Math.round(S.prestige.bonus*100)}%. Pojęcia zostały z tobą.`);
+    };
+  }
+}
+
+/* ---------- zapis: eksport / import ---------- */
+function exportSave(){
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  openSheet(`<button class="close" data-close>×</button><h2>Kod zapisu</h2><div class="hint">Skopiuj i wklej na innym urządzeniu (Lisek → Wczytaj kod). To tymczasowe rozwiązanie, zanim będą konta.</div>
+    <textarea rows="6" readonly id="code">${code}</textarea><div style="height:8px"></div><button class="btn wide" id="cp">Kopiuj</button>`);
+  $('cp').onclick = async () => {
+    try { await navigator.clipboard.writeText(code); $('cp').textContent = 'Skopiowane!'; }
+    catch(e){ $('code').select(); document.execCommand('copy'); $('cp').textContent = 'Skopiowane!'; }
+  };
+}
+function importSave(){
+  openSheet(`<button class="close" data-close>×</button><h2>Wczytaj kod</h2><div class="hint">Uwaga: obecny postęp w tej przeglądarce zostanie zastąpiony.</div>
+    <textarea rows="6" id="code"></textarea><div style="height:8px"></div><button class="btn wide" id="ld">Wczytaj</button>`);
+  $('ld').onclick = () => {
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob($('code').value.trim()))));
+      if (!d || typeof d.wiedza !== 'number') throw 0;
+      S = Object.assign(fresh(), d); S.gens = Object.assign(fresh().gens, d.gens);
+      save(); sceneK = -1; sliders = null; closeSheet(); boot(); toast('Wczytane!');
+    } catch(e){ toast('Ten kod nie działa. Sprawdź, czy skopiował się cały.'); }
+  };
+}
+
+/* ---------- dymek ---------- */
+let toastT = null;
+function toast(text, anon, story, person){
+  const t = $('toast');
+  t.innerHTML = (person ? personIcon(person).replace('class="ic"', '') : anon ? ANON_ICON : FOX_ICON) + `<div>${person ? `<span style="opacity:.65">${esc(person.name)}:</span> ` : ''}${esc(text)}${story ? '<div class="hint">Stuknij, żeby zamknąć. Wiadomość zostaje w zakładce Lisek.</div>' : ''}</div>`;
+  t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  // czas na przeczytanie: ok. 0,45 s na słowo, co najmniej 8 s
+  const ms = Math.max(8000, 3000 + text.split(/\s+/).length * 450);
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
+}
+$('toast').addEventListener('click', () => $('toast').classList.remove('show'));
+
+function checkMsgs(){
+  if ($('toast').classList.contains('show')) return;   // nie zasłaniaj wiadomości, której ktoś jeszcze nie doczytał
+  for (const m of MSGS){
+    if (S.msgs.includes(m.id)) continue;
+    if (m.c()){
+      S.msgs.push(m.id);
+      if (tab !== 'lis') S.unread++;
+      toast(m.text, m.anon, true);
+      renderNav(); if (tab === 'lis') renderLis();
+      break; // jedna wiadomość naraz
+    }
+  }
+}
+
+/* ---------- klikanie ---------- */
+$('clicker').innerHTML = CLICKER_SVG;
+/* długopis: stuka tam, gdzie dotkniesz zeszytu, i zostawia ślad */
+let marks = 0, actx = null;
+function penTap(e){
+  const svg = $('clicker').querySelector('svg');
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const m = svg.getScreenCTM(); if (!m) return;
+  let {x, y} = pt.matrixTransform(m.inverse());
+  x = Math.max(34, Math.min(266, x)); y = Math.max(118, Math.min(196, y));
+  if (Math.abs(x - 150) < 9) x = x < 150 ? 140 : 160;
+  $('pen').style.transform = `translate(${x}px,${y}px) rotate(30deg)`;
+  const r = Math.random(), ns = 'http://www.w3.org/2000/svg';
+  let el;
+  if (r < 0.45){ el = document.createElementNS(ns, 'path'); el.setAttribute('d', `M${x-6} ${y-2} l4 5 l9 -11`); }
+  else if (r < 0.75){ el = document.createElementNS(ns, 'circle'); el.setAttribute('cx', x); el.setAttribute('cy', y); el.setAttribute('r', 2.2); el.setAttribute('fill', '#1d3fbf'); }
+  else { el = document.createElementNS(ns, 'path'); el.setAttribute('d', `M${x-8} ${y} q4 -5 8 0 t8 0`); }
+  el.setAttribute('class', 'mark');
+  const g = $('marks'); g.appendChild(el);
+  if (g.childNodes.length > 30) g.firstChild.remove();
+  setTimeout(() => el.remove(), 3600);
+}
+function pstryk(){
+  if (S.sound === false) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const len = Math.floor(actx.sampleRate * 0.025);
+    const buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+    const gn = actx.createGain(); gn.gain.value = 0.35;
+    src.connect(hp).connect(gn).connect(actx.destination); src.start();
+  } catch(err){}
+}
+function renderMute(){ $('mute').textContent = S.sound === false ? 'dźwięk: wył.' : 'dźwięk: wł.'; }
+$('mute').addEventListener('click', () => { S.sound = S.sound === false; renderMute(); save(); });
+renderMute();
+
+$('clicker').addEventListener('pointerdown', e => {
+  e.preventDefault();
+  penTap(e); pstryk();
+  const n = clickPower();
+  earn(n); S.clicks++;
+  const b = $('clicker'); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90);
+  const st = $('stage').getBoundingClientRect();
+  const f = document.createElement('div');
+  f.className = 'float'; f.textContent = '+' + fmt(n);
+  f.style.left = (e.clientX - st.left - 20 + (Math.random()*30-15)) + 'px';
+  f.style.top = (e.clientY - st.top - 30) + 'px';
+  $('stage').appendChild(f); setTimeout(() => f.remove(), 900);
+  updateHeader();
+});
+
+/* ---------- pętla ---------- */
+function updateHeader(){
+  $('wN').textContent = fmt(S.wiedza);
+  $('wS').textContent = fmt(cps());
+  const d = Math.max(0, Math.ceil((EXAM_DATE - Date.now()) / 864e5));
+  $('days').textContent = d;
+  const m = masteryAll();
+  const m101 = finalDone() ? 101 : m;
+  $('mP').textContent = m101 + '%'; $('mF').style.width = Math.min(100, m101) + '%';
+  const bf = $('buff');
+  if (buffOn()){ bf.style.display = 'block'; bf.textContent = `Przeciek ×7 · ${Math.ceil((S.buffUntil - Date.now())/1000)} s`; }
+  else bf.style.display = 'none';
+}
+function save(){ S.lastSave = Date.now(); Store.save(S); }
+
+let last = performance.now(), acc = 0, sessionStart = Date.now(), breaks = 0;
+function loop(){
+  const now = performance.now();
+  const dt = Math.min(1, (now - last) / 1000); last = now;
+  earn(cps() * dt);
+  acc += dt;
+  if (acc >= 0.25){
+    acc = 0;
+    updateHeader(); refreshPanel();
+  }
+  requestAnimationFrame(loop);
+}
+function checkPeople(){
+  for (const p of PEOPLE){
+    if (S.people[p.id] || S.playSec < p.min * 60) continue;
+    S.people[p.id] = {hired:false, line:0};
+    if (!$('toast').classList.contains('show')) toast(`Do fabryki przychodzi ${p.name}. Możesz ją zatrudnić w zakładce Fabryka.`.replace('ją', p.name.startsWith('Pan ') ? 'go' : 'ją'));
+    if (tab === 'fab') renderFab();
+    break;
+  }
+}
+setInterval(() => {
+  if (document.visibilityState === 'visible') S.playSec++;
+  checkPeople();
+  checkMsgs();
+  if (document.visibilityState === 'visible' && !modalOpen && Date.now() > goldNext && $('golden').style.display !== 'block'){
+    spawnGold(); goldNext = Date.now() + (90 + Math.random() * 110) * 1000 * (hired('komisja') ? 0.7 : 1);
+  }
+  if (Date.now() - sessionStart > BREAK_MS * (breaks + 1)){
+    breaks++;
+    toast('Siedzisz tu już ' + (BREAK_MS / 60000 * breaks) + ' minut. Maszyny pracują też wtedy, gdy cię nie ma – serio. Przerwa, woda, rozciągnij się.');
+  }
+}, 1000);
+setInterval(save, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); else last = performance.now(); });
+addEventListener('pagehide', save);
+
+function boot(){
+  renderPet(); renderNav(); renderScene(); renderPanel(); updateHeader();
+  setTimeout(checkDzien, 4000);
+}
+
+
+/* =========================================================
+   KONTA (Supabase). Gra działa też bez konta i bez internetu.
+   Kod grupy (tylko przy zakładaniu) + login + hasło.
+   Link z ?kod=LIS-1234 sam wpisuje kod grupy.
+   ========================================================= */
+const SB_URL = 'https://tfzuljxjyicfypmbjbel.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmenVsanhqeWljZnlwbWJqYmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTI4MDIsImV4cCI6MjExMjQyODgwMn0.5d3tcefY5V-epuhX61zeJdebklto3a5YvWfG6cqdfQM'; // klucz publiczny (anon)
+const ACC_KEY = 'gra101_acc';
+const KOD_KEY = 'gra101_kod';
+try {
+  const kodZLinku = new URLSearchParams(location.search).get('kod');
+  if (kodZLinku){
+    localStorage.setItem(KOD_KEY, kodZLinku.trim().toUpperCase());
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+} catch(e){}
+let ACC = (() => { try { return JSON.parse(localStorage.getItem(ACC_KEY)); } catch(e){ return null; } })();
+let lastSync = 0, syncErr = false, dirty = true;
+function setAcc(a){ ACC = a; if (a) localStorage.setItem(ACC_KEY, JSON.stringify(a)); else localStorage.removeItem(ACC_KEY); }
+
+/* proof-of-work przy zakładaniu konta: telefon szuka liczby n, dla której sha256("101:" + login + ":" + n)
+   zaczyna się od 0000 (średnio ok. 65 tys. prób, na telefonie ułamek sekundy). Baza sprawdza to w register() –
+   skrypt zakładający tysiące kont musiałby liczyć godzinami. Nic nie idzie do obcych firm. */
+const SHA_K = [], SHA_H = [], SHA_W = new Int32Array(64), SHA_ENC = new TextEncoder();
+{ let n = 2, c = 0; const frac = x => (x - Math.floor(x)) * 4294967296 | 0;
+  while (c < 64){ let p = true; for (let d = 2; d * d <= n; d++) if (n % d === 0){ p = false; break; }
+    if (p){ if (c < 8) SHA_H[c] = frac(Math.sqrt(n)); SHA_K[c++] = frac(Math.cbrt(n)); } n++; } }
+function sha256hex(str){
+  const K = SHA_K, H = SHA_H.slice(), b = SHA_ENC.encode(str);
+  const L = ((b.length + 9 + 63) >> 6) << 6, m = new Uint8Array(L);
+  m.set(b); m[b.length] = 0x80; const bits = b.length * 8;
+  m[L - 4] = bits >>> 24; m[L - 3] = bits >>> 16; m[L - 2] = bits >>> 8; m[L - 1] = bits;
+  const W = SHA_W, r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let o = 0; o < L; o += 64){
+    for (let i = 0; i < 16; i++) W[i] = m[o + 4*i] << 24 | m[o + 4*i + 1] << 16 | m[o + 4*i + 2] << 8 | m[o + 4*i + 3];
+    for (let i = 16; i < 64; i++){ const x = W[i-15], y = W[i-2];
+      W[i] = (r(y,17) ^ r(y,19) ^ (y >>> 10)) + W[i-7] + (r(x,7) ^ r(x,18) ^ (x >>> 3)) + W[i-16] | 0; }
+    let [A, B, C, D, E, F, G, X] = H;
+    for (let i = 0; i < 64; i++){
+      const t1 = X + (r(E,6) ^ r(E,11) ^ r(E,25)) + ((E & F) ^ (~E & G)) + K[i] + W[i] | 0;
+      const t2 = (r(A,2) ^ r(A,13) ^ r(A,22)) + ((A & B) ^ (A & C) ^ (B & C)) | 0;
+      X = G; G = F; F = E; E = D + t1 | 0; D = C; C = B; B = A; A = t1 + t2 | 0;
+    }
+    H[0] = H[0] + A | 0; H[1] = H[1] + B | 0; H[2] = H[2] + C | 0; H[3] = H[3] + D | 0;
+    H[4] = H[4] + E | 0; H[5] = H[5] + F | 0; H[6] = H[6] + G | 0; H[7] = H[7] + X | 0;
+  }
+  return H.map(h => (h >>> 0).toString(16).padStart(8, '0')).join('');
+}
+function powFor(login){ for (let n = 0; ; n++) if (sha256hex('101:' + login + ':' + n).startsWith('0000')) return String(n); }
+async function rpc(fn, args, keepalive){
+  throw new Error('wersja testowa – bez serwera');
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+    method:'POST', keepalive:!!keepalive,
+    headers:{'apikey':SB_KEY, 'Authorization':'Bearer ' + SB_KEY, 'Content-Type':'application/json'},
+    body:JSON.stringify(args)});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function payload(){ const p = Object.assign({}, S); delete p.reports; delete p.grades; delete p.dzienRemind; if (p.final) p.final = {prog:p.final.prog ? true : undefined, dzien:p.final.dzien ? true : undefined, droga:p.final.droga ? 'tak' : undefined}; return p; }   // oceny z kalkulatora zostają w telefonie
+function adopt(save){
+  if (!save || typeof save.allTime !== 'number' || save.allTime <= S.allTime) return false;
+  const keep = {reports:S.reports, sound:S.sound, accAsked:true, grades:S.grades};
+  const keepFinal = S.final;
+  S = Object.assign(fresh(), migrate(save), keep);
+  S.gens = Object.assign(fresh().gens, save.gens);
+  if (S.final && keepFinal) for (const k of ['droga','prog','dzien']) if (keepFinal[k] && (S.final[k] === 'tak' || S.final[k] === true)) S.final[k] = keepFinal[k];   // wybory z misji zostają z telefonu
+  sceneK = -1; sliders = null; save_(); boot();
+  return true;
+}
+const save_ = () => { S.lastSave = Date.now(); Store.save(S); };
+function syncInfo(){
+  if (syncErr) return ' Teraz nie ma połączenia z serwerem – zapis poczeka.';
+  if (!lastSync) return '';
+  return ' Ostatni zapis na koncie: ' + new Date(lastSync).toLocaleTimeString('pl-PL', {hour:'2-digit', minute:'2-digit'}) + '.';
+}
+async function syncUp(leaving){
+  if (!ACC) return;
+  try {
+    const r = await rpc('save_game', {p_token:ACC.token, p_save:payload()}, leaving);
+    if (!r.ok && r.err === 'auth'){ setAcc(null); toast('Wylogowano cię z konta. Zaloguj się jeszcze raz w zakładce Lisek.'); return; }
+    if (r.ok && r.stored === false && adopt(r.save)) toast('Na koncie był lepszy postęp z innego urządzenia – wczytałem go.');
+    lastSync = Date.now(); syncErr = false;
+  } catch(e){ syncErr = true; }
+  flushReports();
+}
+async function syncDown(){
+  if (!ACC) return;
+  try {
+    const r = await rpc('load_game', {p_token:ACC.token});
+    if (!r.ok){ if (r.err === 'auth') setAcc(null); return; }
+    if (!adopt(r.save)) await syncUp();
+    lastSync = Date.now(); syncErr = false;
+  } catch(e){ syncErr = true; }
+}
+function report(text, meta){
+  S.reports.push({at:Date.now(), text, meta:meta || {}, sent:false});
+  if (S.reports.length > 100) S.reports = S.reports.slice(-100);
+  save(); flushReports();
+}
+let flushing = false;
+async function flushReports(){
+  if (flushing) return; flushing = true;
+  try {
+    for (const r of S.reports.filter(x => !x.sent)){
+      const res = await rpc('send_feedback', {p_token:ACC ? ACC.token : null, p_text:r.text, p_meta:Object.assign({at:r.at}, r.meta)});
+      if (res.ok || res.err === 'text') r.sent = true; else break;
+    }
+    save();
+  } catch(e){}
+  flushing = false;
+}
+setInterval(() => syncUp(), 30000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') syncUp(true); });
+
+/* --- logowanie: login + hasło (przeglądarka może je zapamiętać) --- */
+const ADJ = ['Kosmiczny','Sprytny','Rudy','Cichy','Szybki','Nocny','Bystry','Złoty','Zielony','Tajny','Wesoły','Dziki','Turbo','Błyskawiczny','Kratkowy','Mądry'];
+const ANI = ['Jeż','Lis','Borsuk','Puchacz','Wilk','Delfin','Pingwin','Smok','Robot','Kot','Żółw','Szop','Kameleon','Bóbr','Rekin','Tygrys'];
+const rnd = a => a[Math.random() * a.length | 0];
+const randomLogin = () => rnd(ADJ) + rnd(ANI) + (10 + Math.random() * 90 | 0);
+const showPass = `<label style="font-size:16px"><input type="checkbox" id="showp"> pokaż hasło</label>`;
+function bindShow(){ const c = $('showp'); if (c) c.onchange = () => $('sheet').querySelectorAll('input[name=password]').forEach(i => i.type = c.checked ? 'text' : 'password'); }
+async function finishLogin(r, isNew){
+  setAcc({id:r.id, nick:r.nick, group:r.group, token:r.token});
+  let got = false;
+  if (isNew) lastSync = Date.now();
+  else { got = adopt(r.save); if (!got) await syncUp(); }
+  $('sheet').innerHTML = ''; closeSheet(); renderPanel();
+  toast(isNew ? `Gotowe, ${r.nick}! Postęp zapisuje się na koncie. Pozwól przeglądarce zapamiętać hasło.`
+              : `Cześć, ${r.nick}! ` + (got ? 'Wczytałem twój postęp z konta.' : 'Twój postęp jest teraz na koncie.'));
+}
+function accountStart(err){
+  S.accAsked = true; save();
+  openSheet(`<button class="close" data-close>×</button><h2>Zaloguj się</h2>
+    <form id="lf" autocomplete="on">
+      <label>Login<input type="text" name="username" id="lu" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+      <label>Hasło<input type="password" name="password" id="lp" autocomplete="current-password" required></label>
+      ${showPass}
+      <div class="err">${err || ''}</div>
+      <button class="btn wide" type="submit" id="lgo">Zaloguj</button>
+    </form>
+    <div style="height:14px"></div>
+    <button class="btn sec wide" id="toreg">Nie mam konta – zakładam</button><div style="height:8px"></div>
+    <button class="btn sec wide" data-close>Na razie gram bez konta</button>`);
+  bindShow();
+  $('toreg').onclick = () => registerForm();
+  $('lf').onsubmit = async e => {
+    e.preventDefault();
+    $('lgo').disabled = true; $('lgo').textContent = 'Sprawdzam…';
+    try {
+      const r = await rpc('sign_in', {p_login:$('lu').value.trim(), p_pass:$('lp').value});
+      if (!r.ok){
+        if (r.err === 'locked') return accountStart(`Za dużo prób. Spróbuj za ${Math.ceil(r.wait/60)} min.`);
+        return accountStart('Zły login albo hasło. Nie pamiętasz hasła? Napisz do osoby, która dała ci link do gry – ustawi ci nowe.');
+      }
+      finishLogin(r, false);
+    } catch(err){ accountStart('Nie mogę połączyć się z serwerem. Sprawdź internet i spróbuj jeszcze raz.'); }
+  };
+}
+function registerForm(err, keep){
+  keep = keep || {};
+  openSheet(`<button class="close" data-close>×</button><h2>Nowe konto</h2>
+    <form id="rf" autocomplete="on">
+      <label>Kod grupy <span class="hint">– tylko jeśli masz (np. od nauczyciela). Bez kodu też działa.</span><input type="text" id="rg" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(keep.g || localStorage.getItem(KOD_KEY) || '')}" placeholder="np. LIS-1234"></label>
+      <label>Login <span class="hint">– wymyśl ksywkę, nie wpisuj imienia i nazwiska</span>
+        <input type="text" name="username" id="ru" autocomplete="username" autocapitalize="off" spellcheck="false" required minlength="3" maxlength="24" value="${esc(keep.u || '')}"></label>
+      <button class="btn sec" type="button" id="rrand">Wylosuj ksywkę</button>
+      <label>Hasło <span class="hint">(co najmniej 6 znaków)</span><input type="password" name="password" id="rp" autocomplete="new-password" required minlength="6" maxlength="72"></label>
+      ${showPass}
+      <div class="err">${err || ''}</div>
+      <div class="hint" style="margin:6px 0">Zapisujemy tylko login, zaszyfrowane hasło i postęp gry. Zakładając konto, zgadzasz się na <a href="regulamin.html">regulamin</a> (krótki, serio). <a href="prywatnosc.html">Więcej o prywatności</a></div>
+      <button class="btn wide" type="submit" id="rgo">Załóż konto</button>
+    </form>
+    <div style="height:10px"></div><button class="btn sec wide" id="tolog">Mam już konto</button>`);
+  bindShow();
+  $('rrand').onclick = () => { $('ru').value = randomLogin(); };
+  $('tolog').onclick = () => accountStart();
+  $('rf').onsubmit = async e => {
+    e.preventDefault();
+    const k = {g:$('rg').value.trim(), u:$('ru').value.trim()};
+    if (!/^[A-Za-z0-9ĄĆĘŁŃÓŚŹŻąćęłńóśźż_.-]{3,24}$/.test(k.u)) return registerForm('Login: 3–24 znaki, litery, cyfry, kropka, myślnik albo podkreślnik. Bez spacji.', k);
+    if ($('rp').value.length < 6) return registerForm('Hasło musi mieć co najmniej 6 znaków.', k);
+    $('rgo').disabled = true; $('rgo').textContent = 'Zakładam…';
+    try {
+      await new Promise(res => setTimeout(res, 30));   // niech „Zakładam…” zdąży się pokazać
+      const args = {p_group:k.g, p_login:k.u, p_pass:$('rp').value, p_save:payload()};
+      let r;
+      try { r = await rpc('register', Object.assign({p_pow:powFor(k.u)}, args)); }
+      catch(err){ if (String(err.message).includes('404')) r = await rpc('register', args); else throw err; }  // baza bez 004 – stara wersja register
+      if (!r.ok){
+        const msg = {group: k.g ? 'Nie ma takiej grupy. Sprawdź kod albo zostaw to pole puste.' : 'Zakładanie konta bez kodu jeszcze nie działa. Na razie grasz bez konta – postęp zostaje w telefonie.',
+                     busy:'Dużo osób zakłada teraz konta. Spróbuj za godzinę – do tego czasu grasz bez konta, nic nie przepada.',
+                     full:'Ta grupa jest już pełna. Zostaw pole z kodem puste.', taken:'Ten login jest już zajęty. Wymyśl inny albo wylosuj.',
+                     login:'Login: 3–24 znaki, litery, cyfry, kropka, myślnik albo podkreślnik.', pass:'Hasło musi mieć od 6 do 72 znaków.'}[r.err];
+        return registerForm(msg || 'Nie udało się założyć konta (' + r.err + ').', k);
+      }
+      finishLogin(r, true);
+    } catch(err){ registerForm('Nie mogę połączyć się z serwerem. Spróbuj za chwilę.', k); }
+  };
+}
+async function logout(){
+  if (ACC){ try { await rpc('logout', {p_token:ACC.token}); } catch(e){} }
+  setAcc(null); renderPanel();
+  toast('Wylogowano. Postęp w tym telefonie zostaje, a na koncie czeka na ciebie.');
+}
+
+/* --- ikona na ekranie głównym --- */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+async function install(){
+  if (installEvt){ installEvt.prompt(); installEvt = null; return; }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  openSheet(`<button class="close" data-close>×</button><h2>Dodaj ikonę</h2><div class="concept">${ios
+    ? 'W Safari stuknij przycisk „Udostępnij” (kwadrat ze strzałką w górę), przewiń w dół i wybierz „Do ekranu początkowego”.'
+    : 'W Chrome stuknij trzy kropki w prawym górnym rogu i wybierz „Dodaj do ekranu głównego” albo „Zainstaluj aplikację”.'}</div>
+    <div class="hint">Jeśli gra jest już na ekranie głównym, nic nie musisz robić.</div><button class="btn wide" data-close>OK</button>`);
+}
+/* WERSJA TESTOWA FINAŁU: osobny zapis, bez serwera, finał od razu odblokowany */
+S.accAsked = true; if (!S.gens.kosmos) S.gens.kosmos = 1;
+
+/* produkcja offline */
+(function offline(){
+  const away = Math.min(OFFLINE_CAP_S, (Date.now() - (S.lastSave || Date.now())) / 1000);
+  const saveBuff = S.buffUntil; S.buffUntil = 0;
+  const gain = baseCps() * (1 + S.prestige.bonus) * peopleMult() * away * offRate();
+  S.buffUntil = saveBuff;
+  boot();
+  if (away > 60 && gain > 0){ earn(gain); setTimeout(() => toast(`Gdy cię nie było, fabryka zrobiła ${fmt(gain)} wiedzy. Nie musisz tu siedzieć non stop.`), 600); }
+  else setTimeout(checkMsgs, 800);
+  if (ACC) syncDown();
+  else if (!S.accAsked) setTimeout(() => { if (!modalOpen) accountStart(); }, 1200);
+  setTimeout(flushReports, 3000);
+})();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
