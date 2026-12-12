@@ -195,7 +195,7 @@ const BREAK_MS = 45 * 60 * 1000;                 // przypomnienie o przerwie
 const OFFLINE_CAP_S = 8 * 3600;                  // maks. 8 h produkcji offline
 const OFFLINE_RATE = 0.5;                        // offline maszyny pracują na pół gwizdka (z panią od angielskiego 0,75)
 const offRate = () => hired('angielska') ? 0.75 : OFFLINE_RATE;
-const probnyReady = () => S.gens.cke > 0;        // próbny egzamin odblokowuje pierwsza Centrala CKE
+const probnyReady = () => S.gens.cke > 0;        // próbny egzamin odblokowuje pierwsze Archiwum arkuszy CKE
 
 /* ---------- maszyny ---------- */
 const GENS = [
@@ -204,14 +204,14 @@ const GENS = [
   {id:'kolega',  name:'Kolega z ławki',  desc:'Tłumaczy po ludzku.',                  base:1100,   rate:8,     scene:'Szkoła'},
   {id:'kolko',   name:'Kółko przedmiotowe', desc:'Zajęcia po lekcjach dla chętnych. Pięć głów, jeden problem.',            base:12000,  rate:47,    scene:'Kółko przedmiotowe'},
   {id:'biblio',  name:'Ksero w bibliotece', desc:'Ktoś to już kiedyś wyjaśnił. Wystarczy skserować.',         base:130000, rate:260,   scene:'Biblioteka'},
-  {id:'fabryka', name:'Fabryka arkuszy', desc:'Taśma zadań z każdego działu.',        base:1.4e6,  rate:1400,  scene:'Fabryka arkuszy'},
+  {id:'fabryka', name:'Drukarka arkuszy', desc:'Drukuje zadania z każdego działu.',    base:1.4e6,  rate:1400,  scene:'Fabryka arkuszy'},
   {id:'siec',    name:'Grupa klasowa na mesie', desc:'Ktoś zawsze wie, co było zadane.',        base:2e7,    rate:7800,  scene:'Miasto'},
   {id:'kurator', name:'Segregator z wynikami', desc:'Z kuratorium. Ile punktów trzeba było w zeszłym roku do której szkoły.', base:3.3e8, rate:44000, scene:'Kuratorium'},
-  {id:'cke',     name:'Centrala CKE',    desc:'Tu powstają arkusze. I lista, za co dokładnie są punkty.', base:4.5e9, rate:3e5, scene:'Centrala CKE'},
+  {id:'cke',     name:'Archiwum arkuszy CKE', desc:'Arkusze z poprzednich lat. I lista, za co dokładnie są punkty.', base:4.5e9, rate:3e5, scene:'Centrala CKE'},
   {id:'polska',  name:'Dron z mapą wyników', desc:'Leci nad całą Polską. Wyniki egzaminu są jawne – widać je z góry.', base:6e10, rate:2e6, scene:'Polska z lotu ptaka'},
   {id:'strato',  name:'Balon stratosferyczny', desc:'Z góry widać szkoły w innych miastach.', base:8e11, rate:1.3e7, scene:'Stratosfera'},
   {id:'orbita',  name:'Stacja orbitalna',desc:'Wiedza w stanie nieważkości.',         base:1.1e13, rate:9e7, scene:'Orbita'},
-  {id:'kosmos',  name:'Kosmiczna fabryka', desc:'Wszystko, co zbudowane, pracuje naraz.', base:1.5e14, rate:6e8, scene:'Kosmiczna fabryka'},
+  {id:'kosmos',  name:'Rakieta z zeszytami', desc:'Zabiera na orbitę wszystko, czego się nauczysz.', base:1.5e14, rate:6e8, scene:'Kosmiczna fabryka'},
 ];
 /* Pierwsze 8 maszyn (z „kurator” na miejscu dawnej orbity, ta sama cena)
    ustala kolejność starych 36 pojęć – nie zmieniaj, bo pojęcia graczy
@@ -348,7 +348,7 @@ const MSGS = [
  {id:'mapa',   from:'Lisek', c:() => ownedCount() >= 6,
   text:"Pytanie kontrolne: czym się różni liceum od technikum? Jeśli nie wiesz – spoko, większość ósmoklasistów nie wie. Zajrzyj do zakładki Przyszłość. Tam liczymy, do czego są te wszystkie procenty."},
  {id:'probny', from:'Lisek', c:probnyReady,
-  text:"Centrala CKE wypuszcza próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus. Z nauką naprawdę jest dokładnie tak samo."},
+  text:"Z archiwum arkuszy CKE da się złożyć próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus. Z nauką naprawdę jest dokładnie tak samo."},
  {id:'zwierz', from:'Lisek', c:() => S.clicks >= 60,
   text:"Nie musisz być lisem. W zakładce Lisek wybierasz swoje zwierzątko. Ja dalej prowadzę grę."},
  {id:'ikona',  from:'Lisek', c:() => S.clicks >= 120,
