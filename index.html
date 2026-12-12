@@ -270,6 +270,11 @@ const PEOPLE = [
   'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
   'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
   'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
+ {id:'doradczyni', name:'Pani Izabela Kompas', role:'doradczyni zawodowa', desc:'Na biurku kompas. Mówi, że to nie żart.', min:80, hair:'#7a4fa0', power:'wszystko +20%', lines:[
+  'Liceum: 4 lata i matura. Technikum: 5 lat, matura i zawód.',
+  'Branżówka I stopnia: 3 lata i zawód. Potem możesz iść dalej.',
+  'Doradztwo zawodowe masz co najmniej 10 godzin w roku. Bez ocen.',
+  'Sprawdź zeszłoroczne progi w swoim mieście. To liczby, nie wyroki.']},
  {id:'egzaminator', name:'Pan Tadeusz Akapitowski', role:'egzaminator, sprawdza wypracowania', desc:'Tadeusz, ale nie Pan Tadeusz. Kocha akapity.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
   'Za wypracowanie daję do 20 punktów. To prawie połowa całego polskiego.',
   'Temat mówi, o jakiej lekturze pisać. Bez niej – zero za całość.',
@@ -282,6 +287,11 @@ const PEOPLE = [
   'Opowiadanie na 5 punktów? Co najmniej 6 elementów: dialog, zwrot akcji, puenta… I mają coś robić.',
   'Gra komputerowa to nie lektura. Wiem, szkoda.',
   'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
+ {id:'nawias', name:'Pani Lucyna Nawias', role:'egzaminatorka z matematyki', desc:'Zawsze domyka nawiasy. Też w rozmowie (serio).', min:125, hair:'#3a7bd5', power:'maszyny +2% za każde pojęcie z matmy', lines:[
+  'Za dobry początek rozwiązania już jest punkt (serio).',
+  'Inna metoda niż w kluczu? Jeśli poprawna, masz pełne punkty.',
+  'Zapisuj obliczenia. Punkty są za postęp, nie tylko za wynik.',
+  'Matma trwa 125 minut. Kalkulatora nie ma (niestety), więc ćwicz liczenie.']},
  {id:'angielska', name:'Pani Monika Słówko', role:'egzaminatorka z angielskiego', desc:'Kubek „Keep calm and count words”.', min:150, hair:'#ffd23f', power:'offline: maszyny na 75%', lines:[
   'E-mail ma mieć 50–120 słów. Poniżej 40 oceniam tylko treść.',
   'W poleceniu są trzy punkty. Napisz o każdym, najlepiej po dwa szczegóły.',
@@ -426,10 +436,11 @@ function nadbieg(){
   return 1 + (hired('egzaminator') ? 1 : 0.5) * f;
 }
 const buffOn = () => Date.now() < S.buffUntil;
-function peopleMult(){ return (hired('bozenka') ? 1.1 : 1) * (hired('ministra') ? 2 : 1); }
+function peopleMult(){ return (hired('bozenka') ? 1.1 : 1) * (hired('doradczyni') ? 1.2 : 1) * (hired('ministra') ? 2 : 1); }
 function globalMult(){ return (1 + S.prestige.bonus) * peopleMult() * nadbieg() * (buffOn() ? 7 : 1); }
 function genRate(g){ return g.rate * Math.pow(2, cardsFor(g.id)); }
-function baseCps(){ return GENS.reduce((a, g) => a + genRate(g) * S.gens[g.id], 0) * (hired('kurator') ? 1.5 : 1); }
+function baseCps(){ return GENS.reduce((a, g) => a + genRate(g) * S.gens[g.id], 0) * (hired('kurator') ? 1.5 : 1)
+  * (hired('nawias') ? 1 + 0.02 * CARDS.filter(c => c.s === 'mat' && owned(c.id)).length : 1); }
 function cps(){ return baseCps() * globalMult(); }
 function clickPower(){
   const k = cardsFor('click');
