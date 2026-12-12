@@ -103,7 +103,7 @@ Uwaga dla gry: A-c i A3 to dokładnie to, czego CLAUDE.md zakazuje („NIE »nau
 
 ### Ogólna wiedza (nie Kaczmarzyk, nie Dragan)
 
-N1 ✖ (ogólna neurobiologia, według CH i mojej wiedzy; nie mam źródła z tej dwójki) Przycinanie synaps zależy w dużej mierze od aktywności: często używane połączenia się wzmacniają i mielinizują, rzadko używane znikają („use it or lose it”). To, czym nastolatek się zajmuje, wpływa na kształt dorosłego mózgu. Metafora „szalonego ogrodnika” nie pojawiła się w żadnym przeczytanym tekście (CH też jej nie znalazł). Może być w nagraniu S9 albo w innym wykładzie.
+N1 ✖ (ogólna neurobiologia, według CH i mojej wiedzy; nie mam źródła z tej dwójki) Przycinanie synaps zależy w dużej mierze od aktywności: często używane połączenia się wzmacniają i mielinizują, rzadko używane znikają („use it or lose it”). To, czym nastolatek się zajmuje, wpływa na kształt dorosłego mózgu. Decyzja autorki (12.12.2026): to wiedza dla dorosłych (`dla-doroslych.html`), nie do tekstów w grze. Metafora „szalonego ogrodnika” nie pojawiła się w żadnym przeczytanym tekście (CH też jej nie znalazł). Może być w nagraniu S9 albo w innym wykładzie.
 
 N2 ✔ (S1, s. 10) Kaczmarzyk podaje za literaturą, że trzy czwarte zaburzeń psychicznych daje pierwsze objawy w późnym dzieciństwie i wczesnej dorosłości. Jakąś formą zaburzeń dotkniętych jest 20–25% młodzieży. To wiedza dla dorosłych (`dla-doroslych.html`), nie do tekstów w grze – CLAUDE.md wyklucza ton poradni.
 
@@ -175,13 +175,12 @@ Wszystkie mają najwyżej 15 słów, są neutralne płciowo i w drugiej osobie. 
 22. Nikt nie wie wszystkiego. Dobry dorosły to taki, z którym da się pogadać. (K15; postacie/nauczyciele)
 23. Mózg układa się do ok. 25. roku życia. Masz jeszcze sporo czasu na zmiany. (K16; finał 101%)
 24. Za nastrój nie odpowiadają tylko hormony. Głównie mózg, który właśnie się przebudowuje. (S3, cytat o 10/90; Lisek)
-25. Co powtarzasz, to w głowie zostaje. Czego nie używasz, mózg sprząta. (N1✖ ogólna neurobiologia; pasuje do smarowania maszyn)
 26. Nikt nie przyleje ci wiedzy do głowy. Ale możesz podkraść komuś zapał. (A-a◐; Lisek)
 27. Fajne rzeczy często odkrywa się poza lekcjami. Szukaj, co cię kręci. (A-b◐; zakładka Przyszłość)
 28. Ktoś rzucił fizykę w liceum i wrócił do niej jako naukowiec. Przedmiot może poczekać. (A-e◐; postać albo Lisek, bez nazwiska)
 29. Ze szkoły nie musisz wyjść z pasją. Wystarczy, że jej nie zgubisz. (A-d◐; finał 101%)
 
-Do sprawdzenia przed wdrożeniem: zdania 20, 21 i 26–29 opierają się na ◐, a 25 na ogólnej wiedzy spoza tej dwójki. Zdanie 28: „wrócił do niej jako naukowiec” to moje uproszczenie historii A-e – do sprawdzenia w A2 albo A5. Zdanie 4 zakłada, że wybór w finale da się zmienić – trzeba sprawdzić w `index.html`, zanim trafi do gry.
+Do sprawdzenia przed wdrożeniem: zdania 20, 21 i 26–29 opierają się na ◐, Zdanie 28: „wrócił do niej jako naukowiec” to moje uproszczenie historii A-e – do sprawdzenia w A2 albo A5. Zdanie 4 zakłada, że wybór w finale da się zmienić – trzeba sprawdzić w `index.html`, zanim trafi do gry.
 
 ## 5. Co dalej
 
