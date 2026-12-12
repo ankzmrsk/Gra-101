@@ -776,7 +776,7 @@ let sliders = null;
 function renderPrz(){
   if (!sliders) sliders = {pol:mastery('pol'), mat:mastery('mat'), ang:mastery('ang')};
   const sel = k => `<select data-grade="${k}">${Object.entries(GRADE_PTS).map(([v,l]) => `<option value="${v}" ${S.grades[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
-  let h = finalBox() + `<h2>Po co te procenty?</h2>
+  let h = (finalOpen() ? `<div id="finalWrap">${finalBox()}</div>` : '') + `<h2>Po co te procenty?</h2>
   <div class="hint">Po ósmej klasie wybierasz szkołę. Do szkoły dostajesz się za punkty – maksymalnie 200. Połowa to egzamin, połowa to świadectwo. Każda szkoła i każda klasa ma swój próg: ile punktów miała osoba, która dostała się jako ostatnia.</div>
   <div class="box"><h3 style="margin-top:0">Kalkulator punktów</h3>
    <div class="hint">Suwaki startują od twojego opanowania w grze. Przesuń je i zobacz, co się zmienia.</div>
@@ -785,6 +785,7 @@ function renderPrz(){
    <div class="grid2"><label>Polski ${sel('pol')}</label><label>Matematyka ${sel('mat')}</label><label>Przedmiot 1 ${sel('p1')}</label><label>Przedmiot 2 ${sel('p2')}</label></div>
    <label><input type="checkbox" data-chk="wyr" ${S.grades.wyr?'checked':''}> świadectwo z czerwonym paskiem (+7)</label>
    <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat (+3)</label>
+   <label style="margin-top:8px">Twój cel – próg wybranej szkoły: <input type="number" id="calcCel" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:90px" value="${S.final && typeof S.final.prog === 'number' ? S.final.prog : ''}"> pkt</label>
    <div class="pts" id="pts"></div><div class="hint" id="ptsD"></div>
    <div class="hint">Jak to się liczy: wynik z polskiego i matematyki × 0,35, z angielskiego × 0,3. Za konkursy można dostać jeszcze do 18 punktów – tu ich nie liczymy. „Przedmiot 1 i 2” wybiera szkoła, do której idziesz.</div>
   </div>
@@ -799,7 +800,7 @@ function renderPrz(){
 function finalBox(){
   if (!finalOpen()) return '';
   const f = S.final || {};
-  const step = (n, done, title, body) => `<div style="margin:10px 0;${done ? 'opacity:.6' : ''}"><b style="font-weight:normal;font-size:20px">${done ? '✓' : n + '.'} ${title}</b><div class="hint">${body}</div></div>`;
+  const step = (n, done, title, body) => `<div style="margin:10px 0;${done ? 'opacity:.6' : ''}"><b style="font-weight:normal;font-size:20px">${done ? '✓' : n + '.'} ${title}</b><div style="font-size:16px;margin:2px 0 8px;color:#555">${body}</div></div>`;
   const drogi = [['lo','Liceum'],['tech','Technikum'],['bran','Branżówka'],['nie','Jeszcze nie wiem']];
   let h = `<div class="box" style="background:#fff7d1"><h2 style="margin-top:0">Ostatnia misja: 101%</h2>`;
   if (finalDone()){
@@ -865,8 +866,16 @@ $('panel').addEventListener('input', e => {
   if (t.dataset.sl){ sliders[t.dataset.sl] = +t.value; document.querySelector(`[data-sv="${t.dataset.sl}"]`).textContent = t.value; calcPts(); }
   if (t.dataset.grade){ S.grades[t.dataset.grade] = t.value; calcPts(); }
   if (t.dataset.chk){ S.grades[t.dataset.chk] = t.checked; calcPts(); }
+  if (t.id === 'calcCel'){   // cel z kalkulatora = krok 2 finału (ten sam S.final.prog)
+    const n = Math.round(+t.value);
+    S.final = Object.assign({}, S.final, {prog: n >= 20 && n <= 200 ? n : false});
+    save(); calcPts();
+  }
 });
 
+$('panel').addEventListener('change', e => {
+  if (e.target.id === 'calcCel' && $('finalWrap')){ $('finalWrap').innerHTML = finalBox(); updateHeader(); }
+});
 /* --- panel: Lisek --- */
 function renderLis(){
   let h = `<h2>Twoje zwierzątko</h2><div class="hint" style="margin-top:0">Lisek prowadzi grę. Ty możesz być, kim chcesz.</div>
