@@ -30,6 +30,8 @@ Każdy nowy tekst w grze (wiadomości Liska, kwestie postaci, opisy) sprawdzamy 
 - Unikamy: etykiet („słaby z…”), straszenia konsekwencjami, trybu rozkazującego w radach (rada to materiał do własnego planu), oczekiwania stałości („wybierz raz a dobrze”), utożsamiania punktów z wartością człowieka (punkty = przepustka do konkretnej szkoły, nic więcej), porównań z innymi graczami, tłumaczenia wszystkiego „hormonami”.
 - Mechaniki, które research wspiera i których nie ruszamy: zła odpowiedź nic nie kosztuje, przerwa co 45 min (byle tekst nie brzmiał jak polecenie), brak kar, opcja „nie wiem” i „zmień” w finale.
 - Nazwisk badaczy w grze nie używamy i nigdzie nie sugerujemy, że popierają grę (Kaczmarzyk ◐ jest raczej za zniesieniem egzaminów zewnętrznych). Z Dragana bierzemy tylko „motor jest w tobie / pasja może przyjść później”, NIGDY jego krytykę nauczycieli (sprzeczne z zasadą o nauczycielach).
+- Metafory badaczy („remont generalny” mózgu itp.) zostają w dokumencie. Do gry trafia ich sens prostymi słowami, zrozumiały dla kogoś, kto nigdy nie słyszał Kaczmarzyka (uwaga autorki). Konkret zamiast obrazka: co się dzieje, w jakim wieku, jaki to ma skutek widoczny dla dziecka.
+- Nie do tekstów w grze, choć prawdziwe albo dyskusyjne: „sukces to głównie szczęście”, „odpuszczający są zdrowsi”, „wybitni poradzą sobie wszędzie” – u 14-latka brzmią jak „nie warto się starać”.
 - Do gry trafiają zdania oparte na tezach ✔; ◐ dopiero po sprawdzeniu źródła. Propozycje zdań: sekcja 4 dokumentu – wdrożenie po decyzji autorki.
 
 ## Mapa gry
