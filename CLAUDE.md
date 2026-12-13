@@ -77,8 +77,9 @@ Prosta grafika 2D, czarna, lekko krzywa kreska (filtr SVG `#wob`), skojarzenia z
 - Konto: kod grupy NIEOBOWIĄZKOWY (bez kodu → grupa `OTWARTA`; limit ogólny 120 nowych kont/h i 1000/dobę, bez IP; filtr wulgaryzmów `_bad_login` (odpowiada „zajęty”, nie zdradza listy) – `003_otwarta_rejestracja.sql`; link `…/Gra-101/?kod=LIS-4827` wpisuje kod sam) + login + hasło (min. 6 znaków, bcrypt). Formularze z `autocomplete`, żeby przeglądarka zapamiętała hasło. 10 złych haseł = 5 min przerwy. Reset hasła robi dorosły w SQL (`supabase/admin.sql`).
 - Synchronizacja co 30 s i przy wyjściu z gry. Wygrywa zapis z większym `allTime` – postęp nigdy się nie cofa.
 - Uwagi „co nie gra?” i zgłoszenia błędnych zadań trafiają do tabeli `feedback` (gdy brak sieci – czekają w telefonie).
+- `uwagi.html` (nielinkowana, noindex): autorka czyta uwagi z telefonu. Hasło dorosłego tylko jako hash bcrypt w `admin_key` (ustawia je sama w SQL Editorze: `select public.set_admin_key('…')` – nigdy w czacie), RPC `admin_feedback` (5 złych prób = 15 min blokady, bez werdyktów sprawdzarki). Autorka rzadko używa komputera – narzędzia dla niej mają działać na telefonie.
 - `regulamin.html` – regulamin (wymogi usługi elektronicznej: opis, wymagania techniczne, zakaz treści bezprawnych, reklamacje 14 dni). Link w formularzu konta i w stopce zakładki Lisek. Zmiana regulaminu = nowa data + informacja od Liska.
-- SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`, potem `supabase/003_otwarta_rejestracja.sql`, potem `supabase/004_proof_of_work.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.
+- SQL: `supabase/schema.sql`, potem `supabase/002_login_haslo.sql`, potem `supabase/003_otwarta_rejestracja.sql`, potem `supabase/004_proof_of_work.sql`, potem `supabase/005_uwagi_z_telefonu.sql`. Każda zmiana w bazie to nowy plik z kolejnym numerem, możliwy do uruchomienia wielokrotnie. Autorka wkleja go w Supabase → SQL Editor.
 
 ## Testowanie
 

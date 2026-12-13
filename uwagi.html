@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>101% – uwagi od dzieci</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+
+body{font:18px 'Patrick Hand',sans-serif;margin:0;padding:14px;background:#fdf6e3;color:#1a1a1a}
+h1{font-size:26px;margin:4px 0 12px}
+input,button{font:inherit;padding:10px 12px;border:3px solid #1a1a1a;border-radius:10px}
+button{background:#fff;box-shadow:3px 3px 0 #1a1a1a}
+.it{background:#fff;border:3px solid #1a1a1a;border-radius:10px;padding:10px 12px;margin:10px 0}
+.it.new{background:#fff7d1}
+.m{font-size:15px;opacity:.7}
+.tag{display:inline-block;font-size:14px;border:2px solid #1a1a1a;border-radius:8px;padding:0 6px;margin-left:6px;background:#ffd5d5}
+.tabs button{margin:0 6px 6px 0;padding:6px 10px}.tabs button.on{background:#ffd23f}
+.err{color:#d6362f;margin:8px 0}
+</style></head>
+<body>
+<h1>Uwagi od dzieci</h1>
+<form id="f" autocomplete="on">
+  <input type="text" name="username" value="101-uwagi" autocomplete="username" hidden>
+  <input type="password" id="k" autocomplete="current-password" placeholder="hasło" style="width:60%">
+  <button>Pokaż</button>
+  <div class="err" id="e"></div>
+</form>
+<div id="out"></div>
+<script>
+const SB_URL = 'https://tfzuljxjyicfypmbjbel.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmenVsanhqeWljZnlwbWJqYmVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NTI4MDIsImV4cCI6MjExMjQyODgwMn0.5d3tcefY5V-epuhX61zeJdebklto3a5YvWfG6cqdfQM';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let items = [], filtr = 'all';
+const SEEN = 'uwagi101_seen';
+async function load(key){
+  const r = await fetch(SB_URL + '/rest/v1/rpc/admin_feedback', {method:'POST',
+    headers:{'apikey':SB_KEY, 'Authorization':'Bearer ' + SB_KEY, 'Content-Type':'application/json'},
+    body:JSON.stringify({p_key:key})});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function render(){
+  const seen = +localStorage.getItem(SEEN) || 0;
+  const list = items.filter(i => filtr === 'all' || (filtr === 'zad' ? i.meta && i.meta.q : !(i.meta && i.meta.q)));
+  const nNew = items.filter(i => new Date(i.at) > seen).length;
+  document.getElementById('out').innerHTML =
+    `<div class="tabs"><button data-f="all" class="${filtr==='all'?'on':''}">Wszystko (${items.length})</button><button data-f="uw" class="${filtr==='uw'?'on':''}">Uwagi</button><button data-f="zad" class="${filtr==='zad'?'on':''}">Błędy w zadaniach</button></div>
+    <div class="m">Nowych od ostatniego razu: ${nNew}</div>` +
+    list.map(i => `<div class="it${new Date(i.at) > seen ? ' new' : ''}"><div class="m">${new Date(i.at).toLocaleString('pl-PL', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} · ${esc(i.nick || 'bez konta')}${i.meta && i.meta.q ? '<span class="tag">zadanie ' + esc(i.meta.q) + '</span>' : ''}</div>${esc(i.text)}</div>`).join('') +
+    (list.length ? '' : '<p>Pusto.</p>');
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtr = b.dataset.f; render(); });
+}
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const err = document.getElementById('e'); err.textContent = 'Wczytuję…';
+  try {
+    const r = await load(document.getElementById('k').value);
+    if (!r.ok){ err.textContent = {auth:'Złe hasło.', locked:'Za dużo prób. Spróbuj za ' + Math.ceil((r.wait||900)/60) + ' min.', nokey:'Hasło nie jest jeszcze ustawione w Supabase.'}[r.err] || r.err; return; }
+    err.textContent = ''; items = r.items || []; render();
+    localStorage.setItem(SEEN, Date.now());
+  } catch(x){ err.textContent = 'Nie mogę połączyć się z serwerem.'; }
+};
+</script>
+</body></html>
