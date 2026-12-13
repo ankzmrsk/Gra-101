@@ -36,6 +36,8 @@ header{padding:8px 12px 6px;display:flex;align-items:center;gap:10px;border-bott
 .wiedza .s{font-size:16px;opacity:.75}
 .exam{text-align:center;border:3px solid var(--ink);border-radius:var(--hand);padding:2px 10px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:15px;line-height:1.05}
 .exam b{display:block;font-size:24px;color:var(--red);font-weight:normal}
+.exam b.six7{animation:six7 1.2s ease-in-out infinite}
+@keyframes six7{0%,100%{transform:translateY(0)}25%{transform:translateY(-3px) rotate(-4deg)}75%{transform:translateY(3px) rotate(4deg)}}
 
 /* scena */
 #stage{position:relative;height:30vh;min-height:200px;overflow:hidden;border-bottom:3px solid var(--ink);user-select:none;-webkit-user-select:none}
@@ -269,7 +271,8 @@ const PEOPLE = [
   'Nie umiesz matmy? Często to stara łatka z młodszych klas. Teraz mózg zwykle jest gotowy.',
   'Pustka w głowie na egzaminie? Wiedza nie znikła, stres ją na chwilę zasłonił.',
   'Emocje w tym wieku są naprawdę silniejsze niż u dorosłych. To biologia, nie przesada.',
-  'Mózg dojrzewa mniej więcej do 21.–25. roku życia. Masz czas na zmiany.']},
+  'Mózg dojrzewa mniej więcej do 21.–25. roku życia. Masz czas na zmiany.',
+  'Brainrot to nie diagnoza. Mózg po prostu lubi nowe bodźce.']},
  {id:'kurator', name:'Pani Kurator Elżbieta Progowska', role:'od szkół w województwie', desc:'Liczy punkty szybciej niż kalkulator.', min:60, hair:'#5a2d0c', power:'maszyny ×1,5', lines:[
   'Do szkoły średniej liczy się do 200 punktów. Połowa egzamin, połowa świadectwo.',
   'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
@@ -391,6 +394,8 @@ const MSGS = [
   text:"Licznik stanął na 100%. Dalej się nie da – tak mówi system. Ale 101. procent nie stoi w żadnym arkuszu. Jest w zakładce Przyszłość. Chodź."},
  {id:'final101', from:'Lisek', c:() => finalDone(),
   text:"101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel. Mało kto dochodzi aż tutaj. Serio."},
+ {id:'d67', from:'Lisek', c:() => Math.ceil((EXAM_DATE - Date.now()) / 864e5) === 67,
+  text:"Do egzaminu zostało sześćdziesiąt siedem dni. Nic nie mówię."},
  {id:'final1', from:'Lisek', c:() => S.gens.kosmos >= 1 && ownedCount() < CARDS.length,
   text:"Zanim dojdziesz do 100%: w zakładce Przyszłość czeka ostatnia misja. Ta, której nie ma w żadnym arkuszu."},
 ];
@@ -1111,7 +1116,7 @@ $('golden').addEventListener('click', e => {
       const dur = hired('synapsa') ? 134 : 67;
       S.buffUntil = Math.max(Date.now(), S.buffUntil) + dur * 1000;
       save();
-      return {msg:`Przeciek zadziałał: ×7 przez ${dur} sekund!`};
+      return {msg:`Przeciek zadziałał: ×7 przez ${dur} sekund!` + (S.goldHit === 1 || S.goldHit % 10 === 0 ? ' +1000 aury.' : '')};
     }
     return {next:'Następnym razem'};
   }});
@@ -1262,7 +1267,7 @@ function updateHeader(){
   $('wN').textContent = fmt(S.wiedza);
   $('wS').textContent = fmt(cps());
   const d = Math.max(0, Math.ceil((EXAM_DATE - Date.now()) / 864e5));
-  $('days').textContent = d;
+  $('days').textContent = d; $('days').classList.toggle('six7', d === 67);   // smaczek „six seven”
   const m = masteryAll();
   const m101 = finalDone() ? 101 : m;
   $('mP').textContent = m101 + '%'; $('mF').style.width = Math.min(100, m101) + '%';
@@ -1429,10 +1434,10 @@ setInterval(() => syncUp(), 30000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') syncUp(true); });
 
 /* --- logowanie: login + hasło (przeglądarka może je zapamiętać) --- */
-const ADJ = ['Kosmiczny','Sprytny','Rudy','Cichy','Szybki','Nocny','Bystry','Złoty','Zielony','Tajny','Wesoły','Dziki','Turbo','Błyskawiczny','Kratkowy','Mądry'];
+const ADJ = ['Sigma','Aura','Kosmiczny','Sprytny','Rudy','Cichy','Szybki','Nocny','Bystry','Złoty','Zielony','Tajny','Wesoły','Dziki','Turbo','Błyskawiczny','Kratkowy','Mądry'];
 const ANI = ['Jeż','Lis','Borsuk','Puchacz','Wilk','Delfin','Pingwin','Smok','Robot','Kot','Żółw','Szop','Kameleon','Bóbr','Rekin','Tygrys'];
 const rnd = a => a[Math.random() * a.length | 0];
-const randomLogin = () => rnd(ADJ) + rnd(ANI) + (10 + Math.random() * 90 | 0);
+const randomLogin = () => rnd(ADJ) + rnd(ANI) + (Math.random() < 0.1 ? 67 : 10 + Math.random() * 90 | 0);
 const showPass = `<label style="font-size:16px"><input type="checkbox" id="showp"> pokaż hasło</label>`;
 function bindShow(){ const c = $('showp'); if (c) c.onchange = () => $('sheet').querySelectorAll('input[name=password]').forEach(i => i.type = c.checked ? 'text' : 'password'); }
 async function finishLogin(r, isNew){
