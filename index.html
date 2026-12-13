@@ -356,7 +356,7 @@ const MSGS = [
  {id:'card1',  from:'Lisek', c:() => ownedCount() >= 1,
   text:"Widzisz? Jedno pojęcie, trzy zdania, jedno pytanie. Cały egzamin to kilkaset takich kawałków. To nie jest jedna wielka góra. To schody."},
  {id:'gold1',  from:'Lisek', c:() => S.goldSeen >= 1,
-  text:"Te latające kartki to strzępki przecieku. Złap, odpowiedz – i przez 77 sekund wszystko pracuje siedem razy szybciej. Nie wiesz? Nic się nie dzieje. Przyleci następna."},
+  text:"Te latające kartki to strzępki przecieku. Złap, odpowiedz – i przez 67 sekund wszystko pracuje siedem razy szybciej. Nie wiesz? Nic się nie dzieje. Przyleci następna."},
  {id:'probne', from:'Lisek', c:() => ownedCount() >= 10,
   text:"Każde pytanie tutaj to mały próbny egzamin. Badania mówią, że takie małe próby zmniejszają stres przed prawdziwym. Serio."},
  {id:'kolega', from:'Lisek', c:() => S.gens.kolega >= 1,
@@ -1108,7 +1108,7 @@ $('golden').addEventListener('click', e => {
   ask(q, {title:'Złoty arkusz', onResult: ok => {
     if (ok){
       S.goldHit++;
-      const dur = hired('synapsa') ? 154 : 77;
+      const dur = hired('synapsa') ? 134 : 67;
       S.buffUntil = Math.max(Date.now(), S.buffUntil) + dur * 1000;
       save();
       return {msg:`Przeciek zadziałał: ×7 przez ${dur} sekund!`};
