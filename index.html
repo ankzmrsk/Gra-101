@@ -214,7 +214,7 @@ const GENS = [
   {id:'siec',    name:'Grupa klasowa na mesie', desc:'Ktoś zawsze wie, co było zadane.',        base:2e7,    rate:7800,  scene:'Miasto'},
   {id:'kurator', name:'Segregator z wynikami', desc:'Z kuratorium. Ile punktów trzeba było w zeszłym roku do której szkoły.', base:3.3e8, rate:44000, scene:'Kuratorium'},
   {id:'cke',     name:'Archiwum arkuszy CKE', desc:'Arkusze z poprzednich lat. I lista, za co dokładnie są punkty.', base:4.5e9, rate:3e5, scene:'Centrala CKE'},
-  {id:'polska',  name:'Dron z mapą wyników', desc:'Leci nad całą Polską. Wyniki egzaminu są jawne – widać je z góry.', base:6e10, rate:2e6, scene:'Polska z lotu ptaka'},
+  {id:'polska',  name:'Dron z mapą wyników', desc:'Leci nad całą Polską. Średnie wyniki szkół są jawne – widać je z góry. Twojego nikt nie publikuje.', base:6e10, rate:2e6, scene:'Polska z lotu ptaka'},
   {id:'strato',  name:'Balon stratosferyczny', desc:'Z góry widać szkoły w innych miastach.', base:8e11, rate:1.3e7, scene:'Stratosfera'},
   {id:'orbita',  name:'Stacja orbitalna',desc:'Wiedza w stanie nieważkości.',         base:1.1e13, rate:9e7, scene:'Orbita'},
   {id:'kosmos',  name:'Rakieta z zeszytami', desc:'Zabiera na orbitę wszystko, czego się nauczysz.', base:1.5e14, rate:6e8, scene:'Kosmiczna fabryka'},
@@ -253,9 +253,9 @@ const PEOPLE = [
  {id:'komisja', name:'Pan Marian Cichoń', role:'z komisji w sali egzaminacyjnej', desc:'W maju chodzi w miękkich butach, żeby nie skrzypiały.', min:15, hair:'#555', power:'złote arkusze częściej', lines:[
   'Telefon zostaje za drzwiami. Smartwatch też. Inaczej ten przedmiot piszesz jeszcze raz, w czerwcu.',
   'Jestem z innej szkoły. I nie uczę przedmiotu, który dziś piszesz.',
-  'Woda może być. Bez etykiety, żeby nikt nie podejrzewał ściągi na butelce.',
+  'Woda może być. Butelka stoi na podłodze, przy nodze stolika.',
   'Zanim otworzysz arkusz: trzy powolne oddechy. Wydech dłuższy niż wdech.',
-  'Siedzisz sam przy stoliku. Na blacie tylko arkusz i dozwolone przybory.',
+  'Każdy siedzi przy osobnym stoliku. Na blacie tylko arkusz i dozwolone przybory.',
   'Nie wolno mi nic tłumaczyć w zadaniach. Nawet znacząco mrugać.',
   'Wyjść z sali można tylko za zgodą komisji. I nie do kolegi.',
   'Polski 150 minut, matma 125, angielski 110. Pilnuję zegara za ciebie.',
@@ -289,7 +289,7 @@ const PEOPLE = [
  {id:'doradczyni', name:'Pani Izabela Kompas', role:'doradczyni zawodowa', desc:'Na biurku kompas. Mówi, że to nie żart.', min:80, hair:'#7a4fa0', power:'wszystko +20%', lines:[
   'Liceum: 4 lata i matura. Technikum: 5 lat, matura i zawód.',
   'Branżówka I stopnia: 3 lata i zawód. Potem możesz iść dalej.',
-  'Doradztwo zawodowe masz co najmniej 10 godzin w roku. Bez ocen.',
+  'W 7. i 8. klasie masz zajęcia z doradztwa zawodowego. Tam pytasz o wszystko.',
   'Sprawdź zeszłoroczne progi w swoim mieście. To liczby, nie wyroki.',
   'Rada jest po to, żeby złożyć z niej własny plan. Nie musisz jej kopiować.']},
  {id:'egzaminator', name:'Pan Tadeusz Akapitowski', role:'egzaminator, sprawdza wypracowania', desc:'Tadeusz, ale nie Pan Tadeusz. Kocha akapity.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
@@ -305,7 +305,7 @@ const PEOPLE = [
   'Gra komputerowa to nie lektura. Wiem, szkoda.',
   'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
  {id:'nawias', name:'Pani Lucyna Nawias', role:'egzaminatorka z matematyki', desc:'Zawsze domyka nawiasy. Też w rozmowie (serio).', min:125, hair:'#3a7bd5', power:'maszyny +2% za każde pojęcie z matmy', lines:[
-  'Za dobry początek rozwiązania już jest punkt (serio).',
+  'Za istotny postęp w zadaniu już jest punkt (serio).',
   'Inna metoda niż w kluczu? Jeśli poprawna, masz pełne punkty.',
   'Zapisuj obliczenia. Punkty są za postęp, nie tylko za wynik.',
   'Matma trwa 125 minut. Kalkulatora nie ma (niestety), więc ćwicz liczenie.']},
@@ -387,7 +387,7 @@ const MSGS = [
  {id:'cke', from:'Lisek', c:() => S.gens.cke >= 1,
   text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Puste miejsce na rozwiązanie zawsze daje zero punktów."},
  {id:'polska', from:'Lisek', c:() => S.gens.polska >= 1,
-  text:"Z lotu ptaka widać coś ważnego: na egzaminie punkty nie są rozdzielane między uczniów. Każdy dostaje tyle, ile zadań zrobi dobrze. Jeśli wszyscy napiszą świetnie, wszyscy dostaną dużo punktów. Inni ósmoklasiści to nie konkurencja – ścigasz się tylko z arkuszem."},
+  text:"Z lotu ptaka widać coś ważnego: na egzaminie punkty nie są rozdzielane między uczniów. Każdy dostaje tyle, ile zadań zrobi dobrze. Jeśli wszyscy napiszą świetnie, wszyscy dostaną dużo punktów. Inni ósmoklasiści nie zabierają ci punktów z arkusza – ścigasz się tylko z nim."},
  {id:'strato', from:'Lisek', c:() => S.gens.strato >= 1,
   text:"Ze stratosfery widać szkoły w innych miastach. Czasem ta, która uczy tego, co cię naprawdę kręci, jest godzinę autobusem dalej. Albo ma internat. Nie musisz jej wybrać. Warto tylko wiedzieć, że istnieje."},
  {id:'kosmos', from:'Lisek', c:() => S.gens.kosmos >= 1,
