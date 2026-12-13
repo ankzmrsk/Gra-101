@@ -261,6 +261,15 @@ const PEOPLE = [
   'Czytaj polecenie do końca. Czasem pytają, co NIE jest prawdą.',
   'W matmie zadania zamknięte to mniej więcej połowa punktów. Połowa!',
   'W matmie i angielskim zamknięte to punkt albo zero. Bez punktu za „prawie”.']},
+ {id:'synapsa', name:'Pan Witold Synapsa', role:'biolog od mózgu', desc:'Nosi w plecaku gumowy mózg. Mówi na niego Zenek.', min:45, hair:'#6b8e23', power:'złote arkusze działają 2× dłużej', lines:[
+  'Między 12. a 17. rokiem mózg mocno się przebudowuje. Stąd chaos w głowie i planach.',
+  'Wczoraj chcesz, dziś już nie i nie wiesz czemu? W tym wieku to normalne.',
+  'Zła odpowiedź nic tu nie kosztuje. Mózg uczy się właśnie na próbach.',
+  'Gorszy rok w 7. klasie zdarza się wielu osobom. To etap, nie wyrok.',
+  'Nie umiesz matmy? Często to stara łatka z młodszych klas. Teraz mózg zwykle jest gotowy.',
+  'Pustka w głowie na egzaminie? Wiedza nie znikła, stres ją na chwilę zasłonił.',
+  'Emocje w tym wieku są naprawdę silniejsze niż u dorosłych. To biologia, nie przesada.',
+  'Mózg dojrzewa mniej więcej do 21.–25. roku życia. Masz czas na zmiany.']},
  {id:'kurator', name:'Pani Kurator Elżbieta Progowska', role:'od szkół w województwie', desc:'Liczy punkty szybciej niż kalkulator.', min:60, hair:'#5a2d0c', power:'maszyny ×1,5', lines:[
   'Do szkoły średniej liczy się do 200 punktów. Połowa egzamin, połowa świadectwo.',
   'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
@@ -274,7 +283,8 @@ const PEOPLE = [
   'Liceum: 4 lata i matura. Technikum: 5 lat, matura i zawód.',
   'Branżówka I stopnia: 3 lata i zawód. Potem możesz iść dalej.',
   'Doradztwo zawodowe masz co najmniej 10 godzin w roku. Bez ocen.',
-  'Sprawdź zeszłoroczne progi w swoim mieście. To liczby, nie wyroki.']},
+  'Sprawdź zeszłoroczne progi w swoim mieście. To liczby, nie wyroki.',
+  'Rada jest po to, żeby złożyć z niej własny plan. Nie musisz jej kopiować.']},
  {id:'egzaminator', name:'Pan Tadeusz Akapitowski', role:'egzaminator, sprawdza wypracowania', desc:'Tadeusz, ale nie Pan Tadeusz. Kocha akapity.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
   'Za wypracowanie daję do 20 punktów. To prawie połowa całego polskiego.',
   'Temat mówi, o jakiej lekturze pisać. Bez niej – zero za całość.',
@@ -778,6 +788,7 @@ function renderPrz(){
   const sel = k => `<select data-grade="${k}">${Object.entries(GRADE_PTS).map(([v,l]) => `<option value="${v}" ${S.grades[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
   let h = (finalOpen() ? `<div id="finalWrap">${finalBox()}</div>` : '') + `<h2>Po co te procenty?</h2>
   <div class="hint">Po ósmej klasie wybierasz szkołę. Do szkoły dostajesz się za punkty – maksymalnie 200. Połowa to egzamin, połowa to świadectwo. Każda szkoła i każda klasa ma swój próg: ile punktów miała osoba, która dostała się jako ostatnia.</div>
+  <div class="hint">Mózg lepiej pamięta to, o czym wie, do czego się przyda. Stąd ta zakładka.</div>
   <div class="box"><h3 style="margin-top:0">Kalkulator punktów</h3>
    <div class="hint">Suwaki startują od twojego opanowania w grze. Przesuń je i zobacz, co się zmienia.</div>
    ${['pol','mat','ang'].map(k => `<label>${SUBJ[k] === 'Matma' ? 'Matematyka' : SUBJ[k]} na egzaminie: <span data-sv="${k}">${sliders[k]}</span>%<input type="range" min="0" max="100" value="${sliders[k]}" data-sl="${k}"></label>`).join('')}
@@ -787,6 +798,7 @@ function renderPrz(){
    <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat (+3)</label>
    <label style="margin-top:8px">Twój cel – próg wybranej szkoły: <input type="number" id="calcCel" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:90px" value="${S.final && typeof S.final.prog === 'number' ? S.final.prog : ''}"> pkt</label>
    <div class="pts" id="pts"></div><div class="hint" id="ptsD"></div>
+   <div class="hint">Punkty to przepustka do konkretnej szkoły. Nie mówią nic o twojej wartości.</div>
    <div class="hint">Jak to się liczy: wynik z polskiego i matematyki × 0,35, z angielskiego × 0,3. Za konkursy można dostać jeszcze do 18 punktów – tu ich nie liczymy. „Przedmiot 1 i 2” wybiera szkoła, do której idziesz.</div>
   </div>
   <h2>Trzy drogi</h2>
@@ -806,7 +818,7 @@ function finalBox(){
   if (finalDone()){
     const dr = (drogi.find(d => d[0] === f.droga) || [])[1];
     const plan = [dr, typeof f.prog === 'number' ? `cel: ${f.prog} pkt` : '', typeof f.dzien === 'string' ? 'dzień otwarty: ' + new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'}) : ''].filter(Boolean).join(' · ');
-    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel.</div>
+    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel. Mózg dojrzewa mniej więcej do 21.–25. roku życia – masz czas na zmiany.</div>
       <button class="report" data-final="reset">zmień plan</button></div>`;
   }
   h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki.</div>`;
@@ -815,7 +827,7 @@ function finalBox(){
   h += step(2, f.prog, 'Znajdź jedną szkołę i jej próg', f.prog ? (typeof f.prog === 'number' ? `Twój cel: ${f.prog} pkt. Kalkulator niżej pokazuje, ile ci brakuje.` : 'Sprawdzone.') + ' <button class="report" data-final="prog:">zmień</button>' :
     `Jedna szkoła, która ci pasuje. Wpisz w wyszukiwarkę „progi punktowe” i nazwę miasta. Znajdź, ile punktów miała ostatnia osoba przyjęta w zeszłym roku, i wpisz to tutaj:
     <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="number" id="fProg" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:110px"> pkt <button class="btn sec" data-final="progIn">Zapisz</button></div><div class="err" id="fProgErr"></div>`);
-  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? (typeof f.dzien === 'string' ? `Dzień otwarty: ${new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'})}. Pójdź, popatrz, zapytaj uczniów, a nie tylko nauczycieli.` + KAL_BTN : 'Masz datę.') + ' <button class="report" data-final="dzien:">zmień</button>' :
+  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? (typeof f.dzien === 'string' ? `Dzień otwarty: ${new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'})}. Pójdź i popatrz, czy ludzie tam ze sobą gadają. To mówi najwięcej.` + KAL_BTN : 'Masz datę.') + ' <button class="report" data-final="dzien:">zmień</button>' :
     `Szkoły robią dni otwarte, zwykle od marca do maja. Znajdź datę na stronie tej szkoły i wpisz ją tutaj.
     <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="date" id="fDzien" min="${new Date().toISOString().slice(0,10)}" max="2027-08-31"> <button class="btn sec" data-final="dzienIn">Zapisz</button></div><div class="err" id="fDzienErr"></div>`);
   return h + `</div>`;
@@ -1096,9 +1108,10 @@ $('golden').addEventListener('click', e => {
   ask(q, {title:'Złoty arkusz', onResult: ok => {
     if (ok){
       S.goldHit++;
-      S.buffUntil = Math.max(Date.now(), S.buffUntil) + 77000;
+      const dur = hired('synapsa') ? 154 : 77;
+      S.buffUntil = Math.max(Date.now(), S.buffUntil) + dur * 1000;
       save();
-      return {msg:'Przeciek zadziałał: ×7 przez 77 sekund!'};
+      return {msg:`Przeciek zadziałał: ×7 przez ${dur} sekund!`};
     }
     return {next:'Następnym razem'};
   }});
@@ -1289,7 +1302,7 @@ setInterval(() => {
   }
   if (Date.now() - sessionStart > BREAK_MS * (breaks + 1)){
     breaks++;
-    toast('Siedzisz tu już ' + (BREAK_MS / 60000 * breaks) + ' minut. Maszyny pracują też wtedy, gdy cię nie ma – serio. Przerwa, woda, rozciągnij się.');
+    toast('Siedzisz tu już ' + (BREAK_MS / 60000 * breaks) + ' minut. Przerwa to nie lenistwo: mózg w twoim wieku dużo przebudowuje i potrzebuje odpoczynku. Maszyny pracują też bez ciebie.');
   }
 }, 1000);
 setInterval(save, 5000);
