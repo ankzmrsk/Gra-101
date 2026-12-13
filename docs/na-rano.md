@@ -10,6 +10,8 @@ Sprawdziłem w samym rozporządzeniu (Dz.U. 2025 poz. 464, przeczytane z serwera
 
 ## A. Błędy faktów – proponuję poprawić wszystkie
 
+Wszystkie osiem poprawek czeka gotowe na gałęzi `poprawki-faktow` (sprawdzone, bez błędów). Wystarczy „A tak”, a scalę je do gry. Przy okazji poprawiłem tam też jedno zadanie z arkusza 2023 w sprawdzarce, które uczyło starej pisowni „nie najlepiej”.
+
 1. Pojęcie „„Nie” z przymiotnikami”: od 2026 piszemy razem także „nielepszy”, „nienajgorszy”. Gra uczy starej zasady. (CKE do 2030 uznaje obie formy, więc nikt na tym punktu nie straci.)
 2. Pan Cichoń: „Woda bez etykiety” – tego nie ma w przepisach. Zamiast: „Woda może być. Butelka stoi na podłodze, przy nodze stolika.”
 3. Pan Cichoń: „Siedzisz sam przy stoliku” – forma męska. Zamiast: „Każdy siedzi przy osobnym stoliku.”
