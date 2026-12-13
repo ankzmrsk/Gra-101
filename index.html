@@ -1504,9 +1504,7 @@ function registerForm(err, keep){
     try {
       await new Promise(res => setTimeout(res, 30));   // niech „Zakładam…” zdąży się pokazać
       const args = {p_group:k.g, p_login:k.u, p_pass:$('rp').value, p_save:payload()};
-      let r;
-      try { r = await rpc('register', Object.assign({p_pow:powFor(k.u)}, args)); }
-      catch(err){ if (String(err.message).includes('404')) r = await rpc('register', args); else throw err; }  // baza bez 004 – stara wersja register
+      const r = await rpc('register', Object.assign({p_pow:powFor(k.u)}, args));
       if (!r.ok){
         const msg = {group: k.g ? 'Nie ma takiej grupy. Sprawdź kod albo zostaw to pole puste.' : 'Zakładanie konta bez kodu jeszcze nie działa. Na razie grasz bez konta – postęp zostaje w telefonie.',
                      busy:'Dużo osób zakłada teraz konta. Spróbuj za godzinę – do tego czasu grasz bez konta, nic nie przepada.',
