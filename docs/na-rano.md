@@ -20,6 +20,7 @@ Wszystkie osiem poprawek czeka gotowe na gałęzi `poprawki-faktow` (sprawdzone,
 6. Lisek: „Inni ósmoklasiści to nie konkurencja” – w rekrutacji jednak są. Zamiast: „Inni ósmoklasiści nie zabierają ci punktów z arkusza.”
 7. Pani Kompas: „Doradztwo… Bez ocen” – nie znalazłem źródła. Zamiast: „W 7. i 8. klasie masz zajęcia z doradztwa zawodowego. Tam pytasz o wszystko.”
 8. Zadanie z ułamkami: „0,67” → „ok. 0,67” (2/3 to nie dokładnie 0,67).
+8a. Wolontariat (twoja poprawka przez czat faktów): w kalkulatorze i u Pani Progowskiej „wolontariat wpisany na świadectwo (+3)” – tylko taki się liczy. Też na gałęzi.
 
 ## B. Ton – do twojej decyzji
 
