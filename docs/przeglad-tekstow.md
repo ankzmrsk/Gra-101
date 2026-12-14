@@ -10,7 +10,8 @@ Oznaczenia: ✔ sprawdzone w źródle, ◐ do sprawdzenia, bez znaczka – spraw
 
 - Wdrożone: finał („masz swój plan” + motto, bez „Mało kto dochodzi”), doradztwo u Pani Ministry, „Zapytaj kogoś starszego…”, „Łatwiej się uczyć, gdy wiesz, po co. Tu widać, po co.”, hasło (nowe konto na tym samym telefonie przejmuje postęp; podpowiedź przy zakładaniu konta).
 - Odrzucone: zamiana trybu rozkazującego na bezosobowy (pkt 7, 8 i 9 w części opartej na tym argumencie), skracanie powtórzeń „Egzamin to drzwi, nie cel” (to motto), nowa kwestia o centylu (bardziej porównująca niż oryginał – oryginał zostaje).
-- Do ustalenia: pkt 10 (180 słów).
+- Wdrożone też: pkt 1 (pisownia „nie” po reformie), pkt 3 (stolik), pkt 5 (dron).
+- Do sprawdzenia: pkt 10 (180 słów) – przekazane czatowi „sprawdzenie faktów 2027 (CKE)”.
 
 ## 10 najważniejszych
 
