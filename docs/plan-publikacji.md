@@ -99,6 +99,7 @@ Pozostałe parametry:
   - „Dorosły udający nastolatka” = cringe. Filmiki mają być nagraniem gry i suchymi faktami, bez lektora udającego młodzież i bez slangu.
 - Dozwolone: osobne konto gry (nie prywatne konto autorki), bez twarzy dzieci, bez głosu dzieci, bez nagrywania w szkole. Muzyka tylko z biblioteki dźwięków danej aplikacji (prawa autorskie) ✎.
 - Discord: nie polecam, żeby dorosła osoba wchodziła na serwery, na których są dzieci ✎.
+- Decyzja autorki (14.12.2026): TikTok i YouTube Shorts, ten sam filmik w obu miejscach; Instagram Reels na razie nie. Powód: dziewczęta częściej są na TikToku, chłopcy na YouTubie ◐ – jedna platforma to połowa grupy. Jak to ustawić: sekcja 2.5.
 
 ### 1.6. Lokalne media w małych miastach
 
@@ -162,7 +163,7 @@ Podpis bez nazwiska jest spójny ze stroną dla dorosłych („Grę robi jedna o
 
 ### 2.3. Trzy filmiki (15–30 s, nagranie ekranu, pionowo)
 
-Wspólne zasady: konto gry, nagranie ekranu telefonu (bez twarzy i głosu kogokolwiek), tekst na ekranie zwykłym językiem, link w bio, muzyka z biblioteki aplikacji albo bez muzyki – sam dźwięk pstrykania długopisu. Na końcu plansza: „101% – darmowa gra przed egzaminem ósmoklasisty. Link w bio”.
+Wspólne zasady: konto gry, nagranie ekranu telefonu (bez twarzy i głosu kogokolwiek), tekst na ekranie zwykłym językiem, muzyka z biblioteki aplikacji albo bez muzyki – sam dźwięk pstrykania długopisu. Na końcu plansza: „101% – darmowa gra przed egzaminem ósmoklasisty” + adres gry (patrz 2.5, problem z linkiem – na TikToku „link w bio” na start nie zadziała).
 
 **Filmik 1 – „Ile punktów jest za egzamin?”**
 
@@ -203,6 +204,43 @@ Do dzieci z grupy testowej (od autorki, przez rodzica albo tam, gdzie i tak się
 
 > Jeśli gra ci się podoba i chcesz, możesz wysłać komuś link. Nie musisz. Poniżej gotowy tekst do skopiowania.
 
+
+### 2.5. Konta na TikToku i YouTube – jak to zrobić
+
+Stan wiedzy z 14.12.2026. Menu w aplikacjach często się zmieniają – nazwy opcji mogą być trochę inne.
+
+**Problem do rozwiązania najpierw: link do gry.**
+
+- TikTok: klikalny link w opisie profilu ma konto osobiste dopiero od 1000 obserwujących ◐ (zgodnie podają poradniki Shopify, Buffer, Sprout Social; oficjalnej pomocy nie czytałem). Konto firmowe może mieć link od razu, ale w części krajów wymaga rejestracji firmy ◐ – autorka nie ma firmy, więc na to nie liczę. Klikalne linki w filmikach i komentarzach na TikToku też praktycznie nie działają ✎.
+- YouTube: linki w opisach i komentarzach Shorts są nieklikalne od 31.08.2023 ✔ (pomoc YouTube). Klikalny link można za to dodać na profilu kanału, obok przycisku „Subskrybuj” ✔.
+- Wniosek: przez pierwsze tygodnie dziecko musi przepisać adres albo go zapamiętać. „ankzmrsk.github.io/Gra-101” trudno przepisać bez błędu. Opcje (decyzja autorki):
+  1. Własna domena (w planie i tak jest) – krótki adres do przepisania z filmiku, np. coś w stylu „gra101.pl” (dostępności nie sprawdzałem). Koszt: zwykle kilkadziesiąt zł za pierwszy rok, potem więcej ✎. Do sprawdzenia: czy rejestr domen .pl nie pokazuje publicznie danych osoby prywatnej ✎ (z tego, co wiem, nie pokazuje – ale potwierdzić przed zakupem, bo dotyczy decyzji o nazwisku).
+  2. Skracacz linków (bit.ly itp.) – odrzucam: to obca firma, która liczy kliknięcia, sprzeczne z „bez analityki”.
+  3. Na razie bez linku: adres na planszy końcowej i w przypiętym komentarzu, a dzieci z grupy testowej podają link dalej same (1.1). Najtańsze, najsłabsze.
+
+**Konto na TikToku (ok. 15 min)**
+
+1. Zainstalować TikTok, zarejestrować się mailem gra101.kontakt@gmail.com (nie numerem telefonu, nie przez prywatny Facebook).
+2. Data urodzenia: prawdziwa (dorosła). Konto zostaje osobiste.
+3. Nazwa użytkownika i wyświetlana: nazwa gry, np. „gra101” / „101% – gra przed egzaminem” (sprawdzić, co jest wolne). Zdjęcie profilowe: ikona gry (`icon-512.png`).
+4. Opis profilu (bez linku, dopóki się nie da): „Darmowa gra przed egzaminem ósmoklasisty. Bez reklam. Adres: [adres gry]”.
+5. Ustawienia i prywatność → Prywatność → Komentarze: włączyć filtrowanie wszystkich komentarzy (każdy czeka na akceptację) ◐ – funkcja istnieje od 2021 r., dokładnej ścieżki w obecnej aplikacji nie sprawdzałem. Tam też: wiadomości prywatne – wyłączone dla wszystkich.
+6. Duet i Stitch: można zostawić wyłączone ✎ – to mniej miejsc do pilnowania.
+
+**Kanał na YouTube (ok. 15 min)**
+
+1. Zalogować się w aplikacji YouTube na gra101.kontakt@gmail.com, utworzyć kanał. Sprawdzić, jaka nazwa się wyświetla – jeśli imię i nazwisko z konta Google, zmienić nazwę kanału na nazwę gry.
+2. Profil kanału: opis jak na TikToku + klikalny link do gry ✔ (link na profilu działa, w Shorts nie).
+3. YouTube Studio (aplikacja albo przeglądarka) → Ustawienia → Domyślne ustawienia przesyłania → Komentarze: „Wstrzymaj wszystkie do sprawdzenia” (po angielsku „Hold all”) ✔. Ustawić to przed pierwszym filmikiem – zmiana domyślnych ustawień nie obejmuje filmików już wrzuconych ✔. Wstrzymane komentarze czekają w zakładce „Wstrzymane” do 60 dni ✔.
+4. Przy wrzucaniu YouTube pyta, czy film jest „przeznaczony dla dzieci”. Dla YouTube „dzieci” to przede wszystkim osoby poniżej 13 lat ✎; nasza grupa to 13–15, więc zapewne „nie” – ale to deklaracja prawna, warto przeczytać krótką pomoc YouTube przed pierwszym filmikiem. Zaznaczenie „tak” samo wyłącza komentarze.
+
+**Wrzucanie filmiku (ok. 5 min na oba)**
+
+1. Nagrać ekran telefonu, przyciąć w galerii albo w edytorze.
+2. Ten sam plik z galerii wrzucić osobno do TikToka i do YouTube Shorts. Nie pobierać filmiku z TikToka do YouTube – ma znak wodny TikToka, a YouTube podobno takim filmikom obcina zasięg ✎ (obiegowa porada twórców, niesprawdzona).
+3. Napisy na ekranie dodać w aplikacji (albo raz w edytorze przed wrzuceniem – wtedy w obu miejscach są identyczne).
+4. Raz w tygodniu (niedziela, 15 min): zaakceptować albo usunąć wstrzymane komentarze w obu miejscach, odpowiedzieć publicznie na pytania.
+
 ---
 
 ## 3. Czego unikać
@@ -224,7 +262,7 @@ Do dzieci z grupy testowej (od autorki, przez rodzica albo tam, gdzie i tak się
 Czas liczony dla telefonu. Razem ok. 3,5 h w tygodniu. Rodziców w tym tygodniu nie ma (decyzja 14.12.2026).
 
 1. Pon. 14.12 – 10 min: wysłać dzieciom z grupy testowej opis 2.4 z dopiskiem „jeśli chcesz” i dwa pytania: „Jak to polecić komuś z klasy, żeby brzmiało normalnie?” oraz „Gdyby ten link przyszedł od mamy albo taty – otwierasz czy nie?”.
-2. Pon. 14.12 – 15 min: założyć konto gry na TikToku (i ewentualnie YouTube) z linkiem w bio. Bez publikowania.
+2. Pon. 14.12 – 30 min: założyć konto na TikToku i kanał na YouTube według 2.5, z wstrzymywaniem komentarzy. Bez publikowania. Wcześniej zdecydować sprawę linku (2.5, opcje 1–3).
 3. Wt. 15.12 – 45 min: nagrać i wrzucić filmik 2 (gameplay – najłatwiejszy, nie wymaga decyzji o tekście).
 4. Śr. 16.12 – 20 min: przeczytać odpowiedzi grupy testowej; poprawić tekst 2.4 ich słowami (dzieci wiedzą lepiej, jak to brzmi naturalnie).
 5. Czw. 17.12 – 30 min: znaleźć adresy PPP w swoim powiecie i jednym sąsiednim (strona poradni → „doradztwo zawodowe” / „sieci współpracy”), wysłać wariant maila 2.2 do PPP.
@@ -242,7 +280,8 @@ Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbne
 ## 5. Otwarte pytania do autorki
 
 1. ~~Imię i nazwisko w prasie?~~ Nie (decyzja 14.12.2026) – uwzględnione w 1.6 i 2.2.
-2. Filmiki są teraz drugim kanałem: na start konto gry na TikToku, YouTube Shorts czy oba (oba to ten sam filmik wrzucony dwa razy, ale dwa razy więcej komentarzy do pilnowania)?
+2. ~~TikTok czy YouTube?~~ Oba (decyzja 14.12.2026) – sekcja 2.5.
+5. Link do gry w filmikach: własna domena teraz, czy na start bez linku (2.5)?
 3. Czy dawać szkołom/doradcom osobne kody grup (`?kod=…`), żeby uczniowie jednej klasy trafili do jednej grupy? Nie wiem, czy coś z tego realnie widzisz w panelu – to do sprawdzenia w `admin.sql`.
 4. Napis w filmiku 1, krok 5: „Policz swoje” czy coś mocniejszego?
 
@@ -260,5 +299,8 @@ Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbne
 - Materiały dla doradców: https://ko.poznan.pl/wp-content/uploads/2025/02/m.rosalska-niezbednik-doradcy-e-book.pdf, https://doradztwo.ore.edu.pl/wp-content/uploads/doradztwo-edukacyjno-zawodowe.pdf
 - Stowarzyszenia doradców w województwach: https://wupwarszawa.praca.gov.pl/documents/47726/3316681/Stowarzyszenia%20zawodowe%20na%20Mazowszu%202022/cceef34b-c406-4620-8f63-831ad9f08522
 - NASK „Nastolatki”: https://www.pap.pl/mediaroom/nastolatki-blisko-jedna-piata-doby-spedzaja-w-internecie, https://www.radiokrakow.pl/audycje/facebook-to-przeszlosc-rodzice-nie-maja-pojecia-co-ich-dzieci-robia-w-internecie, https://www.nask.pl/media/2025/09/Nastolatki_RAPORT-2.pdf
+- Link w opisie TikToka (1000 obserwujących): https://buffer.com/library/how-to-put-a-link-in-tiktok-bio/, https://sproutsocial.com/insights/tiktok-link-in-bio-guide/
+- Linki w YouTube Shorts nieklikalne, linki na profilu kanału: https://support.google.com/youtube/answer/13748639
+- Komentarze do akceptacji – YouTube: https://support.google.com/youtube/answer/9483359; TikTok („Filter all comments”, 2021): https://newsroom.tiktok.com/en-us/new-tools-to-promote-kindness
 - TikTok dla 13–15 lat: https://www.internetmatters.org/pl/parental-controls/social-media/tiktok-privacy-and-safety-settings/, https://support.tiktok.com/pl/account-and-privacy/account-privacy-settings
 - Spam wg Meta: https://transparency.meta.com/pl-pl/policies/community-standards/spam
