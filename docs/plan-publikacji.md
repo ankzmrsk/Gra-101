@@ -255,7 +255,7 @@ Co już wiadomo bez podglądania: przed egzaminem uczniowie masowo szukają „p
 
 **Krok 2. Zapytać grupę testową (5 min).** Dzieci są lepszym źródłem niż jakikolwiek poradnik. Trzy pytania:
 
-1. „Jaki filmik o egzaminie albo o szkole ostatnio obejrzałeś do końca?” – w wiadomości do konkretnego dziecka forma dowolna; tu neutralnie: „Jaki filmik o egzaminie ostatnio udało się obejrzeć do końca?”
+1. „Jaki filmik o egzaminie albo o szkole udało się ostatnio obejrzeć do końca?”
 2. „Które z tych zdań by cię zatrzymało?” – wysłać 5–6 haseł z listy niżej.
 3. „Co jest cringe w filmikach o nauce?” – lista rzeczy do unikania.
 
