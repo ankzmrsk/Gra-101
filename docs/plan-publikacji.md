@@ -281,9 +281,9 @@ Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbne
 
 1. ~~Imię i nazwisko w prasie?~~ Nie (decyzja 14.12.2026) – uwzględnione w 1.6 i 2.2.
 2. ~~TikTok czy YouTube?~~ Oba (decyzja 14.12.2026) – sekcja 2.5.
-5. Link do gry w filmikach: własna domena teraz, czy na start bez linku (2.5)?
 3. Czy dawać szkołom/doradcom osobne kody grup (`?kod=…`), żeby uczniowie jednej klasy trafili do jednej grupy? Nie wiem, czy coś z tego realnie widzisz w panelu – to do sprawdzenia w `admin.sql`.
 4. Napis w filmiku 1, krok 5: „Policz swoje” czy coś mocniejszego?
+5. Link do gry w filmikach: własna domena teraz, czy na start bez linku (2.5)?
 
 ---
 
