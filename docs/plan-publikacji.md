@@ -253,6 +253,24 @@ Nikt nie wie z góry, który filmik chwyci – twórcy też nie. Da się to jedn
 
 Co już wiadomo bez podglądania: przed egzaminem uczniowie masowo szukają „przecieków” arkuszy – portale pisały o tym w 2026 r., a oszuści „sprzedają” fałszywe arkusze ✔ (Eska, SE). To zbiega się z fabułą gry (przeciek = strona CKE) – patrz hasło 1 niżej.
 
+**Podgląd z 14.12.2026 (dzień próbnego z polskiego, ok. 20 zrzutów autorki z TikToka)**
+
+1. Dominuje „przeciek”: okładki arkuszy CKE z napisami „PRZECIEKI”, „wycieki”, „odpowiedzi”, prawie zawsze z „zapraszam pv po całość” (pv = prywatna wiadomość). Bardzo dużo udostępnień: „Odpowiedzi do egzaminu… 14 grudnia” – 11,8 tys. polubień, 22,2 tys. udostępnień; „EGZAMIN ŁATWO 8” – 8,5 tys. udostępnień. Dzieci wysyłają to sobie nawzajem. Kierowanie dzieci do prywatnych wiadomości to częsty schemat wyłudzeń i kontaktu z obcymi ✎.
+2. Hasło „przeciek” stosują też legalni twórcy edukacyjni jako przynętę: „CO POWTÓRZYĆ? PRZECIEKI” z listą tematów (15,2 tys. polubień). Czyli hasło działa i nie jest odbierane jako oszustwo samo w sobie.
+3. Format „Pov. E8 próbny język polski GRUDZIEŃ 2026” – pokaz zdjęć-memów nawiązujących do treści arkusza (Mozart, „Noelka”, dmuchawiec), 9,3 tys. polubień. Działa, bo piszący rozpoznają swój arkusz. Wymaga refleksu (ten sam dzień) i znajomości arkusza.
+4. Duża część popularnych postów to pokazy zdjęć (karuzele), nie filmy. Dla autorki to tańszy format: kilka zrzutów ekranu z gry + napisy, bez montażu.
+5. Punkty rekrutacyjne: czysta animowana grafika „Nie potrzebujesz piątek, wystarczą czwórki” (ezmatma: 3,5 tys. polubień, 1,2 tys. zapisań) i progi konkretnego liceum z dopiskiem „zapisz, jeśli planujesz rekrutację”. Dużo zapisań = treść „na później”. Kalkulatory punktów już istnieją (np. w serwisie z kursami) – wyróżnikiem gry jest sama gra, nie kalkulator.
+6. Gadające głowy sprzedawców kursów („Ósmoklasiści w szoku!”, 102,6 tys. obserwujących) – tego tonu unikamy.
+7. Słownictwo dzieci: „E8” zamiast „egzamin ósmoklasisty”, „próbny”. Hasztagi: #e8 #egzaminósmoklasisty #dc (zapewne „dla ciebie”) #fyp #przecieki #wycieki #nauka.
+8. Wszystko dzieje się w dniu egzaminu i dzień po nim (posty sprzed 3–5 godzin). Okna: próbny (14–16.12), wyniki próbnego, maj.
+
+Wnioski do testów:
+
+- Hasło do sprawdzenia: „Przeciek E8, który nie każe pisać na pv.” – odróżnia się od oszustw, jest prawdziwy (arkusze z lat poprzednich są publiczne) i trochę chroni dzieci, bez moralizowania. Nadal: bez okładek arkuszy z logo CKE (inni ich używają – my nie).
+- Pierwsze posty jako karuzele zdjęć, nie filmy.
+- W podpisach „E8”.
+- Tempo TikToka męczy – posty przygotowywać hurtem na komputerze i planować publikację (TikTok i YouTube pozwalają ustawić datę publikacji ✎ – sprawdzić w TikTok Studio w przeglądarce).
+
 **Krok 2. Zapytać grupę testową (5 min).** Dzieci są lepszym źródłem niż jakikolwiek poradnik. Trzy pytania:
 
 1. „Jaki filmik o egzaminie albo o szkole udało się ostatnio obejrzeć do końca?”
