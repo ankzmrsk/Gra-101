@@ -25,13 +25,17 @@ Linki, które się powtarzają:
 - Dni otwarte szkół średnich: zwykle marzec–kwiecień ✎. Finał gry (data dnia otwartego + kalendarz) ma wtedy realny sens.
 - Egzamin: 10–12.05.2027 ◐ (Interia za komunikatem CKE).
 
-Wniosek: tydzień próbnego (14–16.12) to dobry moment na posty do rodziców i dzieci („po próbnym”), ale zły na maile do nauczycieli – są zajęci pilnowaniem i sprawdzaniem. Do szkół lepiej pisać 17–22.12 albo po przerwie, 4–15.01.
+Wniosek: tydzień próbnego (14–16.12) to dobry moment na teksty do dzieci i filmiki („po próbnym”), ale zły na maile do nauczycieli – są zajęci pilnowaniem i sprawdzaniem. Do szkół lepiej pisać 17–22.12 albo po przerwie, 4–15.01.
 
 ---
 
 ## 1. Kanały
 
-Przy każdym: koszt, czas autorki, ryzyko, co wolno. Kolejność = moja propozycja ważności dla małych miasteczek.
+Przy każdym: koszt, czas autorki, ryzyko, co wolno.
+
+Decyzja autorki (14.12.2026): docieramy do dzieci bezpośrednio – przez rówieśników, filmiki i zajęcia w klasie. Rodzice nie są kanałem kontaktu, tylko wsparciem dla tych, którzy sami trafią na grę albo sami zechcą ją podać dalej. Powód: gra polecona przez rodzica dostaje łatkę „edukacyjnej” i 14-latek często jej nie otworzy ✎; dzieci i tak są w telefonie same.
+
+Kolejność ważności: 1.1 rówieśnicy → 1.5 filmiki → 1.3 doradcy (zajęcia w klasie) → 1.4 szkoły i biblioteki → 1.2 rodzice (pomocniczo) → 1.6 lokalne portale. Numeracja sekcji została, żeby nie gubić odwołań.
 
 ### 1.1. Polecenia od dzieci z grupy testowej
 
@@ -42,15 +46,16 @@ Najtańszy i najbardziej wiarygodny kanał. Ósmoklasista w małym mieście ufa 
 - Ryzyko: małe. Pilnować, żeby to była prośba, nie zadanie: żadnych nagród w grze za polecenie, żadnych „kto przyprowadzi 5 osób”. Taka mechanika byłaby sprzeczna z zasadą „bez presji” i robiłaby z dzieci akwizytorów.
 - Dozwolone: wszystko, co dziecko robi samo. Autorka nie prosi o dodanie siebie do klasowych grup dzieci (patrz sekcja 3).
 
-### 1.2. Rodzice – lokalne grupy na Facebooku i grupy klasowe
+### 1.2. Rodzice – kanał pomocniczy, nie kontakt
 
-W małych miastach działają grupy typu „[Miasto] – ogłoszenia”, „Mamy z [Miasta]”, „Rodzice uczniów SP nr…” ✎. Do tego grupy klasowe na Messengerze/WhatsAppie, do których autorka nie należy – ale rodzic z grupy testowej może tam wkleić post.
+Nie piszemy do grup rodziców i nie prosimy rodziców o podsyłanie gry dzieciom. Rodzice dostają za to dwie rzeczy, gdy sami trafią na grę:
 
-- Koszt: 0 zł. Płatna promocja posta na Facebooku – możliwa, ale nie polecam na start (patrz niżej).
-- Czas: 15 min na pierwszy post + 5 min na każdą kolejną grupę (głównie czekanie na akceptację).
-- Ryzyko: usunięcie posta albo blokada za spam, jeśli grupa zabrania autopromocji. Komentarze typu „znowu jakaś apka do siedzenia w telefonie” – odpowiedź: przerwa co 45 min, brak reklam, granie bez konta (konkret z `dla-doroslych.html`).
-- Dozwolone: zależy od regulaminu grupy (przypięty post albo zakładka „Informacje”). Wiele lokalnych grup ma dzień na ogłoszenia albo wymaga zgody admina ✎. Meta ma ogólne standardy dotyczące spamu: ten sam link wklejony w wiele grup w krótkim czasie może zostać uznany za spam ✔. Bezpieczna praktyka: najpierw krótka wiadomość do admina, max 2–3 grupy dziennie, za każdym razem lekko inny tekst.
-- Płatna reklama: Meta ogranicza targetowanie reklam do nastolatków (tylko wiek i lokalizacja) ◐; reklam kierowanych do dzieci w ogóle nie polecam – zgrzyta z charakterem gry. Do rodziców w swoim powiecie – można później, 20–50 zł na próbę ✎, ale dopiero gdy darmowe kanały pokażą, który tekst działa.
+- Strona dla dorosłych (`dla-doroslych.html`) odpowiada na pytania „co to jest, czy bezpieczne, czy zbiera dane”. Dziecko może ją pokazać rodzicowi, który się dopytuje.
+- Zakładka „Przyszłość” przydaje się samym rodzicom: kalkulator punktów i opis trzech dróg. Wielu rodziców też nie zna zasad rekrutacji ✎. Rodzic, który sam policzy punkty, ma o czym porozmawiać z dzieckiem, nawet jeśli dziecko nie zagra.
+
+Jeśli rodzic z grupy testowej sam zaproponuje, że poda grę dalej, ma gotowy tekst (2.1), napisany do innych rodziców, nie do dzieci.
+
+Gdyby kiedyś grupy rodziców wróciły do planu: lokalne grupy na Facebooku zwykle wymagają zgody admina na ogłoszenia ✎, a ten sam link wklejony w wiele grup naraz Meta może uznać za spam ✔. Płatnych reklam do dzieci nie kupujemy wcale; Meta i tak ogranicza targetowanie nastolatków do wieku i lokalizacji ◐.
 
 ### 1.3. Doradcy zawodowi
 
@@ -117,22 +122,16 @@ Tygodniki powiatowe, lokalne portale i lokalne radio regularnie szukają temató
 
 ## 2. Gotowe teksty
 
-### 2.1. Post dla rodziców (grupa lokalna, Facebook)
+### 2.1. Tekst dla rodzica, który sam chce podać grę dalej
 
-> Rodzice ósmoklasistów – podrzucam coś na czas po próbnym egzaminie.
->
-> Robię prywatnie darmową grę w przeglądarce „101%”. Dziecko klika, buduje „fabrykę wiedzy”, a żeby iść dalej, rozwiązuje krótkie zadania z polskiego, matematyki i angielskiego w stylu egzaminu ósmoklasisty – część jest z prawdziwych arkuszy z poprzednich lat. W zakładce „Przyszłość” jest kalkulator punktów rekrutacyjnych i opis liceum, technikum i branżówki – bez wartościowania.
->
-> Bez reklam, płatności i śledzenia. Można grać bez konta. Co 45 minut gra sama proponuje przerwę. Zła odpowiedź nic nie kosztuje.
+Tylko na wypadek, gdy rodzic sam o to zapyta. Pisany do rodziców, bo rodzic podający link wprost dziecku to najsłabsza droga.
+
+> Jeśli macie ósmoklasistę: ktoś robi prywatnie darmową grę o egzaminie ósmoklasisty „101%” i szuka uczniów, którzy powiedzą, co w niej nie gra (w grze jest na to przycisk). Dla nas, rodziców, przydatna jest zakładka „Przyszłość” – kalkulator punktów rekrutacyjnych i opis liceum, technikum i branżówki. Bez reklam, bez płatności, bez zakładania konta.
 >
 > Gra: https://ankzmrsk.github.io/Gra-101/
 > Informacja dla dorosłych: https://ankzmrsk.github.io/Gra-101/dla-doroslych.html
->
-> To nie zastępuje nauki ani lekcji – ma sprawić, że będzie się chciało. Uwagi mile widziane.
 
-Wersja krótka (do grupy klasowej, wkleja rodzic):
-
-> Darmowa gra dla ósmoklasistów: klikasz, zbierasz zadania z egzaminu, a w zakładce „Przyszłość” liczysz punkty do szkoły. Bez reklam i bez zakładania konta: https://ankzmrsk.github.io/Gra-101/
+Wskazówka dla takiego rodzica: pokazać dziecku i odpuścić. Bez „zagraj, to ci się przyda”.
 
 ### 2.2. Mail do wychowawcy klasy 8 / doradcy zawodowego
 
@@ -222,19 +221,19 @@ Do dzieci z grupy testowej (od autorki, przez rodzica albo tam, gdzie i tak się
 
 ## 4. Pierwszy tydzień (14–20.12.2026)
 
-Czas liczony dla telefonu. Razem ok. 3,5 h w tygodniu.
+Czas liczony dla telefonu. Razem ok. 3,5 h w tygodniu. Rodziców w tym tygodniu nie ma (decyzja 14.12.2026).
 
-1. Pon. 14.12 – 10 min: poprosić 1–2 rodziców z grupy testowej, żeby po próbnym wkleili wersję krótką posta (2.1) w klasowych grupach. Wysłać dzieciom z grupy testowej opis 2.4 z dopiskiem „jeśli chcesz”.
+1. Pon. 14.12 – 10 min: wysłać dzieciom z grupy testowej opis 2.4 z dopiskiem „jeśli chcesz” i dwa pytania: „Jak to polecić komuś z klasy, żeby brzmiało normalnie?” oraz „Gdyby ten link przyszedł od mamy albo taty – otwierasz czy nie?”.
 2. Pon. 14.12 – 15 min: założyć konto gry na TikToku (i ewentualnie YouTube) z linkiem w bio. Bez publikowania.
 3. Wt. 15.12 – 45 min: nagrać i wrzucić filmik 2 (gameplay – najłatwiejszy, nie wymaga decyzji o tekście).
-4. Śr. 16.12 – 20 min: znaleźć 2–3 lokalne grupy rodziców na Facebooku, przeczytać regulaminy, napisać do adminów z pytaniem, czy można wrzucić informację o darmowej grze.
+4. Śr. 16.12 – 20 min: przeczytać odpowiedzi grupy testowej; poprawić tekst 2.4 ich słowami (dzieci wiedzą lepiej, jak to brzmi naturalnie).
 5. Czw. 17.12 – 30 min: znaleźć adresy PPP w swoim powiecie i jednym sąsiednim (strona poradni → „doradztwo zawodowe” / „sieci współpracy”), wysłać wariant maila 2.2 do PPP.
 6. Czw. 17.12 – 15 min: wysłać mail 2.2 do sekretariatu 1–2 znanych szkół z prośbą o przekazanie wychowawcom klas 8 i doradcy zawodowemu.
-7. Pt. 18.12 – 15 min: post 2.1 w grupach, w których admin się zgodził (max 2–3).
+7. Pt. 18.12 – 30 min: filmik 3 (zwierzątka) – wcześniej niż w pierwotnym planie, bo to najbardziej „dziecięcy” haczyk.
 8. Sob. 19.12 – 40 min: filmik 1 (kalkulator) – zdecydować o napisie w kroku 5.
 9. Nd. 20.12 – 15 min: przejrzeć komentarze (publicznie odpowiedzieć na pytania), sprawdzić, czy w tabeli `feedback` pojawiły się nowe uwagi i czy w Supabase (Usage) nic nie rośnie podejrzanie szybko (limit 500 MB). Zanotować, który kanał dał odzew.
 
-Na przerwę świąteczną (23–31.12): filmik 3 (zwierzątka) – dzieci mają czas. Do szkół nic nie wysyłać.
+Na przerwę świąteczną (23–31.12): kolejne filmiki według tego, który zadziałał – dzieci mają czas. Do szkół nic nie wysyłać.
 
 Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbnego – ile to punktów?”, kolejne filmiki na podstawie tego, który zadziałał.
 
@@ -243,7 +242,7 @@ Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbne
 ## 5. Otwarte pytania do autorki
 
 1. ~~Imię i nazwisko w prasie?~~ Nie (decyzja 14.12.2026) – uwzględnione w 1.6 i 2.2.
-2. Czy zakładamy osobne konto gry na TikToku/YouTube, czy na start tylko rodzice i szkoły?
+2. Filmiki są teraz drugim kanałem: na start konto gry na TikToku, YouTube Shorts czy oba (oba to ten sam filmik wrzucony dwa razy, ale dwa razy więcej komentarzy do pilnowania)?
 3. Czy dawać szkołom/doradcom osobne kody grup (`?kod=…`), żeby uczniowie jednej klasy trafili do jednej grupy? Nie wiem, czy coś z tego realnie widzisz w panelu – to do sprawdzenia w `admin.sql`.
 4. Napis w filmiku 1, krok 5: „Policz swoje” czy coś mocniejszego?
 
