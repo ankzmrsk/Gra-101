@@ -332,6 +332,63 @@ Każde sprawdzone z zasadami tonu z CLAUDE.md: bez straszenia, bez trybu rozkazu
 
 Odrzucone od razu: „zdasz na 100%”, „ostatnia szansa”, „nauczyciele ci tego nie powiedzą”, „ile masz z próbnego? ja więcej” (porównania), wszystko z „67” i slangiem w głosie narratora.
 
+
+### 2.7. Przegląd YouTube i TikToka (14.12.2026, Claude w Chrome)
+
+Pełne wyniki: dokumenty Google „101% – przegląd TikTok” i „101% – przegląd YouTube” na dysku autorki (35 postów z TikToka, 29 Shortsów). Najważniejsze liczby i wnioski:
+
+1. Treść „na później” jest zapisywana prawie tak często, jak lajkowana: lista „co powtórzyć” na arkuszu – zapisania = 97% polubień; nagranie kalkulatora punktów – 62%; karuzela „liceum czy technikum” – 61%. Memy: 6–8%. To nasz teren (kalkulator, trzy drogi).
+2. Odpowiedzi tuż po egzaminie: udostępnień więcej niż polubień (163–222%) przy kontach z 2–4 tys. obserwujących. Zasięg robi temat dnia, nie autor – także na YouTubie (lokalne media: 335 tys. wyświetleń przy 8,6 tys. subskrybentów).
+3. „PRZECIEKI” na okładce działa jako haczyk (22,8 tys. polubień przy 2,8 tys. obserwujących), ale komentarze zamieniają się w giełdę „pv”. 7 z 35 postów kieruje do „pv” albo Discorda; firmy kursowe każą pisać hasło na Instagramie. Słowo „przeciek” u nas tylko z dopowiedzeniem („…który nie każe pisać na pv”), nigdy samo dużymi literami.
+4. Pod filmami o punktach połowa komentarzy to „120 to dużo?”, „46 punktów – zawodówka?”. Dzieci nie rozumieją, że „dobry wynik” zależy od progu konkretnej szkoły i klasy. Trzy powtarzające się niejasności: które oceny się liczą (polski, matematyka + dwa przedmioty wskazane przez szkołę), ile dają wolontariat i pasek, dlaczego próbny ≠ prawdziwy E8. Pytanie „jaka to strona?” wraca pod każdym nagraniem kalkulatora. Piszą też rodzice.
+5. Memy „ósmoklasiści kiedy…”, „w skrócie”, „POV: CKE układa…” (CKE jako „Halinka”) mają ogromne zasięgi nawet na kontach z 300 obserwującymi, ale wymagają znajomości arkusza i reakcji tego samego dnia; klipy z cudzych filmów to dla dorosłego ryzyko praw autorskich.
+6. Słowo „cringe” nie padło w ~65 przeczytanych komentarzach – nie wiemy, co dzieci uznają za żenujące. Pod gadającymi głowami zdarzają się docinki; pod nagraniami ekranu – pytania.
+7. Konkurencja reklamuje się wprost: płatna reklama Skumani nad wynikami YouTube, współprace Knowunity z kontami uczniów, firmy kursowe. Gra bez reklam i bez „napisz na IG” to wyróżnik – warto go mówić.
+8. Słownictwo: E8, próbne, matma, polak, POV, „w skrócie”; hasztagi #e8 #egzaminósmoklasisty #próbne #8klasa #dc #fyp #rekrutacja2027.
+9. Niesprawdzone: komentarze sugerują, że część szkół pisała próbny wcześniej, więc treść mogła krążyć przed czasem.
+
+### 2.8. Pierwsze trzy posty – scenariusze i terminy
+
+Wspólne: TikTok i YouTube Shorts, ten sam plik. Publikacja między 17:00 a 19:00 – po lekcjach, a przed 21:00, od której konta 13–15 lat na TikToku domyślnie nie dostają powiadomień ◐. Komentarze do akceptacji (2.5). Ocena po 48–72 h: zapisania/polubienia i udostępnienia/polubienia, porównane z liczbami z 2.7.
+
+**Post 1 – „Przeciek E8, który nie każe pisać na pv”** (karuzela, 7 zdjęć)
+
+- Kiedy: wtorek 15.12, ok. 18:00 – wieczór przed próbnym z angielskiego, kiedy dzieci szukają „przecieków na jutro” (prośby o „odpowiedzi do matmy na jutro” pod postami z 14.12).
+- Kadry: `kadry-przeciek.zip` (01, 03, 04, 06); scenariusz slajdów: 2.3, „Karuzela 1”.
+- Okładka: „Przeciek E8, który nie każe pisać na pv.” – „przeciek” małymi literami, całe zdanie równie duże.
+- Podpis: „Gra o E8. Przeciek w środku – legalny, za darmo, bez reklam. gra101.app” #e8 #egzaminósmoklasisty #próbne #dc
+- Zapasowy termin: środa 16.12 po 14:00 (po angielskim, koniec próbnego).
+
+**Post 2 – „120 punktów to dużo?”** (film 15–20 s z nagrania kalkulatora + napisy; albo karuzela 5 zdjęć)
+
+- Kiedy: czwartek 17.12, ok. 17:00 – dzień po próbnym, dzieci liczą „ile by miały”. Drugi raz (nowa okładka) w styczniu, gdy szkoły oddadzą wyniki próbnego.
+- Kadry: `kadry-kalkulator.zip` (11–13, film 18).
+- Scenariusz:
+  1. Okładka (0–2 s): „120 punktów to dużo?” – pytanie wprost z komentarzy.
+  2. „Zależy od jednej liczby: progu twojej szkoły.”
+  3. Nagranie: egzamin 60/50/70%, oceny na „dobry” → 115,5 pkt. Wpisany cel 140 → „brakuje 24,5 pkt”.
+  4. „Czwórka → piątka z matmy: +3. Wolontariat: +3. Matma na egzaminie 50 → 70%: +7.” → 128,5 pkt, „brakuje 11,5”.
+  5. „Liczą się: polski, matma i dwa przedmioty, które wskazuje szkoła.”
+  6. „Progi z zeszłego roku są publiczne. Wpisz: progi punktowe + twoje miasto.”
+  7. Plansza: „Kalkulator jest w grze: gra101.app – zakładka Przyszłość”.
+- Bez: „za mało”, „nie dostaniesz się”. Punkty = przepustka do konkretnej szkoły (zdanie z gry).
+- Odpowiedź na „jaka to strona?”: gra101.app (przypięty komentarz).
+
+**Post 3 – „Liceum, technikum, branżówka – różnice”** (karuzela, 6 zdjęć)
+
+- Kiedy: poniedziałek 28.12, ok. 17:00 – przerwa świąteczna, dzieci mają czas, a tematy „na później” są wtedy zapisywane ✎. Zapasowo: niedziela 3.01.
+- Kadry: `kadry-kalkulator.zip` (14–17).
+- Scenariusz:
+  1. Okładka: „Liceum, technikum czy branżówka? Różnice w 3 slajdach.” (pytanie, które uczeń sam by zadał – format z 61% zapisań).
+  2. Kadr 14: „Żadna nie jest „dla gorszych”.”
+  3. Kadr 15: liceum – 4 lata, matura.
+  4. Kadr 16: technikum – 5 lat, matura + zawód.
+  5. Kadr 17: branżówka – 3 lata, zawód; potem można dalej.
+  6. Plansza: „Wybierasz świadomie, a nie przypadkiem. Więcej w grze: gra101.app”.
+- Podpis: „Zapisz na luty, kiedy przyjdzie czas wyboru.” #e8 #liceum #technikum #rekrutacja2027 #8klasa
+
+Opcjonalny (jeśli autorka zechce): „Sprawdziliśmy przeciek E8 z TikToka” – porównanie posta z 30.11 z arkuszem próbnym CKE z 15.12. Bez nazw kont i bez linków do nich.
+
 ---
 
 ## 3. Czego unikać
