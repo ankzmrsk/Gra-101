@@ -1,0 +1,14 @@
+Surowe kadry z gry 101% (14.12.2026), emulacja iPhone'a.
+Zrzuty: 1170 x 2079 (9:16). Filmy: 1080 x 1920, 30 kl./s, bez dźwięku.
+01 – wiadomość „Hej. Mam przeciek…” (początek gry)
+02 – fabryka w toku
+03 – złoty arkusz leci (żółta kartka po prawej)
+04 – pytanie złotego arkusza
+05 – dobra odpowiedź: „Przeciek zadziałał: ×7…”
+06 – pasek „Przeciek ×7”
+07 – SPOILER: „prawda o przecieku” (cke.gov.pl) – tylko jeśli zdradzamy zwrot akcji
+08 – film: stukanie w zeszyt od zera (9 s)
+09 – film: złoty arkusz – przelot, złapanie, odpowiedź, pasek ×7 (14 s)
+10 – film: SPOILER – pojawia się wiadomość o prawdzie (8 s)
+Licznik „do egzaminu: 147 dni” to prawdziwa data z 14.12.2026.
+Scenariusz karuzeli: docs/plan-publikacji.md, sekcja 2.3.
