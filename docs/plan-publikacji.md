@@ -101,9 +101,10 @@ Tygodniki powiatowe, lokalne portale i lokalne radio regularnie szukają temató
 
 - Koszt: 0 zł (artykuł redakcyjny). Płatne ogłoszenie w tygodniku powiatowym – kilkadziesiąt–kilkaset zł ✎, nie warto.
 - Czas: 20 min na krótki mail do redakcji; ewentualnie 15 min rozmowy przez telefon.
-- Ryzyko: prywatność autorki – artykuł zwykle zawiera imię, nazwisko i zdjęcie. Polityka prywatności już podaje imię i nazwisko, ale artykuł w lokalnej gazecie to inna skala rozpoznawalności. Decyzja autorki. Można poprosić o tekst bez zdjęcia i bez miejscowości zamieszkania.
-- Drugie ryzyko: dziennikarz chce porozmawiać z dziećmi z grupy testowej. Tylko za zgodą rodziców, najlepiej w ogóle nie, a jeśli – bez nazwisk i twarzy.
-- Dobry moment: styczeń, wyniki próbnego („co z tych punktów wynika”) ✎.
+- Decyzja autorki (14.12.2026): bez imienia, nazwiska i zdjęcia w prasie. Dlatego sama do redakcji nie piszę – lokalna gazeta prawie zawsze chce konkretnej osoby, a tekst „anonimowa autorka” jest mało prawdopodobny ✎.
+- Jeśli redakcja odezwie się sama: odpowiadać tylko mailem z gra101.kontakt@gmail.com, podpis „autorka gry »101%«”, odesłać do strony dla dorosłych i poprosić o tekst bez imienia, nazwiska, zdjęcia i miejscowości. Zastrzeżenie: imię i nazwisko są w polityce prywatności, więc zdeterminowany dziennikarz je znajdzie – można tylko poprosić, żeby ich nie publikował.
+- Rozmowy dziennikarza z dziećmi z grupy testowej: nie.
+- Zamiennik bez nazwiska: lokalne portale i fanpage miast/gmin czasem publikują krótkie informacje o darmowych rzeczach dla mieszkańców ✎ – wysyła się wtedy treść posta 2.1, bez wywiadu.
 
 ### 1.7. Czego nie robić w ogóle
 
@@ -139,7 +140,7 @@ Temat: Darmowa gra o egzaminie ósmoklasisty i punktach rekrutacyjnych – do wy
 
 > Dzień dobry,
 >
-> nazywam się [imię i nazwisko] i prywatnie, niekomercyjnie, robię przeglądarkową grę „101%” dla uczniów 7. i 8. klasy. Uczeń klika i buduje „fabrykę wiedzy”, a po drodze rozwiązuje krótkie zadania z polskiego, matematyki i angielskiego w stylu egzaminu ósmoklasisty, część z arkuszy z poprzednich lat (ze źródłem).
+> piszę jako autorka gry „101%”. Robię ją prywatnie i niekomercyjnie – to przeglądarkowa gra dla uczniów 7. i 8. klasy. Uczeń klika i buduje „fabrykę wiedzy”, a po drodze rozwiązuje krótkie zadania z polskiego, matematyki i angielskiego w stylu egzaminu ósmoklasisty, część z arkuszy z poprzednich lat (ze źródłem).
 >
 > Piszę, bo w grze jest zakładka „Przyszłość”: kalkulator punktów rekrutacyjnych (egzamin i świadectwo) oraz opis liceum, technikum i szkoły branżowej, bez wartościowania żadnej z dróg. Może się przydać na zajęciach z doradztwa albo w rozmowie po próbnym egzaminie – uczniowie wpisują przykładowe wyniki i widzą, ile punktów im wychodzi.
 >
@@ -151,14 +152,14 @@ Temat: Darmowa gra o egzaminie ósmoklasisty i punktach rekrutacyjnych – do wy
 > Chętnie przyjmę uwagi o treściach i o tym, czego brakuje.
 >
 > Pozdrawiam
-> [imię i nazwisko]
+> autorka gry „101%”
 > gra101.kontakt@gmail.com
 
 Uwaga: mail celowo nie prosi o rozesłanie w dzienniku ani o czas na lekcji. Jedno konkretne zastosowanie (kalkulator po próbnym) zamiast listy korzyści.
 
 Wariant do PPP (sieć doradców): pierwsze zdanie zamienić na „Piszę do Państwa, bo poradnia prowadzi sieć współpracy doradców zawodowych – może ta gra przyda się szkołom z powiatu.” Reszta bez zmian.
 
-Wariant do redakcji lokalnej: dopisać na początku jedno zdanie, skąd autorka jest i dlaczego robi grę (np. „bo dzieci z mojej okolicy nie wiedzą, czym różni się technikum od branżówki”), i zaznaczyć, czy zgadza się na zdjęcie.
+Podpis bez nazwiska jest spójny ze stroną dla dorosłych („Grę robi jedna osoba, nie firma”). Jeśli mail ma iść do znajomej szkoły, można dopisać samo imię ✎ – bez imienia odpowiedzi może być nieco mniej.
 
 ### 2.3. Trzy filmiki (15–30 s, nagranie ekranu, pionowo)
 
@@ -235,13 +236,13 @@ Czas liczony dla telefonu. Razem ok. 3,5 h w tygodniu.
 
 Na przerwę świąteczną (23–31.12): filmik 3 (zwierzątka) – dzieci mają czas. Do szkół nic nie wysyłać.
 
-Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbnego – ile to punktów?”, mail do lokalnej redakcji (jeśli autorka chce), kolejne filmiki na podstawie tego, który zadziałał.
+Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbnego – ile to punktów?”, kolejne filmiki na podstawie tego, który zadziałał.
 
 ---
 
 ## 5. Otwarte pytania do autorki
 
-1. Czy zgadzasz się na swoje imię i nazwisko w lokalnej prasie (i ewentualnie zdjęcie)?
+1. ~~Imię i nazwisko w prasie?~~ Nie (decyzja 14.12.2026) – uwzględnione w 1.6 i 2.2.
 2. Czy zakładamy osobne konto gry na TikToku/YouTube, czy na start tylko rodzice i szkoły?
 3. Czy dawać szkołom/doradcom osobne kody grup (`?kod=…`), żeby uczniowie jednej klasy trafili do jednej grupy? Nie wiem, czy coś z tego realnie widzisz w panelu – to do sprawdzenia w `admin.sql`.
 4. Napis w filmiku 1, krok 5: „Policz swoje” czy coś mocniejszego?
