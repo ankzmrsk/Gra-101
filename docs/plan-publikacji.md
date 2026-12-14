@@ -192,6 +192,28 @@ Wspólne zasady: konto gry, nagranie ekranu telefonu (bez twarzy i głosu kogoko
 
 Czego nie robić w filmikach: lektor udający nastolatka, slang, „67” w napisach (smaczek ma zostać do odkrycia w grze), porównania „ja mam więcej niż ty”, obietnice wyniku, logo CKE i zrzuty strony cke.gov.pl (to też spoiler fabuły).
 
+**Karuzela 1 – „Przeciek E8, który nie każe pisać na pv”** (14.12.2026; surowe kadry nagrane przez Claude, montaż autorki)
+
+Kadry: zrzuty 1170 × 2079 (proporcje 9:16) i krótkie filmy 1080 × 1920 z gry w emulacji iPhone’a, bez dźwięku (pstryknięcie można dodać w montażu). Paczka: `kadry-przeciek.zip`.
+
+1. Okładka (projekt autorki): „Przeciek E8, który nie każe pisać na pv.” – kratka z zeszytu albo prawdziwe zdjęcie zeszytu.
+2. Kadr 01 (wiadomość „Hej. Mam przeciek…”): „Tak zaczyna się gra.”
+3. Kadr 03 (złoty arkusz leci): „Łapiesz złoty arkusz…”
+4. Kadr 04 (pytanie): „…odpowiadasz na zadanie w stylu E8…”
+5. Kadr 06 (pasek „Przeciek ×7”): „…i fabryka pracuje 7 razy szybciej. Zła odpowiedź nic nie kosztuje.”
+6. Zapowiedź bez spoilera: „Skąd ten przeciek? Gra mówi to w połowie.” (kadr 07 / film 10 ze stroną cke.gov.pl – tylko jeśli autorka zdecyduje się zdradzić zwrot akcji).
+7. Plansza końcowa: „gra101.app · za darmo · bez reklam · bez pisania na pv”.
+
+Podpis: „Gra o E8. Przeciek w środku – legalny. gra101.app” + #e8 #egzaminósmoklasisty #próbny.
+
+Coś „realnego” obok zrzutów (autorka: same zrzuty mogą wyglądać sztucznie; jak algorytm traktuje same nagrania ekranu – nie wiem ✎):
+
+- dłonie (bez twarzy) z telefonem nad prawdziwym zeszytem w kratkę – nagranie z góry, stukanie w ekran,
+- odręczne „101%” czerwonym długopisem na kartce w kratkę – okładka albo ostatni slajd,
+- lista arkuszy z poprzednich lat na ekranie laptopa, kadrowana bez logo CKE – tylko do wersji ze spoilerem.
+
+Wersja surowa i dopracowana tego samego materiału = test „czy za ładnie” (2.6).
+
 ### 2.4. Opis do wysłania przez dziecko znajomym
 
 > Gra przed egzaminem: klikasz długopisem w zeszyt, budujesz fabrykę aż do stacji kosmicznej, a po drodze wpadają zadania z egzaminu. Za złą odpowiedź nic nie tracisz. Za darmo, bez reklam: https://gra101.app/
