@@ -6,6 +6,13 @@ Ogólnie: teksty są w dobrym tonie, typografia czysta (cudzysłowy, półpauzy,
 
 Oznaczenia: ✔ sprawdzone w źródle, ◐ do sprawdzenia, bez znaczka – sprawa języka lub tonu.
 
+## Decyzje autorki (14.12.2026)
+
+- Wdrożone: finał („masz swój plan” + motto, bez „Mało kto dochodzi”), doradztwo u Pani Ministry, „Zapytaj kogoś starszego…”, „Łatwiej się uczyć, gdy wiesz, po co. Tu widać, po co.”, hasło (nowe konto na tym samym telefonie przejmuje postęp; podpowiedź przy zakładaniu konta).
+- Odrzucone: zamiana trybu rozkazującego na bezosobowy (pkt 7, 8 i 9 w części opartej na tym argumencie), skracanie powtórzeń „Egzamin to drzwi, nie cel” (to motto), nowa kwestia o centylu (bardziej porównująca niż oryginał – oryginał zostaje).
+- Wdrożone też: pkt 1 (pisownia „nie” po reformie), pkt 3 (stolik), pkt 5 (dron).
+- Pkt 10 (180 słów) sprawdzony przez czat „sprawdzenie faktów 2027 (CKE)” (Informator E8 polski od 2024/2025, s. 15) i wdrożony. Tamten czat potwierdził też wyniki 6 lipca 2027; kwestia o wodzie poprawiona (butelka na podłodze przy stoliku, o etykiecie przepisy nic nie mówią).
+
 ## 10 najważniejszych
 
 1. **tresci.js, pojęcie „„Nie” z przymiotnikami” (pol7)** ✔
