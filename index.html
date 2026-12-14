@@ -282,7 +282,7 @@ const PEOPLE = [
   'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
   'Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.',
   'Szóstka na świadectwie to 18 punktów, piątka 17, czwórka 14.',
-  'Pasek na świadectwie to 7 punktów. Wolontariat – 3.',
+  'Pasek na świadectwie to 7 punktów. Wolontariat wpisany na świadectwo – 3.',
   'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
   'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
   'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
@@ -804,7 +804,7 @@ function renderPrz(){
    <h3>Świadectwo</h3>
    <div class="grid2"><label>Polski ${sel('pol')}</label><label>Matematyka ${sel('mat')}</label><label>Przedmiot 1 ${sel('p1')}</label><label>Przedmiot 2 ${sel('p2')}</label></div>
    <label><input type="checkbox" data-chk="wyr" ${S.grades.wyr?'checked':''}> świadectwo z czerwonym paskiem (+7)</label>
-   <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat (+3)</label>
+   <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat wpisany na świadectwie (+3)</label>
    <label style="margin-top:8px">Twój cel – próg wybranej szkoły: <input type="number" id="calcCel" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:90px" value="${S.final && typeof S.final.prog === 'number' ? S.final.prog : ''}"> pkt</label>
    <div class="pts" id="pts"></div><div class="hint" id="ptsD"></div>
    <div class="hint">Punkty to przepustka do konkretnej szkoły. Nie mówią nic o twojej wartości.</div>
