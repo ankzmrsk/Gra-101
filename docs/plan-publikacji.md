@@ -401,3 +401,9 @@ Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbne
 - TikTok Creative Center (opis): https://www.shopify.com/blog/tiktok-hashtags
 - TikTok dla 13–15 lat: https://www.internetmatters.org/pl/parental-controls/social-media/tiktok-privacy-and-safety-settings/, https://support.tiktok.com/pl/account-and-privacy/account-privacy-settings
 - Spam wg Meta: https://transparency.meta.com/pl-pl/policies/community-standards/spam
+
+---
+
+## Załącznik: prompty do Claude w Chrome (przegląd YouTube i TikToka)
+
+Każdy prompt wklejasz w osobnej karcie: YouTube w jednej, TikTok w drugiej. Wynik wklejasz potem do głównego czatu. Pełna treść promptów jest w odpowiedzi czatu z 14.12.2026; najważniejsze zasady: tylko czytanie (bez polubień, obserwowania, komentarzy, wiadomości), bez nazw kont uczniów, limit czasu, wynik w tabeli + wnioski.
