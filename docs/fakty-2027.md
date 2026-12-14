@@ -1,26 +1,31 @@
-# Fakty o egzaminie i rekrutacji w grze – sprawdzenie przed startem (13.12.2026)
+# Fakty o egzaminie i rekrutacji w grze – sprawdzenie przed startem (13–14.12.2026)
 
 Sprawdziłem każde zdanie z gry, które podaje dziecku fakt o egzaminie ósmoklasisty 2027 albo o rekrutacji: `index.html` (PEOPLE, MSGS, opisy maszyn, zakładka Przyszłość, EXAM_DATE), `tresci.js` (pojęcia i zadania mówiące o egzaminie, głównie x27–x41) i `dla-doroslych.html`. Porad i kwestii Pana Synapsy (mózg, nastolatki) tu nie oceniam – mają osobne źródło (`docs/research-motywacja.md`).
 
-Oznaczenia: ✔ – sprawdzone w oficjalnym źródle (przeczytałem PDF z cke.gov.pl), ◐ – potwierdzone tylko w źródłach wtórnych (wyszukiwarka, strony szkół, urzędów, mediów) albo z mojej wiedzy, ✘ – niezgodne, ? – nie da się potwierdzić.
+Oznaczenia: ✔ – sprawdzone w oficjalnym źródle (przeczytałem dokument CKE, tekst aktu prawnego albo zasady RJP), ◐ – tylko źródło wtórne albo moja wiedza, ✘ – niezgodne, ? – nie da się potwierdzić.
 
 Strony podaję jako numer strony w pliku PDF („PDF s. N”), nie numer wydrukowany na stronie.
 
+Aktualizacja 14.12.2026: autorka przysłała teksty rozporządzenia o rekrutacji (Dz.U. 2025 poz. 464) i jego nowelizacji (Dz.U. 2026 poz. 1008), a środowisko dostało dostęp do api.sejm.gov.pl i rjp.pan.pl. Wszystko, co wcześniej było „niesprawdzone w akcie”, jest teraz sprawdzone.
+
 ## Do poprawienia (najważniejsze najpierw)
 
-1. Punktacja rekrutacyjna – nie sprawdziłem jej w tekście rozporządzenia. Hosty `isap.sejm.gov.pl`, `eli.gov.pl`, `api.sejm.gov.pl` (i strony kuratoriów) są w tym środowisku zablokowane. CKE potwierdza, który akt obowiązuje: rozporządzenie MEN z 3.04.2025, Dz.U. 2025 poz. 464 ([O], PDF s. 4, przypis 7). Wyszukiwarka wskazuje nowelizację z 23.07.2026, Dz.U. 2026 poz. 1008, która zmienia § 10. Jej treści nie znam. Wszystkie liczby z gry (×0,35/×0,3; 18/17/14/8/2; pasek +7; wolontariat +3; konkursy do 18; razem 200) zgadzają się ze źródłami wtórnymi z 2026 r. i z moją wiedzą o wcześniejszych rozporządzeniach. Przed promocją ktoś musi jednak przeczytać § 6–10 aktu poz. 464 i nowelizację poz. 1008. Dotyczy to: kalkulatora, kwestii Pani Progowskiej, hintu pod kalkulatorem i `dla-doroslych.html`.
-2. `tresci.js`, pol7 („Nie” z przymiotnikami) – nieaktualne po reformie ortografii. Od 1.01.2026 obowiązują nowe zasady RJP: „nie” z przymiotnikami i przysłówkami w stopniu wyższym i najwyższym też piszemy razem (nielepszy, nienajgorszy) ◐. Na egzaminach w latach 2026–2030 CKE uznaje i stary, i nowy zapis ✔ [ORT]. Gra uczy więc zasady, która od roku jest stara. Samo pytanie (stopień równy) jest dobre. Proponowane `x`: „„Nie” z przymiotnikami piszesz razem: nieładny, niedobry. Od 2026 r. także w stopniu wyższym: nielepszy, nienajgorszy.”
-3. `index.html:252`, Pan Cichoń: „Woda może być. Bez etykiety…” – CKE nie wymaga butelki bez etykiety. Wymaga, żeby butelka stała na podłodze przy nodze stolika ✔ [I] PDF s. 29. Proponuję: „Woda może być. Butelka stoi na podłodze, przy nodze stolika. Arkusz ma być suchy.”
-4. `index.html:386`, Lisek (dron): „Inni ósmoklasiści to nie konkurencja – ścigasz się tylko z arkuszem.” – co do egzaminu to prawda: wynik w procentach to odsetek twoich punktów ✔ [O] PDF s. 9. W rekrutacji miejsca są jednak ograniczone, a próg zależy od innych kandydatów. Zdanie może wprowadzać w błąd. Proponuję: „Inni ósmoklasiści nie zabierają ci punktów z arkusza. Każdy dostaje tyle, ile zrobi dobrze.”
-5. `index.html:288`, Pani Kompas: „Doradztwo zawodowe masz co najmniej 10 godzin w roku. Bez ocen.” – „10 godzin w każdej z klas VII i VIII” potwierdzają źródła wtórne ◐. „Bez ocen” – nie znalazłem w żadnym źródle ?. Wyszukiwarka pokazuje też nowe ramowe plany nauczania (Dz.U. 2026 poz. 1028), których nie mogłem przeczytać. Do czasu sprawdzenia proponuję: „W 7. i 8. klasie masz zajęcia z doradztwa zawodowego. Tam pytasz o wszystko.”
-6. `index.html:304`, Pani Nawias: „Za dobry początek rozwiązania już jest punkt (serio).” – zasady mówią o „istotnym postępie”, nie o „dobrym początku” ✔ [IM] PDF s. 7. Proponuję: „Za istotny postęp w zadaniu otwartym już jest punkt (serio).”
-7. `index.html:213`, opis maszyny Dron: „Wyniki egzaminu są jawne – widać je z góry.” – jawne są wyniki zbiorcze (kraj, województwo, gmina, szkoła), nie wyniki ucznia ✔ [W] (strona wyników CKE: „Wyniki według lokalizacji szkoły”). Proponuję: „Zbiorcze wyniki szkół i gmin są jawne – widać je z góry.”
+1. `tresci.js`, pol7 („Nie” z przymiotnikami) – nieaktualne po reformie ortografii. Według nowych „Zasad pisowni i interpunkcji polskiej” RJP (obowiązują od 1.01.2026) „nie” piszemy łącznie „z przymiotnikami, także w stopniu wyższym i najwyższym, np. niedrogi, niedroższy, nienajdroższy”. Tak samo z przysłówkami odprzymiotnikowymi ✔ [RJP] PDF s. 30, pkt 4.9.1. Rozdzielnie piszemy tylko przy przeciwstawieniu („nie większy, ale największy”) ✔ [RJP] PDF s. 31, pkt 4.9.2.2. Na egzaminach 2026–2030 CKE uznaje i stary, i nowy zapis ✔ [ORT]. Gra uczy więc zasady, która od roku jest stara. Samo pytanie (stopień równy) jest dobre. Proponowane `x`: „„Nie” z przymiotnikami piszesz razem: nieładny, niedobry. Od 2026 r. także nielepszy, nienajgorszy.”
+2. `index.html:252`, Pan Cichoń: „Woda może być. Bez etykiety…” – CKE nie wymaga butelki bez etykiety. Wymaga, żeby butelka stała na podłodze przy nodze stolika ✔ [I] PDF s. 29. Proponuję: „Woda może być. Butelka stoi na podłodze, przy nodze stolika. Arkusz ma być suchy.”
+3. `index.html:386`, Lisek (dron): „Inni ósmoklasiści to nie konkurencja – ścigasz się tylko z arkuszem.” – co do egzaminu to prawda: wynik w procentach to odsetek twoich punktów ✔ [O] PDF s. 9. W rekrutacji punkty liczą się jednak wtedy, gdy kandydatów jest więcej niż wolnych miejsc ✔ [PO] art. 134 ust. 2, PDF s. 109. Zdanie może więc wprowadzać w błąd. Proponuję: „Inni ósmoklasiści nie zabierają ci punktów z arkusza. Każdy dostaje tyle, ile zrobi dobrze.”
+4. `index.html:288`, Pani Kompas: „Doradztwo zawodowe masz co najmniej 10 godzin w roku. Bez ocen.” – „10 godzin w roku” w klasie VII i w klasie VIII ✔ [RPN] PDF s. 16 (nowe ramowe plany, obowiązują od 1.09.2026). „Bez ocen” – nie znalazłem tego ani w ramowych planach, ani w rozporządzeniu o doradztwie zawodowym ✔ [DZ] ?. Proponuję: „Doradztwo zawodowe masz co najmniej 10 godzin w roku. Pytaj tam o wszystko.”
+5. `index.html:304`, Pani Nawias: „Za dobry początek rozwiązania już jest punkt (serio).” – zasady mówią o „istotnym postępie”, nie o „dobrym początku” ✔ [IM] PDF s. 7. Proponuję: „Za istotny postęp w zadaniu otwartym już jest punkt (serio).”
+6. `index.html:213`, opis maszyny Dron: „Wyniki egzaminu są jawne – widać je z góry.” – jawne są wyniki zbiorcze (kraj, województwo, gmina, szkoła), nie wyniki ucznia ✔ [W] (strona wyników CKE: „Wyniki według lokalizacji szkoły”). Proponuję: „Zbiorcze wyniki szkół i gmin są jawne – widać je z góry.”
+
+Punktacja rekrutacyjna jest w porządku. Wszystkie liczby z gry (×0,35/×0,3; 18/17/14/8/2; pasek +7; wolontariat +3; konkursy do 18) są dosłownie w Dz.U. 2025 poz. 464, § 3–7 ✔. Nowelizacja z 2026 r. (poz. 1008) zmienia tylko § 10 pkt 1 lit. c (sprawdzian predyspozycji językowych) i punktów nie dotyczy ✔. CKE też wskazuje to rozporządzenie jako obowiązujące ([O] PDF s. 4).
 
 Drobniejsze, do decyzji autorki (fakty się zgadzają, ale są uproszczone):
 
 - `index.html:307`: „Kalkulatora nie ma” – prawda dla arkusza standardowego. Wyjątek: uczeń z opinią poradni o dyskalkulii może mieć kalkulator prosty ✔ [P] PDF s. 3. Moim zdaniem można zostawić.
-- `index.html:286` i opis liceum: „4 lata i matura” – liceum daje prawo przystąpienia do matury, ale matura nie jest obowiązkowa ◐. Uproszczenie do przyjęcia.
+- `index.html:286` i opis liceum: „4 lata i matura” – ustawa: liceum „umożliwia uzyskanie świadectwa dojrzałości po zdaniu egzaminu maturalnego” ✔ [PO] art. 19 ust. 2, PDF s. 21. Matura jest więc możliwością, nie automatem. Uproszczenie do przyjęcia.
 - `index.html:250`: „Smartwatch też” – CKE pisze ogólnie o „urządzeniach telekomunikacyjnych” ✔ (słowo „smartwatch” nie pada). Smartwatch z łącznością to moim zdaniem takie urządzenie. Wyjątek: telefon z aplikacją do monitorowania zdrowia (np. przy cukrzycy) ✔ [I] PDF s. 42. Można zostawić.
+- `index.html:281`, `:803`: „Wolontariat – 3” – przepis mówi szerzej: „osiągnięcia w zakresie aktywności społecznej, w tym na rzecz środowiska szkolnego, w szczególności w formie wolontariatu”, wpisane na świadectwo ✔ [R] § 7, PDF s. 3; [PO] art. 134 ust. 2 pkt 4 lit. b. Do pomysłu na później: „wolontariat (wpisany na świadectwie)”, bo dziecko może nie wiedzieć, że liczy się dopiero wpis.
+- Laureaci i finaliści olimpiad oraz laureaci konkursów przedmiotowych wojewódzkich są przyjmowani w pierwszej kolejności, poza punktami ✔ [PO] art. 132, PDF s. 108. Gra tego nie mówi i nie musi. Zdanie „Za konkursy … do 18 punktów” jest poprawne.
 - Poza zakresem faktów: `index.html:260` „Nigdy nie zostawiaj pustych” to tryb rozkazujący, którego CLAUDE.md każe unikać w radach. Fakt jest prawdziwy.
 
 ## Źródła
@@ -35,8 +40,13 @@ Drobniejsze, do decyzji autorki (fakty się zgadzają, ale są uproszczone):
 - [IA] Informator – język angielski od 2024/2025 – https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informatory/2025/standard/Informator_P1_2025_angielski.pdf ✔
 - [ORT] Informacja dyrektora CKE z 20.08.2025 o ocenianiu ortografii (2026–2030 obie pisownie) – https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/komunikaty/2026/komunikaty/20250820%20Ortografia%20na%20egzaminach.pdf ✔
 - [W] Wstępna informacja o wynikach egzaminu ósmoklasisty 2026 (3.07.2026) – https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informacje_o_wynikach/2026/20260703%20Informacja%20wst%C4%99pna%20E8_26.pdf ✔
-- Wtórne ◐ (rekrutacja, ortografia, doradztwo – z wyszukiwarki, pełnych tekstów nie czytałem): https://www.gov.pl/web/uw-pomorski/od-1-stycznia-2026-r---ortografia-i-interpunkcja-po-nowemu , https://www.wroclaw.pl/dla-mieszkanca/rekrutacja-do-szkol-ponadpodstawowych-2026-zmiany , https://www.otouczelnie.pl/news/1290/Rekrutacja-do-szkol-ponadpodstawowych-najwazniejsze-zasady-i-terminy-w-2026-roku , https://www.sp1.siedlce.pl/rekrutacja/zasady_rekrutacji_do_szkol%20ponad_2026_2027.pdf , https://sp15.tarnow.pl/images/pdf/2025-2026/WSDZ._SP15.pdf
-- Niedostępne z tego środowiska (zablokowane hosty): isap.sejm.gov.pl, eli.gov.pl, api.sejm.gov.pl, rjp.pan.pl, sjp.pwn.pl, kuratorium.waw.pl, ko.olsztyn.pl. Dlatego nie przeczytałem: Dz.U. 2025 poz. 464 (rekrutacja), Dz.U. 2026 poz. 1008 (jej nowelizacja), ustawy Prawo oświatowe (art. 18 – długość nauki, art. 158 – listy przyjętych), rozporządzeń o doradztwie zawodowym i ramowych planach nauczania ani uchwał RJP.
+- [R] Rozporządzenie Ministra Edukacji z 3.04.2025 w sprawie przeprowadzania postępowania rekrutacyjnego… (Dz.U. 2025 poz. 464) – https://eli.gov.pl/eli/DU/2025/464 ✔ (PDF od autorki)
+- [R26] Rozporządzenie zmieniające z 23.07.2026 (Dz.U. 2026 poz. 1008) – https://eli.gov.pl/eli/DU/2026/1008 ✔ (PDF od autorki; zmienia tylko § 10 pkt 1 lit. c)
+- [PO] Ustawa – Prawo oświatowe, tekst jednolity Dz.U. 2026 poz. 820 – https://api.sejm.gov.pl/eli/acts/DU/2026/820/text.pdf ✔. Późniejsze nowelizacje (Dz.U. 2026 poz. 904 i 1036) nie dotyczą art. 18, 19, 132, 134 ani 158 – sprawdziłem, które artykuły zmieniają.
+- [RPN] Rozporządzenie Ministra Edukacji z 22.07.2026 w sprawie ramowych planów nauczania (Dz.U. 2026 poz. 1028, od 1.09.2026) – https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text.pdf ✔
+- [DZ] Rozporządzenie MEN z 12.02.2019 w sprawie doradztwa zawodowego (Dz.U. 2019 poz. 325, obowiązuje) – https://api.sejm.gov.pl/eli/acts/DU/2019/325/text.pdf ✔ (przeszukałem pod kątem ocen i godzin)
+- [RJP] Rada Języka Polskiego, „Zasady pisowni i interpunkcji polskiej” (wersja jednolita, załącznik do komunikatu z 7.11.2025) – https://rjp.pan.pl/app/uploads/2026/03/Zalacznik-do-komunikatu-11-25-wersja-ostateczna-jednolita.pdf ✔
+- Niedostępne: strony kuratoriów (kuratorium.waw.pl, ko.olsztyn.pl) – po aktach prawnych nie były już potrzebne.
 
 ## Tabela
 
@@ -60,7 +70,7 @@ Drobniejsze, do decyzji autorki (fakty się zgadzają, ale są uproszczone):
 |---|---|---|
 | `index.html:250` „Telefon zostaje za drzwiami. Smartwatch też. Inaczej ten przedmiot piszesz jeszcze raz, w czerwcu.” | wniesienie urządzenia telekomunikacyjnego = przerwanie i unieważnienie (wyjątek: aplikacja do monitorowania zdrowia); uczeń pisze ponownie w terminie dodatkowym – [I] PDF s. 42 (pkt 5.4.1 i 5.4.3); termin dodatkowy 9–11.06.2027 – [H] PDF s. 3 | ✔ (słowo „smartwatch” nie pada – patrz „drobniejsze”) |
 | `index.html:251` „Jestem z innej szkoły. I nie uczę przedmiotu, który dziś piszesz.” | w zespole nadzorującym co najmniej 2 nauczycieli, w tym co najmniej jeden z innej szkoły; nie może w nim być nauczyciel przedmiotu, z którego jest egzamin – [I] PDF s. 23–24 (pkt 3.5.8 i 3.5.12) | ✔ |
-| `index.html:252` „Woda może być. Bez etykiety, żeby nikt nie podejrzewał ściągi na butelce.” | „Zdający mogą również wnieść … butelkę wody”, butelka ma stać na podłodze przy nodze stolika – [I] PDF s. 29; o etykiecie nic | ✘ / ? – „bez etykiety” niepotwierdzone; poprawka w punkcie 3 listy |
+| `index.html:252` „Woda może być. Bez etykiety, żeby nikt nie podejrzewał ściągi na butelce.” | „Zdający mogą również wnieść … butelkę wody”, butelka ma stać na podłodze przy nodze stolika – [I] PDF s. 29; o etykiecie nic | ✘ / ? – „bez etykiety” niepotwierdzone; poprawka w punkcie 2 listy |
 | `index.html:254` „Siedzisz sam przy stoliku. Na blacie tylko arkusz i dozwolone przybory.” | „każdy uczeń pracuje przy osobnym stoliku” – [I] PDF s. 27; przybory z [P] | ✔ |
 | `index.html:255` „Nie wolno mi nic tłumaczyć w zadaniach.” | „uczniom nie udziela się żadnych wyjaśnień dotyczących zadań … ani ich nie komentuje” (odpowiedzi tylko o kodowaniu i instrukcji) – [I] PDF s. 30 | ✔ |
 | `index.html:256` „Wyjść z sali można tylko za zgodą komisji.” | uczniowie nie powinni opuszczać sali; w uzasadnionych przypadkach zgodę daje przewodniczący zespołu nadzorującego – [I] PDF s. 30 | ✔ |
@@ -76,14 +86,14 @@ Drobniejsze, do decyzji autorki (fakty się zgadzają, ale są uproszczone):
 | `index.html:260` „Za złą odpowiedź masz 0. Za pustą też 0.” oraz `tresci.js` x41 | zadania zamknięte: 0 pkt za odpowiedź niepoprawną albo brak – [IM] PDF s. 6, [IA] PDF s. 10, [IP] PDF s. 9 | ✔ |
 | `index.html:264` „W matmie zadania zamknięte to mniej więcej połowa punktów.” | zamknięte 14–15 pkt z 30, „ok. 50%” – [IM] PDF s. 6 | ✔ |
 | `index.html:265` „W matmie i angielskim zamknięte to punkt albo zero.” | matematyka: 1/0 – [IM] PDF s. 6; angielski: 1/0 – [IA] PDF s. 10 (na polskim bywają zamknięte za 2 pkt – [IP] PDF s. 9, dlatego dobrze, że zdanie mówi tylko o matmie i angielskim) | ✔ |
-| `index.html:304` „Za dobry początek rozwiązania już jest punkt (serio).” | 1 pkt za „istotny postęp” – [IM] PDF s. 7 | ✘ (nieprecyzyjne) – poprawka w punkcie 6 listy |
+| `index.html:304` „Za dobry początek rozwiązania już jest punkt (serio).” | 1 pkt za „istotny postęp” – [IM] PDF s. 7 | ✘ (nieprecyzyjne) – poprawka w punkcie 5 listy |
 | `index.html:305` i `tresci.js` x40 „Inna metoda niż w kluczu? Jeśli poprawna, masz pełne punkty.” | „Za każde poprawne rozwiązanie przyznaje się maksymalną liczbę punktów, nawet jeżeli … sposób rozwiązania nie został uwzględniony w zasadach oceniania” – [IM] PDF s. 6 | ✔ |
 | `index.html:306` „Punkty są za postęp, nie tylko za wynik.” oraz `tresci.js` x39 (istotny postęp = 1 pkt, pokonanie zasadniczych trudności = 2 pkt, zadanie za 3 pkt) | skala 3/2/1/0 i 2/1/0 – [IM] PDF s. 7 | ✔ |
 | `index.html:384` Lisek (CKE): „Punkt bywa za sam dobry pomysł … Puste miejsce na rozwiązanie zawsze daje zero.” | j.w.; 0 pkt za brak rozwiązania – [IM] PDF s. 7 | ✔ („dobry pomysł” to luźniej niż „istotny postęp”, ale „bywa” łagodzi – można zostawić) |
 | `index.html:316`, `index.html:368` (reveal), `dla-doroslych.html` – arkusze, odpowiedzi i zasady oceniania są jawne i darmowe | CKE publikuje informatory, arkusze i zasady oceniania; egzaminatorzy stosują „jednolite dla całego kraju zasady oceniania” – [O] PDF s. 8; strona arkuszy cke.gov.pl | ✔ |
 | `index.html:370` „Egzamin co roku sprawdza te same umiejętności w podobny sposób.” | stały opis arkusza w informatorach od 2024/2025 – [IP], [IM], [IA] | ✔ |
-| `index.html:386` „punkty nie są rozdzielane między uczniów … Inni ósmoklasiści to nie konkurencja” | wynik w procentach = odsetek własnych punktów – [O] PDF s. 9; w rekrutacji o przyjęciu decyduje liczba punktów przy ograniczonej liczbie miejsc ◐ | ✘ (częściowo) – poprawka w punkcie 4 listy |
-| `index.html:213` opis Drona: „Wyniki egzaminu są jawne” | CKE publikuje wyniki zbiorcze, w tym „według lokalizacji szkoły” – [W] i strona https://cke.gov.pl/egzamin-osmoklasisty/wyniki/ | ✘ (nieprecyzyjne) – poprawka w punkcie 7 listy |
+| `index.html:386` „punkty nie są rozdzielane między uczniów … Inni ósmoklasiści to nie konkurencja” | wynik w procentach = odsetek własnych punktów – [O] PDF s. 9; gdy kandydatów jest więcej niż miejsc, decydują punkty – [PO] art. 134 ust. 2 | ✘ (częściowo) – poprawka w punkcie 3 listy |
+| `index.html:213` opis Drona: „Wyniki egzaminu są jawne” | CKE publikuje wyniki zbiorcze, w tym „według lokalizacji szkoły” – [W] i strona https://cke.gov.pl/egzamin-osmoklasisty/wyniki/ | ✘ (nieprecyzyjne) – poprawka w punkcie 6 listy |
 
 ### Polski – wypracowanie
 
@@ -99,7 +109,7 @@ Drobniejsze, do decyzji autorki (fakty się zgadzają, ale są uproszczone):
 | `index.html:301` „Gra komputerowa to nie lektura.” oraz x32 | „Za utwór literacki … nie uznaje się powieści obrazkowej, mangi, scenariusza filmowego, gry komputerowej” – [IP] PDF s. 15 | ✔ |
 | `index.html:302` „Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.” oraz x31 (1 błąd = 2 pkt, 2–3 = 1 pkt, dysleksja łagodniej) | 2 pkt: najwyżej 1 błąd; 1 pkt: 2–3; 0 pkt: 4 i więcej; uczniowie ze specyficznymi trudnościami: 3 / 4–6 / 7+ – [IP] PDF s. 13 | ✔ |
 | `index.html:297` „Sprawdzaj swoje arkusze z zasadami oceniania CKE, nie tylko z kluczem.” | zasady oceniania są publikowane razem z arkuszami – strona arkuszy CKE | ✔ (rada) |
-| `tresci.js` pol7 „W stopniu wyższym i najwyższym – osobno: nie lepszy, nie najgorszy.” | od 1.01.2026 nowe zasady RJP: łącznie (nielepszy, nienajgorszy) ◐; na egzaminach 2026–2030 akceptowane obie pisownie – [ORT] | ✘ (nieaktualne) – poprawka w punkcie 2 listy |
+| `tresci.js` pol7 „W stopniu wyższym i najwyższym – osobno: nie lepszy, nie najgorszy.” | „Łącznie pisze się nie … z przymiotnikami, także w stopniu wyższym i najwyższym, np. niedrogi, niedroższy, nienajdroższy” – [RJP] PDF s. 30; na egzaminach 2026–2030 akceptowane obie pisownie – [ORT] | ✘ (nieaktualne) – poprawka w punkcie 1 listy |
 
 ### Angielski – e-mail
 
@@ -114,31 +124,31 @@ Drobniejsze, do decyzji autorki (fakty się zgadzają, ale są uproszczone):
 
 ### Rekrutacja i szkoły (zakładka Przyszłość, Pani Progowska, Pani Kompas)
 
-Żadnego z tych zdań nie sprawdziłem w tekście aktu prawnego (zablokowane hosty, patrz punkt 1 listy). Akt właściwy: Dz.U. 2025 poz. 464 ✔ (wskazuje go CKE: [O] PDF s. 4); możliwa zmiana: Dz.U. 2026 poz. 1008 ◐ (treść nieznana).
-
-| Co mówi gra | Co mówią źródła | Status |
+| Co mówi gra | Co mówi źródło | Status |
 |---|---|---|
-| `index.html:277`, `:795` „do 200 punktów. Połowa egzamin, połowa świadectwo.” | 100 + 100 ◐ (źródła wtórne 2026: otouczelnie.pl, wroclaw.pl, sp1.siedlce.pl) | ? – zgodne ze źródłami wtórnymi, niesprawdzone w akcie |
-| `index.html:278`, `:807`, `:841`, `dla-doroslych.html` „Polski i matma ×0,35, angielski ×0,3.” | polski i matematyka ×0,35, język obcy ×0,3 ◐ | ? – j.w. |
-| `index.html:279` „Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.” | polski, matematyka + dwa obowiązkowe zajęcia edukacyjne wskazane przez dyrektora szkoły ◐ | ? – j.w. |
-| `index.html:280`, `:789` (GRADE_PTS) 18/17/14/8/2 | celujący 18, bardzo dobry 17, dobry 14, dostateczny 8, dopuszczający 2 ◐ | ? – j.w. |
-| `index.html:281`, `:802` „Pasek … 7 punktów.” | świadectwo z wyróżnieniem 7 pkt ◐ | ? – j.w. |
-| `index.html:281`, `:803` „Wolontariat – 3.” | 3 pkt za osiągnięcia w aktywności na rzecz innych ludzi, zwłaszcza wolontariat, wpisane na świadectwo ◐ | ? – j.w. (warunek wpisu na świadectwie gra pomija – to uproszczenie) |
-| `index.html:807` „Za konkursy można dostać jeszcze do 18 punktów.” | konkursy i zawody łącznie maks. 18 pkt ◐ | ? – j.w. |
-| `index.html:282`, `:382`, `:833` progi z zeszłego roku są publiczne; „zwykle publikują je szkoły albo miasta” | listy przyjętych zawierają najniższą liczbę punktów uprawniającą do przyjęcia (Prawo oświatowe, art. 158) – z mojej wiedzy ◐; progi publikują szkoły, miasta i kuratoria ◐ | ? – nie sprawdzone w ustawie |
-| `index.html:795` „próg: ile punktów miała osoba, która dostała się jako ostatnia” | j.w. ◐ | ? |
-| `index.html:283`, `:286`, `:287`, `:810–813` liceum 4 lata, technikum 5, branżowa I stopnia 3; po branżowej II stopnia matura | Prawo oświatowe art. 18 – z mojej wiedzy ◐ | ? – nie sprawdzone w ustawie (host zablokowany); bardzo mało prawdopodobne, że jest inaczej |
-| `index.html:288` „Doradztwo zawodowe … co najmniej 10 godzin w roku. Bez ocen.” | 10 godzin w roku w klasie VII i VIII ◐ (ramowe plany nauczania wg wyszukiwarki; dokument szkoły sp15.tarnow.pl); „bez ocen” – brak źródła | ? – poprawka w punkcie 5 listy |
-| `index.html:317` „W 7. i 8. klasie masz doradztwo zawodowe.” | j.w. ◐ | ◐ zgodne |
-| `index.html:836` „Szkoły robią dni otwarte, zwykle od marca do maja.” | brak źródła oficjalnego; to obserwacja (dni otwarte organizują szkoły same) | ? – uczciwie sformułowane („zwykle”), zostawiłbym |
+| `index.html:277`, `:795` „do 200 punktów. Połowa egzamin, połowa świadectwo.” | egzamin: 3 × 100% × współczynniki = maks. 100; świadectwo: 4 oceny × 18 + 7 + 3 + 18 = maks. 100 – wynika z [R] § 3–7, PDF s. 2–3 | ✔ (wyliczenie z przepisów) |
+| `index.html:278`, `:807`, `:841`, `dla-doroslych.html` „Polski i matma ×0,35, angielski ×0,3.” | „języka polskiego i matematyki – mnoży się przez 0,35; języka obcego nowożytnego – mnoży się przez 0,3” – [R] § 3, PDF s. 2 | ✔ |
+| `index.html:279` „Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.” | „oceny z języka polskiego i matematyki oraz z dwóch obowiązkowych zajęć edukacyjnych ustalonych przez dyrektora danej szkoły” – [PO] art. 134 ust. 2 pkt 2, PDF s. 109 | ✔ |
+| `index.html:280`, `:789` (GRADE_PTS) 18/17/14/8/2 | celujący 18, bardzo dobry 17, dobry 14, dostateczny 8, dopuszczający 2 – [R] § 4, PDF s. 2 | ✔ |
+| `index.html:281`, `:802` „Pasek … 7 punktów.” | „Za świadectwo ukończenia szkoły podstawowej z wyróżnieniem … przyznaje się 7 punktów” – [R] § 5, PDF s. 2 | ✔ |
+| `index.html:281`, `:803` „Wolontariat – 3.” | 3 pkt za „osiągnięcia w zakresie aktywności społecznej, w tym na rzecz środowiska szkolnego, w szczególności w formie wolontariatu” – [R] § 7, PDF s. 3; muszą być wymienione na świadectwie – [PO] art. 134 ust. 2 pkt 4 lit. b | ✔ (uproszczenie – patrz „drobniejsze”) |
+| `index.html:807` „Za konkursy można dostać jeszcze do 18 punktów.” | „maksymalna liczba punktów możliwych do przyznania za wszystkie osiągnięcia wynosi 18” – [R] § 6 ust. 2, PDF s. 3 | ✔ |
+| `index.html:841` kalkulator liczy punkty dla każdego ucznia | punkty decydują, gdy kandydatów jest więcej niż wolnych miejsc – [PO] art. 134 ust. 2, PDF s. 109 | ✔ (w praktyce tak jest w większości szkół; gra tego nie musi tłumaczyć) |
+| `index.html:282`, `:382`, `:833` progi z zeszłego roku są publiczne; „zwykle publikują je szkoły albo miasta” | listy przyjętych wywiesza się w szkole i „zawierają … najniższą liczbę punktów, która uprawnia do przyjęcia” – [PO] art. 158 ust. 4, PDF s. 124. Publikacja w internecie przez miasta i szkoły to zwyczaj, nie obowiązek ◐ | ✔ |
+| `index.html:795` „próg: ile punktów miała osoba, która dostała się jako ostatnia” | „najniższa liczba punktów, która uprawnia do przyjęcia” – j.w. | ✔ |
+| `index.html:283`, `:286`, `:287`, `:810–813` liceum 4 lata, technikum 5, branżowa I stopnia 3 | „czteroletnie liceum ogólnokształcące, pięcioletnie technikum, trzyletnią branżową szkołę I stopnia … dwuletnią branżową szkołę II stopnia” – [PO] art. 18 ust. 1 pkt 2, PDF s. 20 | ✔ |
+| `index.html:813` branżowa I stopnia → branżowa II stopnia → matura; technikum: matura + zawód (egzaminy zawodowe) | branżowa II stopnia „umożliwia uzyskanie dyplomu zawodowego … oraz uzyskanie świadectwa dojrzałości po zdaniu egzaminu maturalnego”; technikum – dyplom zawodowy po egzaminach zawodowych i świadectwo dojrzałości – [PO] art. 19 ust. 2 pkt 3–5, PDF s. 21 | ✔ |
+| `index.html:288` „Doradztwo zawodowe … co najmniej 10 godzin w roku. Bez ocen.” | klasy VII i VIII: „Zajęcia z zakresu doradztwa zawodowego – 10 godzin w roku” jako minimalny wymiar – [RPN] PDF s. 16; o ocenach nic w [RPN] ani [DZ] | ✔ 10 h / ? „bez ocen” – poprawka w punkcie 4 listy |
+| `index.html:317` „W 7. i 8. klasie masz doradztwo zawodowe.” | j.w. – [RPN] PDF s. 16 | ✔ |
+| `index.html:836` „Szkoły robią dni otwarte, zwykle od marca do maja.” | brak źródła oficjalnego; dni otwarte organizują szkoły same | ? – uczciwie sformułowane („zwykle”), zostawiłbym |
 
 ### `dla-doroslych.html`
 
 | Co mówi strona | Źródło | Status |
 |---|---|---|
 | „CKE publikuje informatory, arkusze z poprzednich lat i zasady oceniania” | [O] PDF s. 8; strony informatorów i arkuszy CKE | ✔ |
-| kalkulator: „polski i matematyka × 0,35, angielski × 0,3; świadectwo: oceny, czerwony pasek, wolontariat” | jak w sekcji Rekrutacja | ? – do sprawdzenia razem z punktem 1 listy |
-| „Doradztwo zawodowe w 7. i 8. klasie” | ◐ | ◐ zgodne |
+| kalkulator: „polski i matematyka × 0,35, angielski × 0,3; świadectwo: oceny, czerwony pasek, wolontariat” | [R] § 3–5 i 7 | ✔ |
+| „Doradztwo zawodowe w 7. i 8. klasie” | [RPN] PDF s. 16 | ✔ |
 
 ## Czego nie sprawdzałem i dlaczego
 
