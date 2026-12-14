@@ -37,14 +37,9 @@ Wszystkie osiem poprawek czeka gotowe na gałęzi `poprawki-faktow` (sprawdzone,
 
 17. Hasło. Przy otwartej rejestracji dziecko, które zapomni hasła, nie ma kogo poprosić („napisz do osoby, która dała ci link” – takiej osoby nie ma). Bez maila nie da się tego naprawić, a maili nie zbieramy. Propozycja: przy zakładaniu konta jedno zdanie „Hasła nie da się odzyskać. Pozwól telefonowi je zapamiętać.”, a komunikat o złym haśle bez „osoby od linku”. Postęp i tak zostaje w telefonie.
 
-## D. Publikacja (plan na ten tydzień, skrót)
+## D. Publikacja
 
-- Do nauczycieli i doradców nie pisać w tygodniu próbnego – są zajęci. Najlepiej 17–22.12 albo 4–15.01.
-- Dziś–jutro: poprosić 1–2 rodziców z grupy testowej o wklejenie krótkiego posta w klasowej grupie; dzieciom wysłać gotowy tekst „jeśli chcesz, podeślij komuś”. Bez nagród za polecenie.
-- Później: lokalne grupy rodziców (najpierw zapytać admina), mail do poradni psychologiczno-pedagogicznej w powiecie (prowadzi sieć szkolnych doradców), ewentualnie konto gry na TikToku z nagraniem ekranu.
-- Nie używać logo CKE ani słów „oficjalne”, „zgodne z CKE”.
-- Gotowe teksty postów i maili są w `docs/plan-publikacji.md` (linki już na gra101.app).
-- Pytania z planu: czy zgadzasz się na nazwisko w lokalnej prasie; czy zakładamy konto na TikToku; czy dawać szkołom osobne kody grup.
+Nieaktualne – plan poszedł dalej w czacie publikacji (decyzje z 14.12.2026 są w `docs/plan-publikacji.md`).
 
 ## E. Czeka na Misię
 
