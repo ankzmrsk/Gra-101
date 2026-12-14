@@ -6,6 +6,12 @@ Ogólnie: teksty są w dobrym tonie, typografia czysta (cudzysłowy, półpauzy,
 
 Oznaczenia: ✔ sprawdzone w źródle, ◐ do sprawdzenia, bez znaczka – sprawa języka lub tonu.
 
+## Decyzje autorki (14.12.2026)
+
+- Wdrożone: finał („masz swój plan” + motto, bez „Mało kto dochodzi”), doradztwo u Pani Ministry, „Zapytaj kogoś starszego…”, „Łatwiej się uczyć, gdy wiesz, po co. Tu widać, po co.”, hasło (nowe konto na tym samym telefonie przejmuje postęp; podpowiedź przy zakładaniu konta).
+- Odrzucone: zamiana trybu rozkazującego na bezosobowy (pkt 7, 8 i 9 w części opartej na tym argumencie), skracanie powtórzeń „Egzamin to drzwi, nie cel” (to motto), nowa kwestia o centylu (bardziej porównująca niż oryginał – oryginał zostaje).
+- Do ustalenia: pkt 10 (180 słów).
+
 ## 10 najważniejszych
 
 1. **tresci.js, pojęcie „„Nie” z przymiotnikami” (pol7)** ✔

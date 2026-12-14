@@ -314,7 +314,7 @@ const PEOPLE = [
  {id:'ministra', name:'Pani Ministra Agata Setna', role:'edukacji (całkiem zmyślona)', desc:'Zaangażowana na 101%. Zawsze ma zeszyt w kratkę.', min:220, hair:'#2e5e46', power:'wszystko ×2', lines:[
   'Nie pytam, czy dasz radę. Pytam, którą szkołę wybierasz.',
   'Arkusze, odpowiedzi i zasady oceniania są jawne. Każdy może je przeczytać.',
-  'W 7. i 8. klasie masz doradztwo zawodowe. Wykorzystaj je, pytaj o wszystko.',
+  'W 7. i 8. klasie masz doradztwo zawodowe. Tam wolno pytać nawet o „nie wiem”.',
   '100% to sufit arkusza. 101. procent to twój własny plan.',
   'Kawałek dziennie wystarczy. Mózg lubi powtórki, nie maratony.',
   'Zrób w domu cały arkusz z zegarkiem. W maju nic cię nie zaskoczy.',
@@ -323,7 +323,7 @@ const PEOPLE = [
   'Szybsze serce to nie panika. To organizm, który się szykuje.',
   'Zrób sobie przerwę. Wypoczęta głowa liczy szybciej.',
   'Nie porównuj się z innymi. Twój procent zależy tylko od twoich odpowiedzi.',
-  'Zapytaj starszego kolegę, jak jest w jego szkole. To najlepszy research.']},
+  'Zapytaj kogoś starszego, jak jest w jego szkole. To najlepszy research.']},
 ];
 // cena postaci: ok. 5 minut obecnej pracy fabryki, każda kolejna postać o połowę droższa od poprzedniej.
 // Liczona na bieżąco, więc po próbnym egzaminie (reset maszyn) ceny spadają, a kolejność zostaje.
@@ -393,7 +393,7 @@ const MSGS = [
  {id:'sto',    from:'Lisek', c:() => ownedCount() === CARDS.length,
   text:"Licznik stanął na 100%. Dalej się nie da – tak mówi system. Ale 101. procent nie stoi w żadnym arkuszu. Jest w zakładce Przyszłość. Chodź."},
  {id:'final101', from:'Lisek', c:() => finalDone(),
-  text:"101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel. Mało kto dochodzi aż tutaj. Serio."},
+  text:"101%. Tego nie mierzy żaden arkusz: masz swój plan. Egzamin to drzwi, nie cel."},
  {id:'d67', from:'Lisek', c:() => Math.ceil((EXAM_DATE - Date.now()) / 864e5) === 67,
   text:"Do egzaminu zostało sześćdziesiąt siedem dni. Nic nie mówię."},
  {id:'final1', from:'Lisek', c:() => S.gens.kosmos >= 1 && ownedCount() < CARDS.length,
@@ -793,7 +793,7 @@ function renderPrz(){
   const sel = k => `<select data-grade="${k}">${Object.entries(GRADE_PTS).map(([v,l]) => `<option value="${v}" ${S.grades[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
   let h = (finalOpen() ? `<div id="finalWrap">${finalBox()}</div>` : '') + `<h2>Po co te procenty?</h2>
   <div class="hint">Po ósmej klasie wybierasz szkołę. Do szkoły dostajesz się za punkty – maksymalnie 200. Połowa to egzamin, połowa to świadectwo. Każda szkoła i każda klasa ma swój próg: ile punktów miała osoba, która dostała się jako ostatnia.</div>
-  <div class="hint">Mózg lepiej pamięta to, o czym wie, do czego się przyda. Stąd ta zakładka.</div>
+  <div class="hint">Łatwiej się uczyć, gdy wiesz, po co. Tu widać, po co.</div>
   <div class="box"><h3 style="margin-top:0">Kalkulator punktów</h3>
    <div class="hint">Suwaki startują od twojego opanowania w grze. Przesuń je i zobacz, co się zmienia.</div>
    ${['pol','mat','ang'].map(k => `<label>${SUBJ[k] === 'Matma' ? 'Matematyka' : SUBJ[k]} na egzaminie: <span data-sv="${k}">${sliders[k]}</span>%<input type="range" min="0" max="100" value="${sliders[k]}" data-sl="${k}"></label>`).join('')}
@@ -823,7 +823,7 @@ function finalBox(){
   if (finalDone()){
     const dr = (drogi.find(d => d[0] === f.droga) || [])[1];
     const plan = [dr, typeof f.prog === 'number' ? `cel: ${f.prog} pkt` : '', typeof f.dzien === 'string' ? 'dzień otwarty: ' + new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'}) : ''].filter(Boolean).join(' · ');
-    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: wiesz, dokąd idziesz i co trzeba zrobić. Egzamin to drzwi, nie cel. Mózg dojrzewa mniej więcej do 21.–25. roku życia – masz czas na zmiany.</div>
+    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: masz swój plan. Egzamin to drzwi, nie cel. Mózg dojrzewa mniej więcej do 21.–25. roku życia – masz czas na zmiany.</div>
       <button class="report" data-final="reset">zmień plan</button></div>`;
   }
   h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki.</div>`;
@@ -1471,7 +1471,7 @@ function accountStart(err){
       const r = await rpc('sign_in', {p_login:$('lu').value.trim(), p_pass:$('lp').value});
       if (!r.ok){
         if (r.err === 'locked') return accountStart(`Za dużo prób. Spróbuj za ${Math.ceil(r.wait/60)} min.`);
-        return accountStart('Zły login albo hasło. Nie pamiętasz hasła? Napisz do osoby, która dała ci link do gry – ustawi ci nowe.');
+        return accountStart('Zły login albo hasło. Nie pamiętasz hasła? Na tym telefonie załóż nowe konto – postęp z telefonu przejdzie na nie. Masz kod grupy? Osoba, która ci go dała, ustawi nowe hasło.');
       }
       finishLogin(r, false);
     } catch(err){ accountStart('Nie mogę połączyć się z serwerem. Sprawdź internet i spróbuj jeszcze raz.'); }
@@ -1488,7 +1488,7 @@ function registerForm(err, keep){
       <label>Hasło <span class="hint">(co najmniej 6 znaków)</span><input type="password" name="password" id="rp" autocomplete="new-password" required minlength="6" maxlength="72"></label>
       ${showPass}
       <div class="err">${err || ''}</div>
-      <div class="hint" style="margin:6px 0">Zapisujemy tylko login, zaszyfrowane hasło i postęp gry. Zakładając konto, zgadzasz się na <a href="regulamin.html">regulamin</a> (krótki, serio). <a href="prywatnosc.html">Więcej o prywatności</a></div>
+      <div class="hint" style="margin:6px 0">Zapisujemy tylko login, zaszyfrowane hasło i postęp gry. Bez maila nie wyślemy ci nowego hasła, więc pozwól przeglądarce je zapamiętać. Zakładając konto, zgadzasz się na <a href="regulamin.html">regulamin</a> (krótki, serio). <a href="prywatnosc.html">Więcej o prywatności</a></div>
       <button class="btn wide" type="submit" id="rgo">Załóż konto</button>
     </form>
     <div style="height:10px"></div><button class="btn sec wide" id="tolog">Mam już konto</button>`);
