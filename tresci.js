@@ -81,7 +81,7 @@ const EXTRA = [
  {s:"mat", q:"Ile minut to 2,5 godziny?", o:["150","250","130","25"], w:"2 · 60 + 30 = 150."},
  {s:"mat", q:"Jaką liczbę oznacza XIV?", o:["14","16","9","104"], w:"X = 10, IV = 4."},
  {s:"mat", q:"Zaokrąglij 3,46 do części dziesiątych.", o:["3,5","3,4","3,0","4"], w:"Cyfra setnych to 6, więc zaokrąglamy w górę."},
- {s:"mat", q:"Który ułamek jest największy?", o:["3/4","2/3","3/5","1/2"], w:"0,75 > 0,67 > 0,6 > 0,5."},
+ {s:"mat", q:"Który ułamek jest największy?", o:["3/4","2/3","3/5","1/2"], w:"0,75 > ok. 0,67 > 0,6 > 0,5."},
  {s:"pol", q:"Kto jest autorem „Zemsty”?", o:["Aleksander Fredro","Adam Mickiewicz","Juliusz Słowacki","Henryk Sienkiewicz"], w:"„Zemsta” to komedia Aleksandra Fredry."},
  {s:"pol", q:"Kto napisał „Opowieść wigilijną”?", o:["Charles Dickens","Antoine de Saint-Exupéry","J.R.R. Tolkien","Mark Twain"], w:"Charles Dickens, Anglik, XIX wiek."},
  {s:"pol", q:"Kto napisał „Kamienie na szaniec”?", o:["Aleksander Kamiński","Bolesław Prus","Stefan Żeromski","Henryk Sienkiewicz"], w:"Aleksander Kamiński."},

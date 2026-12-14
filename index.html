@@ -282,14 +282,14 @@ const PEOPLE = [
   'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
   'Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.',
   'Szóstka na świadectwie to 18 punktów, piątka 17, czwórka 14.',
-  'Pasek na świadectwie to 7 punktów. Wolontariat – 3.',
+  'Pasek na świadectwie to 7 punktów. Wolontariat wpisany na świadectwo to 3 punkty.',
   'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
   'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
   'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
  {id:'doradczyni', name:'Pani Izabela Kompas', role:'doradczyni zawodowa', desc:'Na biurku kompas. Mówi, że to nie żart.', min:80, hair:'#7a4fa0', power:'wszystko +20%', lines:[
   'Liceum: 4 lata i matura. Technikum: 5 lat, matura i zawód.',
   'Branżówka I stopnia: 3 lata i zawód. Potem możesz iść dalej.',
-  'Doradztwo zawodowe masz co najmniej 10 godzin w roku. Bez ocen.',
+  'W 7. i 8. klasie masz zajęcia z doradztwa zawodowego. Tam pytasz o wszystko.',
   'Sprawdź zeszłoroczne progi w swoim mieście. To liczby, nie wyroki.',
   'Rada jest po to, żeby złożyć z niej własny plan. Nie musisz jej kopiować.']},
  {id:'egzaminator', name:'Pan Tadeusz Akapitowski', role:'egzaminator, sprawdza wypracowania', desc:'Tadeusz, ale nie Pan Tadeusz. Kocha akapity.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
@@ -305,7 +305,7 @@ const PEOPLE = [
   'Gra komputerowa to nie lektura. Wiem, szkoda.',
   'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
  {id:'nawias', name:'Pani Lucyna Nawias', role:'egzaminatorka z matematyki', desc:'Zawsze domyka nawiasy. Też w rozmowie (serio).', min:125, hair:'#3a7bd5', power:'maszyny +2% za każde pojęcie z matmy', lines:[
-  'Za dobry początek rozwiązania już jest punkt (serio).',
+  'Za istotny postęp w zadaniu już jest punkt (serio).',
   'Inna metoda niż w kluczu? Jeśli poprawna, masz pełne punkty.',
   'Zapisuj obliczenia. Punkty są za postęp, nie tylko za wynik.',
   'Matma trwa 125 minut. Kalkulatora nie ma (niestety), więc ćwicz liczenie.']},
@@ -387,7 +387,7 @@ const MSGS = [
  {id:'cke', from:'Lisek', c:() => S.gens.cke >= 1,
   text:"Centrala CKE. Razem z arkuszami powstają tu zasady oceniania – dokładna lista, za co egzaminator daje punkt. Też są publiczne. Hack z nich: w otwartym zadaniu z matmy zapisuj, jak liczysz. Punkt bywa za sam dobry pomysł, nawet gdy wynik wyjdzie zły. Puste miejsce na rozwiązanie zawsze daje zero punktów."},
  {id:'polska', from:'Lisek', c:() => S.gens.polska >= 1,
-  text:"Z lotu ptaka widać coś ważnego: na egzaminie punkty nie są rozdzielane między uczniów. Każdy dostaje tyle, ile zadań zrobi dobrze. Jeśli wszyscy napiszą świetnie, wszyscy dostaną dużo punktów. Inni ósmoklasiści to nie konkurencja – ścigasz się tylko z arkuszem."},
+  text:"Z lotu ptaka widać coś ważnego: na egzaminie punkty nie są rozdzielane między uczniów. Każdy dostaje tyle, ile zadań zrobi dobrze. Jeśli wszyscy napiszą świetnie, wszyscy dostaną dużo punktów. Inni ósmoklasiści nie zabierają ci punktów z arkusza – ścigasz się tylko z nim."},
  {id:'strato', from:'Lisek', c:() => S.gens.strato >= 1,
   text:"Ze stratosfery widać szkoły w innych miastach. Czasem ta, która uczy tego, co cię naprawdę kręci, jest godzinę autobusem dalej. Albo ma internat. Nie musisz jej wybrać. Warto tylko wiedzieć, że istnieje."},
  {id:'kosmos', from:'Lisek', c:() => S.gens.kosmos >= 1,
@@ -804,7 +804,7 @@ function renderPrz(){
    <h3>Świadectwo</h3>
    <div class="grid2"><label>Polski ${sel('pol')}</label><label>Matematyka ${sel('mat')}</label><label>Przedmiot 1 ${sel('p1')}</label><label>Przedmiot 2 ${sel('p2')}</label></div>
    <label><input type="checkbox" data-chk="wyr" ${S.grades.wyr?'checked':''}> świadectwo z czerwonym paskiem (+7)</label>
-   <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat (+3)</label>
+   <label><input type="checkbox" data-chk="wol" ${S.grades.wol?'checked':''}> wolontariat wpisany na świadectwie (+3)</label>
    <label style="margin-top:8px">Twój cel – próg wybranej szkoły: <input type="number" id="calcCel" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:90px" value="${S.final && typeof S.final.prog === 'number' ? S.final.prog : ''}"> pkt</label>
    <div class="pts" id="pts"></div><div class="hint" id="ptsD"></div>
    <div class="hint">Punkty to przepustka do konkretnej szkoły. Nie mówią nic o twojej wartości.</div>
