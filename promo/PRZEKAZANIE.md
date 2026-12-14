@@ -38,7 +38,9 @@ Gra-101/
    ├─ PRZEKAZANIE.md       ten plik
    ├─ narzedzia/
    │  ├─ nagraj-przeciek.js     nagrywa kadry 01–10 (post 1)
-   │  └─ nagraj-kalkulator.js   nagrywa kadry 11–18 (posty 2 i 3)
+   │  ├─ nagraj-kalkulator.js   nagrywa kadry 11–18 (posty 2 i 3)
+   │  └─ pstryk.js              renderuje dźwięk pstryknięcia z gry do WAV
+   ├─ dzwieki/              pstryk_1.wav … pstryk_5.wav
    └─ kadry/
       ├─ przeciek/          zrzuty 01–07 + filmy 08–10 + CZYTAJ.txt
       └─ kalkulator/        zrzuty 11–17 + film 18 + CZYTAJ.txt
@@ -92,10 +94,15 @@ Nagrania są płynne (nagrane w zwolnionym czasie gry i przyspieszone – szczeg
 ### 3.3. Czego NIE ma (nie szukaj)
 
 - **Muzyki** – nie ma żadnej. Ustalenie: tylko muzyka z biblioteki dźwięków TikToka/YouTube’a dodawana w aplikacji przy publikacji albo brak muzyki (prawa autorskie). Do pliku można dodać jedynie dźwięk pstryknięcia długopisu (patrz niżej).
-- **Dźwięku pstryknięcia jako pliku** – gra generuje go w kodzie (Web Audio), nie ma go w repozytorium jako pliku. Do zrobienia: nagrać albo użyć własnego.
 - **Logotypu** – nie istnieje. Jest tylko ikona gry `icon-512.png` (lis) i napis „101%” pisany czcionką Patrick Hand.
 - **Ujęć „realnych”** (dłonie, zeszyt, telefon) – autorka ma je nagrać sama (patrz 7).
 - **Okładek/plansz** – do zaprojektowania (autorka jest graficzką; może je zrobić sama w Photoshopie/Illustratorze).
+
+### 3.3a. Dźwięk pstryknięcia (dodane 14.12.2026)
+
+`promo/dzwieki/pstryk_1.wav` … `pstryk_5.wav` – WAV, 48 kHz, mono, 16 bit, 60 ms (25 ms dźwięku + wybrzmienie), szczyt −9,2 dB. To dokładnie ten dźwięk, który gra odtwarza przy stuknięciu w zeszyt: funkcja `pstryk()` z `index.html` wyrenderowana w przeglądarce przez `OfflineAudioContext` (skrypt `promo/narzedzia/pstryk.js`). W grze każde pstryknięcie jest trochę inne (losowy szum), dlatego jest 5 wariantów – warto je przeplatać, żeby seria stuknięć nie brzmiała jak jeden zapętlony plik.
+
+Gdzie go podłożyć: w filmie `08_film_stukanie_w_zeszyt.mp4` – w klatce, w której na zeszycie pojawia się nowy ślad długopisu (ptaszek, kropka, zawijas). Momenty stuknięć nie zostały zapisane przy nagrywaniu – trzeba je znaleźć po obrazie. W `09_…mp4` – przy stuknięciu w złoty arkusz i przy kliknięciu odpowiedzi (w grze kliknięcie odpowiedzi nie pstryka, więc to licentia poetica; można pominąć).
 
 ### 3.4. Czcionka
 
@@ -231,7 +238,6 @@ Inne zadania:
 
 - Okładki i plansze końcowe (projekt autorki): tło papier + kratka, Patrick Hand, ewentualnie odręczne „101%” czerwonym długopisem.
 - Ujęcia „realne” do przeplatania ze zrzutami (autorka uznała, że same zrzuty mogą wyglądać sztucznie; jak algorytm traktuje same nagrania ekranu – nie wiadomo ✎): dłonie bez twarzy z telefonem nad prawdziwym zeszytem w kratkę (nagranie z góry), odręczne „101%” na kartce w kratkę, ewentualnie lista starych arkuszy na ekranie laptopa kadrowana **bez logo CKE** (tylko do wersji ze spoilerem).
-- Dźwięk pstryknięcia długopisu do filmów (nagrać albo wybrać z biblioteki aplikacji).
 - Test „surowo vs dopracowanie”: ten sam materiał w dwóch wersjach.
 - Ewentualny post „Sprawdziliśmy przeciek E8 z TikToka”: porównanie posta z 30.11 (rzekomy przeciek próbnego z matematyki) z arkuszem CKE z 15.12 – bez nazw i linków do kont (to zwykle konta dzieci).
 
@@ -243,7 +249,7 @@ Inne zadania:
 2. Czy post 1 powstaje na wtorek 15.12, czy przesuwamy na środę 16.12?
 3. Czy konta na TikToku i YouTube są już założone (z wstrzymywaniem komentarzy)?
 4. Post 2: film czy karuzela?
-5. Czy filmy mają dźwięk pstrykania, muzykę z biblioteki aplikacji, czy ciszę?
+5. Czy filmy mają, oprócz pstrykania (pliki są w `promo/dzwieki/`), muzykę z biblioteki aplikacji?
 6. Napis w starszym scenariuszu filmu z kalkulatorem: „Policz swoje.” czy coś mocniejszego (bez straszenia)?
 7. Czy dodać Instagram Reels później?
 
