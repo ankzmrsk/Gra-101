@@ -239,6 +239,59 @@ Stan wiedzy z 14.12.2026. Menu w aplikacjach często się zmieniają – nazwy o
 3. Napisy na ekranie dodać w aplikacji (albo raz w edytorze przed wrzuceniem – wtedy w obu miejscach są identyczne).
 4. Raz w tygodniu (niedziela, 15 min): zaakceptować albo usunąć wstrzymane komentarze w obu miejscach, odpowiedzieć publicznie na pytania.
 
+
+### 2.6. Jak sprawdzić, co działa
+
+Nikt nie wie z góry, który filmik chwyci – twórcy też nie. Da się to jednak sprawdzić w trzech krokach: podpatrzeć, zapytać, przetestować.
+
+**Krok 1. Podpatrzeć (20 min, telefon).** Z kontenera Claude TikToka nie przejrzę, więc to robi autorka.
+
+1. W TikToku i w YouTube wyszukać: „egzamin ósmoklasisty”, „próbny egzamin”, „ósmoklasista”, „8 klasa”, „ile punktów do liceum”, „przeciek arkuszy”. Na TikToku przewinąć wyniki „Najlepsze”, na YouTube zakładkę Shorts.
+2. Zapisać w notatkach 10 filmików z największą liczbą wyświetleń. Przy każdym: co jest w pierwszych 2 sekundach (pierwsze zdanie albo obraz), ile trwa, kto mówi (dorosły, uczeń, sam napis), czy to mem, porada czy „reakcja”.
+3. Przeczytać komentarze pod 3 najpopularniejszymi. Komentarze pokazują, czego dzieci naprawdę chcą się dowiedzieć – to gotowe tematy na filmiki.
+4. Hashtagi: przy wyszukiwaniu widać liczbę wyświetleń hasztagu. Z lat poprzednich używano tagów z rokiem (#egzaminosmoklasisty2022, …2023) ◐. TikTok ma też narzędzie Creative Center z popularnymi hasztagami według kraju i branży ◐ (nie sprawdzałem, czy pokazuje Polskę i edukację).
+
+Co już wiadomo bez podglądania: przed egzaminem uczniowie masowo szukają „przecieków” arkuszy – portale pisały o tym w 2026 r., a oszuści „sprzedają” fałszywe arkusze ✔ (Eska, SE). To zbiega się z fabułą gry (przeciek = strona CKE) – patrz hasło 1 niżej.
+
+**Krok 2. Zapytać grupę testową (5 min).** Dzieci są lepszym źródłem niż jakikolwiek poradnik. Trzy pytania:
+
+1. „Jaki filmik o egzaminie albo o szkole ostatnio obejrzałeś do końca?” – w wiadomości do konkretnego dziecka forma dowolna; tu neutralnie: „Jaki filmik o egzaminie ostatnio udało się obejrzeć do końca?”
+2. „Które z tych zdań by cię zatrzymało?” – wysłać 5–6 haseł z listy niżej.
+3. „Co jest cringe w filmikach o nauce?” – lista rzeczy do unikania.
+
+**Krok 3. Przetestować (co tydzień).**
+
+- Najważniejsze są pierwsze 2 sekundy (hasło + obraz). Ten sam filmik z dwoma różnymi pierwszymi zdaniami to najprostszy test.
+- Co mierzyć:
+  - YouTube Studio → Analityka → Shorts: „Obejrzane (vs przesunięte)” – odsetek osób, które nie przewinęły od razu ✔. To jest ocena hasła na początku. YouTube nie podaje, jaki wynik jest dobry ✔ – porównujemy własne filmiki między sobą.
+  - TikTok Studio → Analityka (konto osobiste ma uboższe dane ◐): średni czas oglądania i odsetek obejrzeń do końca ◐ (dokładnych nazw pól nie sprawdzałem).
+  - Wyświetlenia – najmniej wiarygodne, przy małym koncie to w dużej mierze los ✎.
+- Kiedy oceniać: po 2–3 dniach od wrzucenia ✎. Wniosków nie wyciągać z jednego filmiku, dopiero z 5–6 ✎.
+- Czy ktoś przychodzi do gry: gra nie ma analityki (i nie dodajemy jej). Przybliżenie: liczba nowych kont dziennie w Supabase (SQL Editor). To liczby, bez loginów; większość dzieci gra bez konta, więc to tylko część graczy.
+
+```sql
+select created_at::date as dzien, count(*) as nowe_konta
+from public.players
+where created_at > now() - interval '30 days'
+group by 1 order by 1 desc;
+```
+
+  Żeby wiedzieć, który kanał zadziałał, nie startować dwóch kanałów tego samego dnia ✎.
+
+**Hasła do przetestowania (hipotezy, nie pewniaki)**
+
+Każde sprawdzone z zasadami tonu z CLAUDE.md: bez straszenia, bez trybu rozkazującego, bez porównań z innymi, bez slangu.
+
+1. „Przeciek arkuszy z egzaminu ósmoklasisty istnieje. I jest legalny.” – potem: arkusze z poprzednich lat, odpowiedzi i zasady oceniania są publiczne, gra na nich stoi. Uczciwe, bo prawdziwe. Ryzyka: zdradza zwrot akcji z gry (decyzja autorki) i nie może sugerować, że chodzi o arkusze 2027. Bez logo CKE.
+2. „Ile punktów do liceum daje 50% z matmy?” – odpowiedź z kalkulatora: 17,5 punktu (50 × 0,35). Konkretna liczba = „pokaż, nie mów”.
+3. „Próbny egzamin nie liczy się do rekrutacji. Pokazuje tylko, co jeszcze.” ✎ (że próbny nie wchodzi do punktów – wiedza ogólna, warto potwierdzić jednym zdaniem z informatora).
+4. „Liceum, technikum, branżówka – różnica w 15 sekund.”
+5. „Egzamin ósmoklasisty jest jawny. Wszystkie zasady są w internecie.”
+6. „Kapibara z mandarynką i egzamin ósmoklasisty.” – absurdalny początek do filmiku 3 (zwierzątka).
+7. „Za złą odpowiedź nic nie tracisz.” – raczej jako drugie zdanie niż pierwsze.
+
+Odrzucone od razu: „zdasz na 100%”, „ostatnia szansa”, „nauczyciele ci tego nie powiedzą”, „ile masz z próbnego? ja więcej” (porównania), wszystko z „67” i slangiem w głosie narratora.
+
 ---
 
 ## 3. Czego unikać
@@ -282,6 +335,7 @@ Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbne
 3. Czy dawać szkołom/doradcom osobne kody grup (`?kod=…`), żeby uczniowie jednej klasy trafili do jednej grupy? Nie wiem, czy coś z tego realnie widzisz w panelu – to do sprawdzenia w `admin.sql`.
 4. Napis w filmiku 1, krok 5: „Policz swoje” czy coś mocniejszego?
 5. ~~Link do gry w filmikach?~~ Domena gra101.app (13.12.2026) – sekcja 2.5.
+6. Hasło „legalny przeciek” w filmikach: zdradza zwrot akcji z gry. Używamy czy zostawiamy do odkrycia w grze? (2.6)
 
 ---
 
@@ -300,5 +354,10 @@ Styczeń (4–15.01): drugi mail do szkół/doradców z hakiem „wyniki próbne
 - Link w opisie TikToka (1000 obserwujących): https://buffer.com/library/how-to-put-a-link-in-tiktok-bio/, https://sproutsocial.com/insights/tiktok-link-in-bio-guide/
 - Linki w YouTube Shorts nieklikalne, linki na profilu kanału: https://support.google.com/youtube/answer/13748639
 - Komentarze do akceptacji – YouTube: https://support.google.com/youtube/answer/9483359; TikTok („Filter all comments”, 2021): https://newsroom.tiktok.com/en-us/new-tools-to-promote-kindness
+- Uczniowie szukają „przecieków” arkuszy: https://www.eska.pl/news/egzamin-osmoklasisty-2026-uczniowie-w-panice-szukaja-przeciekow-cke-czy-arkusze-wyciekly-do-sieci-aa-1tVK-xXV9-3M7Y.html, https://www.se.pl/bydgoszcz/przecieki-na-egzamin-osmoklasisty-2026-jakie-podpowiedzi-mozemy-znalezc-w-sieci-aa-PmMc-YgR9-fDFV.html
+- Hashtagi z rokiem: https://www.se.pl/bydgoszcz/egzamin-osmoklasisty-2022-nerwowe-nastroje-wsrod-uczniow-aa-MC5f-7p7f-ZULo.html
+- YouTube „Obejrzane (vs przesunięte)”: https://support.google.com/youtube/answer/12220281; brak oficjalnych progów: https://1of10.com/blog/youtube-shorts-analytics/
+- TikTok Studio / analityka: https://www.tiktok.com/creator-academy/en/article/tool-analytics-intro, https://sproutsocial.com/insights/tiktok-metrics/
+- TikTok Creative Center (opis): https://www.shopify.com/blog/tiktok-hashtags
 - TikTok dla 13–15 lat: https://www.internetmatters.org/pl/parental-controls/social-media/tiktok-privacy-and-safety-settings/, https://support.tiktok.com/pl/account-and-privacy/account-privacy-settings
 - Spam wg Meta: https://transparency.meta.com/pl-pl/policies/community-standards/spam
