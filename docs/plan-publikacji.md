@@ -192,17 +192,20 @@ Wspólne zasady: konto gry, nagranie ekranu telefonu (bez twarzy i głosu kogoko
 
 Czego nie robić w filmikach: lektor udający nastolatka, slang, „67” w napisach (smaczek ma zostać do odkrycia w grze), porównania „ja mam więcej niż ty”, obietnice wyniku, logo CKE i zrzuty strony cke.gov.pl (to też spoiler fabuły).
 
-**Karuzela 1 – „Przeciek E8, który nie każe pisać na pv”** (14.12.2026; surowe kadry nagrane przez Claude, montaż autorki)
+**Karuzela 1 – „Przecieków E8 nie ma. Prawdziwe zadania z E8 – są.”** (14.12.2026; surowe kadry nagrane przez Claude; plansze gotowe, poprawki autorki z 14.12.2026 wieczorem)
 
-Kadry: zrzuty 1170 × 2079 (proporcje 9:16) i krótkie filmy 1080 × 1920 z gry w emulacji iPhone’a, bez dźwięku (pstryknięcie można dodać w montażu). Paczka: `kadry-przeciek.zip`.
+Kadry: zrzuty 1170 × 2079 (proporcje 9:16) i krótkie filmy 1080 × 1920 z gry w emulacji iPhone’a, bez dźwięku (pstryknięcie można dodać w montażu). Paczka: `kadry-przeciek.zip`. Plansze: 6 obrazów 1080 × 1920, papier w kratkę, Patrick Hand, ważne elementy obwiedzione „czerwonym długopisem”.
 
-1. Okładka (projekt autorki): „Przeciek E8, który nie każe pisać na pv.” – kratka z zeszytu albo prawdziwe zdjęcie zeszytu.
+**Warunek publikacji (decyzja autorki, 14.12.2026): karuzela wychodzi dopiero wtedy, gdy zadania z prawdziwych egzaminów (pole `z`) są już w grze – przeniesione z `tresci-nowe.js` do `EXTRA` – a wśród nich zadanie o √60 ze slajdu 4.** Dziecko, które po obejrzeniu karuzeli wejdzie do gry, ma trafić na takie zadania, a nie tylko na zadania własne.
+
+1. Okładka: „Przecieków E8 nie ma. Prawdziwe zadania z E8 – są.” Układ: kratka z zeszytu, ikona z liskiem w ramce i czerwone „101%”.
 2. Kadr 01 (wiadomość „Hej. Mam przeciek…”): „Tak zaczyna się gra.”
 3. Kadr 03 (złoty arkusz leci): „Łapiesz złoty arkusz…”
-4. Kadr 04 (pytanie): „…odpowiadasz na zadanie w stylu E8…”
+4. Złoty arkusz z zadaniem z arkusza CKE, zrzut po dobrej odpowiedzi (źródło gra pokazuje dopiero pod wyjaśnieniem): „…odpowiadasz na zadanie z E8…”. Zadanie: „Między którymi liczbami leży √60?” – 7 i 8 (dobra) / 3 i 4 / 8 i 9 / 6 i 7; wyjaśnienie: „7² = 49, a 8² = 64. 60 jest pomiędzy, więc √60 leży między 7 a 8.”; źródło „Egzamin ósmoklasisty, maj 2022, zad. 8” zakreślone czerwonym kółkiem. Zadanie czeka w `tresci-nowe.js`, więc zrzut zrobiono z lokalnej kopii gry, z tym zadaniem wstawionym do złotego arkusza – tak, jak będzie wyglądać w grze po przeniesieniu do `EXTRA`.
 5. Kadr 06 (pasek „Przeciek ×7”): „…i fabryka pracuje 7 razy szybciej. Zła odpowiedź nic nie kosztuje.”
-6. Zapowiedź bez spoilera: „Skąd ten przeciek? Gra mówi to w połowie.” (kadr 07 / film 10 ze stroną cke.gov.pl – tylko jeśli autorka zdecyduje się zdradzić zwrot akcji).
-7. Plansza końcowa: „gra101.app · za darmo · bez reklam · bez pisania na pv”.
+6. Plansza końcowa: „gra101.app · za darmo · bez reklam · bez pisania na pv”.
+
+Usunięte (autorka, 14.12.2026): plansza „Skąd ten przeciek? Gra mówi to w połowie.”
 
 Podpis: „Gra o E8. Przeciek w środku – legalny. gra101.app” + #e8 #egzaminósmoklasisty #próbny.
 
@@ -351,11 +354,12 @@ Pełne wyniki: dokumenty Google „101% – przegląd TikTok” i „101% – pr
 
 Wspólne: TikTok i YouTube Shorts, ten sam plik. Publikacja między 17:00 a 19:00 – po lekcjach, a przed 21:00, od której konta 13–15 lat na TikToku domyślnie nie dostają powiadomień ◐. Komentarze do akceptacji (2.5). Ocena po 48–72 h: zapisania/polubienia i udostępnienia/polubienia, porównane z liczbami z 2.7.
 
-**Post 1 – „Przeciek E8, który nie każe pisać na pv”** (karuzela, 7 zdjęć)
+**Post 1 – „Przecieków E8 nie ma. Prawdziwe zadania z E8 – są.”** (karuzela, 6 zdjęć)
 
-- Kiedy: wtorek 15.12, ok. 18:00 – wieczór przed próbnym z angielskiego, kiedy dzieci szukają „przecieków na jutro” (prośby o „odpowiedzi do matmy na jutro” pod postami z 14.12).
-- Kadry: `kadry-przeciek.zip` (01, 03, 04, 06); scenariusz slajdów: 2.3, „Karuzela 1”.
-- Okładka: „Przeciek E8, który nie każe pisać na pv.” – „przeciek” małymi literami, całe zdanie równie duże.
+- Warunek: publikacja dopiero wtedy, gdy zadania z prawdziwych egzaminów są już w grze (2.3, „Karuzela 1”).
+- Kiedy: wtorek 15.12, ok. 18:00 – wieczór przed próbnym z angielskiego, kiedy dzieci szukają „przecieków na jutro” (prośby o „odpowiedzi do matmy na jutro” pod postami z 14.12). Jeśli zadań nie ma jeszcze w grze – przesunąć.
+- Kadry: `kadry-przeciek.zip` (01, 03, 06) + zrzut złotego arkusza z zadaniem o √60; scenariusz slajdów: 2.3, „Karuzela 1”.
+- Okładka: „Przecieków E8 nie ma. Prawdziwe zadania z E8 – są.”
 - Podpis: „Gra o E8. Przeciek w środku – legalny, za darmo, bez reklam. gra101.app” #e8 #egzaminósmoklasisty #próbne #dc
 - Zapasowy termin: środa 16.12 po 14:00 (po angielskim, koniec próbnego).
 
