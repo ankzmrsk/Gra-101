@@ -366,12 +366,13 @@ Wspólne: TikTok i YouTube Shorts, ten sam plik. Publikacja między 17:00 a 19:0
 **Post 2 – „120 punktów to dużo?”** (film 15–20 s z nagrania kalkulatora + napisy; albo karuzela 5 zdjęć)
 
 - Kiedy: czwartek 17.12, ok. 17:00 – dzień po próbnym, dzieci liczą „ile by miały”. Drugi raz (nowa okładka) w styczniu, gdy szkoły oddadzą wyniki próbnego.
-- Kadry: `kadry-kalkulator.zip` (11–13, film 18).
+- Kadry: `kadry-kalkulator.zip` (11–13, film 18). Kadry 11–18 nagrane ponownie 15.12.2026 z gałęzi `main` (nowy napis przy wolontariacie) – w `promo/kadry/kalkulator/`.
+- Montaż (15.12.2026, Claude): 22 s; nagranie przesunięte w górę, żeby wynik był nad opisem TikToka; ciche pstryknięcia z gry (`promo/dzwieki/`, −6 dB) w chwilach, gdy zmienia się wynik; muzyka – w aplikacji przy publikacji.
 - Scenariusz:
   1. Okładka (0–2 s): „120 punktów to dużo?” – pytanie wprost z komentarzy.
   2. „Zależy od jednej liczby: progu twojej szkoły.”
   3. Nagranie: egzamin 60/50/70%, oceny na „dobry” → 115,5 pkt. Wpisany cel 140 → „brakuje 24,5 pkt”.
-  4. „Czwórka → piątka z matmy: +3. Wolontariat: +3. Matma na egzaminie 50 → 70%: +7.” → 128,5 pkt, „brakuje 11,5”.
+  4. „Czwórka → piątka z matmy: +3. Wolontariat (na świadectwie): +3. Matma na egzaminie 50 → 70%: +7.” → 128,5 pkt, „brakuje 11,5”. (15.12.2026: w grze pole brzmi „wolontariat wpisany na świadectwie (+3)”; dłuższa wersja napisu „Wolontariat wpisany na świadectwo: +3” nie mieści się w jednej linijce.)
   5. „Liczą się: polski, matma i dwa przedmioty, które wskazuje szkoła.”
   6. „Progi z zeszłego roku są publiczne. Wpisz: progi punktowe + twoje miasto.”
   7. Plansza: „Kalkulator jest w grze: gra101.app – zakładka Przyszłość”.
