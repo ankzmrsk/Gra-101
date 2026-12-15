@@ -54,7 +54,8 @@ textarea{font:inherit;width:100%;border:2px solid var(--ink);border-radius:8px;p
   <textarea id="listaok" rows="3" readonly style="width:100%;display:none;font:inherit;font-size:15px"></textarea></div>
 </main>
 <script src="tresci.js"></script>
-<script src="tresci-nowe.js"></script><!-- zadania czekające na sprawdzenie; gra ich nie wczytuje -->
+<script src="tresci-nowe.js"></script>
+<script src="zatwierdzone.js"></script><!-- zadania czekające na sprawdzenie; gra ich nie wczytuje -->
 <script>
 'use strict';
 const SB_URL = 'https://tfzuljxjyicfypmbjbel.supabase.co';
@@ -81,6 +82,8 @@ EXTRA.forEach((e, i) => ITEMS.push(Object.assign({id:'x' + i, kind:'złoty arkus
 if (typeof NOWE !== 'undefined') ITEMS.unshift(...NOWE.map((e, i) => Object.assign({id:'n' + i, kind:'NOWE – jeszcze nie w grze'}, e)));
 
 let R = {}; try { R = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
+// zadania już zatwierdzone (zatwierdzone.js) liczą się jako OK także w innej przeglądarce albo pod innym adresem
+if (typeof ZATW !== 'undefined') ZATW.forEach(id => { if (!R[id]) R[id] = {v:'ok', note:'', at:0, sent:true}; });
 let filter = 'todo', subj = 'all';
 const acc = (() => { try { return JSON.parse(localStorage.getItem('gra101_acc')); } catch(e){ return null; } })();
 
