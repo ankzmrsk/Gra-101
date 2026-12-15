@@ -188,6 +188,8 @@ input[type=checkbox]{width:22px;height:22px;vertical-align:-4px;accent-color:var
 <div id="modal"><div class="sheet" id="sheet"></div></div>
 
 <script src="tresci.js"></script>
+<script src="tresci-nowe.js"></script>
+<script src="zatwierdzone.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -353,6 +355,8 @@ const CARDS = (() => {
 })();
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const EXTRA_Q = EXTRA.map((e, i) => Object.assign({id:'x' + i}, e));
+// sprawdzone zadania z NOWE (zatwierdzone.js) – id n… jak w sprawdzarce
+if (typeof NOWE !== 'undefined' && typeof ZATW !== 'undefined') NOWE.forEach((e, i) => { if (ZATW.includes('n' + i)) EXTRA_Q.push(Object.assign({id:'n' + i}, e)); });
 
 /* ---------- wiadomości fabularne ---------- */
 const MSGS = [

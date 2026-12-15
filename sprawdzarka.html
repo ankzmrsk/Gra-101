@@ -49,6 +49,9 @@ textarea{font:inherit;width:100%;border:2px solid var(--ink);border-radius:8px;p
   </div>
   <p class="hint">Każde zadanie z gry, z zaznaczoną poprawną odpowiedzią. Stuknij „OK”, jeśli wszystko się zgadza, albo „Błąd” i napisz, co poprawić. To, co przejrzysz, zapamiętuje się w tej przeglądarce, a werdykty trafiają do bazy (tabela feedback).</p>
   <div id="list"></div>
+  <div style="margin:24px 0 40px"><button id="kopiuj" style="font:inherit;font-size:18px;padding:8px 14px;border:3px solid #222;border-radius:10px;background:#fff">Kopiuj listę OK</button>
+  <p class="hint">Kopiuje numery zadań NOWE z „OK” – do wklejenia w czacie. Tylko czyta zapis, niczego nie zmienia.</p>
+  <textarea id="listaok" rows="3" readonly style="width:100%;display:none;font:inherit;font-size:15px"></textarea></div>
 </main>
 <script src="tresci.js"></script>
 <script src="tresci-nowe.js"></script><!-- zadania czekające na sprawdzenie; gra ich nie wczytuje -->
@@ -91,6 +94,14 @@ async function send(id, verdict, note){
     R[id].sent = true; store();
   } catch(e){}
 }
+// „Kopiuj listę OK”: tylko CZYTA zapis R, nic w nim nie zmienia.
+document.getElementById('kopiuj').onclick = async () => {
+  const ok = ITEMS.filter(i => i.id[0] === 'n' && R[i.id] && R[i.id].v === 'ok').map(i => i.id);
+  const t = 'OK (' + ok.length + '): ' + ok.join(' ');
+  const ta = document.getElementById('listaok'); ta.value = t; ta.style.display = 'block';
+  try { await navigator.clipboard.writeText(t); document.getElementById('kopiuj').textContent = 'Skopiowane (' + ok.length + ') – wklej w czacie'; }
+  catch(e){ ta.select(); document.getElementById('kopiuj').textContent = 'Zaznacz tekst poniżej i skopiuj'; }
+};
 function store(){ localStorage.setItem(KEY, JSON.stringify(R)); }
 function verdict(id, v, note){
   R[id] = {v, note:note || '', at:Date.now(), sent:false}; store(); send(id, v, note); render();
