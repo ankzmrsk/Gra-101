@@ -64,7 +64,7 @@ async function suwak(p, k, od, doo, krok){ for (let v=od; krok>0 ? v<=doo : v>=d
   await p.screenshot({path:OUT+'/13_kalkulator_po_zmianach.png'});
   await p.evaluate(()=>{ [...document.querySelectorAll('h2')].find(h=>h.textContent==='Trzy drogi').scrollIntoView({block:'start'}); }); await p.waitForTimeout(300);
   await p.screenshot({path:OUT+'/14_trzy_drogi.png'});
-  const boxes = p.locator('.box.school'); for (let i=0;i<3;i++){ await boxes.nth(i).scrollIntoViewIfNeeded(); await boxes.nth(i).screenshot({path:OUT+`/1${5+i}_droga_${['liceum','technikum','branzowka'][i]}.png`}); }
+  const boxes = p.locator('.box.school'); for (let i=0;i<3;i++){ await boxes.nth(i).evaluate(e=>e.scrollIntoView({block:'center'})); await p.waitForTimeout(200); /* środek ekranu: przy krawędzi ramkę zasłaniał dolny pasek zakładek */ await boxes.nth(i).screenshot({path:OUT+`/1${5+i}_droga_${['liceum','technikum','branzowka'][i]}.png`}); }
   await ctx.close();
   // film: kalkulator
   ({ctx,p} = await otworz(b, st, 0.25)); await cisza(p); await p.waitForTimeout(1500);

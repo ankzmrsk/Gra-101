@@ -232,14 +232,13 @@ Pierwsze trzy posty (pełne scenariusze: `docs/plan-publikacji.md`, sekcje 2.3 i
 
 1. **Post 1 – karuzela „Przeciek E8, który nie każe pisać na pv”** (7 slajdów). Termin: **wtorek 15.12.2026 ok. 18:00** (wieczór przed próbnym z angielskiego), zapasowo środa 16.12 po 14:00. Slajdy: okładka z hasłem → 01 („Tak zaczyna się gra.”) → 03 („Łapiesz złoty arkusz…”) → 04 („…odpowiadasz na zadanie w stylu E8…”) → 06 („…i fabryka pracuje 7 razy szybciej. Zła odpowiedź nic nie kosztuje.”) → „Skąd ten przeciek? Gra mówi to w połowie.” → plansza „gra101.app · za darmo · bez reklam · bez pisania na pv”. Podpis: „Gra o E8. Przeciek w środku – legalny, za darmo, bez reklam. gra101.app #e8 #egzaminósmoklasisty #próbne #dc”.
 2. **Post 2 – „120 punktów to dużo?”** (film 15–20 s z `18_film…mp4` + napisy, albo karuzela 11–13). Termin: **czwartek 17.12 ok. 17:00**; powtórka z nową okładką w styczniu (wyniki próbnego). Napisy po kolei: „120 punktów to dużo?” → „Zależy od jednej liczby: progu twojej szkoły.” → (kalkulator, cel 140, brakuje 24,5) → „Czwórka → piątka z matmy: +3. Wolontariat (na świadectwie): +3. Matma na egzaminie 50 → 70%: +7.” → (brakuje 11,5) → „Liczą się: polski, matma i dwa przedmioty, które wskazuje szkoła.” → „Progi z zeszłego roku są publiczne. Wpisz: progi punktowe + twoje miasto.” → „Kalkulator jest w grze: gra101.app – zakładka Przyszłość”. Bez „za mało” i „nie dostaniesz się”.
-3. **Post 3 – karuzela „Liceum, technikum czy branżówka? Różnice w 3 slajdach.”** (6 slajdów: okładka → 14 → 15 → 16 → 17 → „Wybierasz świadomie, a nie przypadkiem. Więcej w grze: gra101.app”). Termin: **poniedziałek 28.12 ok. 17:00**, zapasowo niedziela 3.01.2027. Podpis: „Zapisz na luty, kiedy przyjdzie czas wyboru.” #e8 #liceum #technikum #rekrutacja2027 #8klasa
+3. **Post 3 – karuzela „Liceum, technikum czy branżówka? Różnice w 3 slajdach.”** (6 slajdów: okładka → 14 → 15 → 16 → 17 → „Wybierasz świadomie, a nie przypadkiem. Więcej w grze: gra101.app”). Termin: **poniedziałek 28.12 ok. 17:00**, zapasowo niedziela 3.01.2027. Slajd 2: „Z każdej można iść dalej.” Podpis: „Zapisz na wiosnę, kiedy szkoły robią dni otwarte.” #e8 #liceum #technikum #rekrutacja2027 #8klasa. Plansze: `promo/plansze/post3/`.
 
 Inne zadania:
 
 - Okładki i plansze końcowe (projekt autorki): tło papier + kratka, Patrick Hand, ewentualnie odręczne „101%” czerwonym długopisem.
 - Ujęcia „realne” do przeplatania ze zrzutami (autorka uznała, że same zrzuty mogą wyglądać sztucznie; jak algorytm traktuje same nagrania ekranu – nie wiadomo ✎): dłonie bez twarzy z telefonem nad prawdziwym zeszytem w kratkę (nagranie z góry), odręczne „101%” na kartce w kratkę, ewentualnie lista starych arkuszy na ekranie laptopa kadrowana **bez logo CKE** (tylko do wersji ze spoilerem).
 - Test „surowo vs dopracowanie”: ten sam materiał w dwóch wersjach.
-- Ewentualny post „Sprawdziliśmy przeciek E8 z TikToka”: porównanie posta z 30.11 (rzekomy przeciek próbnego z matematyki) z arkuszem CKE z 15.12 – bez nazw i linków do kont (to zwykle konta dzieci).
 
 ---
 

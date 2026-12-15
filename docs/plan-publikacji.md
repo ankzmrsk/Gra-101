@@ -385,14 +385,13 @@ Wspólne: TikTok i YouTube Shorts, ten sam plik. Publikacja między 17:00 a 19:0
 - Kadry: `kadry-kalkulator.zip` (14–17).
 - Scenariusz:
   1. Okładka: „Liceum, technikum czy branżówka? Różnice w 3 slajdach.” (pytanie, które uczeń sam by zadał – format z 61% zapisań).
-  2. Kadr 14: „Żadna nie jest „dla gorszych”.”
+  2. Kadr 14: „Z każdej można iść dalej.” (autorka, 15.12.2026 – zamiast „Żadna nie jest „dla gorszych”.”)
   3. Kadr 15: liceum – 4 lata, matura.
   4. Kadr 16: technikum – 5 lat, matura + zawód.
   5. Kadr 17: branżówka – 3 lata, zawód; potem można dalej.
   6. Plansza: „Wybierasz świadomie, a nie przypadkiem. Więcej w grze: gra101.app”.
-- Podpis: „Zapisz na luty, kiedy przyjdzie czas wyboru.” #e8 #liceum #technikum #rekrutacja2027 #8klasa
-
-Opcjonalny (jeśli autorka zechce): „Sprawdziliśmy przeciek E8 z TikToka” – porównanie posta z 30.11 z arkuszem próbnym CKE z 15.12. Bez nazw kont i bez linków do nich.
+- Podpis: „Zapisz na wiosnę, kiedy szkoły robią dni otwarte.” #e8 #liceum #technikum #rekrutacja2027 #8klasa
+- Plansze gotowe (15.12.2026): `promo/plansze/post3/`, 6 obrazów 1080 × 1920 w stylu karuzeli 1; kadry 14–17 nagrane z `main` 15.12.2026.
 
 ---
 
