@@ -158,6 +158,7 @@ input[type=checkbox]{width:22px;height:22px;vertical-align:-4px;accent-color:var
 .who{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:var(--hand);box-shadow:3px 3px 0 var(--ink);padding:8px 12px;margin:0 0 8px;font-size:20px}
 .err{color:var(--red);margin:6px 0}
 .nickprev{font-size:28px;text-align:center;margin:8px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.05;margin:0 .12em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .12em}
 </style>
 </head>
 <body>
@@ -445,6 +446,16 @@ function fmt(n){
   return Math.floor(n).toLocaleString('pl-PL');
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Tekst zadań: ułamki piętrowo (5 1/3 nie wygląda jak 51/3), twarde spacje w działaniach (łamanie tylko po „=”), \n = nowa linijka. */
+const tx = s => esc(s)
+  .replace(/(\d)[  ](\d+)\/(\d+)(?![\d\/])/g, '$1<span class="fr"><span>$2</span><span>$3</span></span>')
+  .replace(/(^|[^\d,√²³\w\/])(\d+)\/(\d+)(?![\d\/])/g, '$1<span class="fr"><span>$2</span><span>$3</span></span>')
+  .replace(/ ([+−:·×]) /g, ' $1 ')
+  .replace(/ (=|≈|≤|≥|&lt;|&gt;) /g, ' $1 ')   /* po „=” wolno złamać linijkę */
+  .replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ')
+  .replace(/(\d) (?=(?:km\/h|m²|cm²|m³|cm³|mm|cm|dm|km|m|zł|gr|kg|dag|g|ml|l|h|min|s|%|°)(?![\p{L}\d]))/gu, '$1 ')
+  .replace(/\n/g, '<br>');
+
 
 /* ---------- ekonomia ---------- */
 const owned = id => !!S.cards[id];
@@ -1028,9 +1039,9 @@ function ask(q, opts){
   qLock = !!opts.noClose;
   openSheet(`${opts.noClose?'':'<button class="close" data-close>×</button>'}
     <h2>${opts.title}</h2>
-    ${opts.concept ? `<div class="concept">${esc(opts.concept)}</div>` : ''}
-    <div class="q">${esc(q.q)}</div>
-    <div id="opts">${order.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    ${opts.concept ? `<div class="concept">${tx(opts.concept)}</div>` : ''}
+    <div class="q">${tx(q.q)}</div>
+    <div id="opts">${order.map((o, i) => `<button class="opt" data-i="${i}">${tx(o)}</button>`).join('')}</div>
     <div id="after"></div>
     <button class="report" id="rep">To zadanie ma błąd? Zgłoś</button>`);
   $('rep').onclick = () => {
@@ -1044,7 +1055,7 @@ function ask(q, opts){
     document.querySelectorAll('.opt').forEach((x, i) => { if (order[i] === correct) x.classList.add('ok'); });
     if (!ok) b.classList.add('bad');
     const res = opts.onResult(ok) || {};
-    $('after').innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? (res.msg || 'Dobrze!') : 'Nie tym razem.'} ${esc(q.w || '')}${q.z ? `<div style="opacity:.6;font-size:15px;margin-top:4px">${esc(q.z)}</div>` : ''}</div>
+    $('after').innerHTML = `<div class="fb ${ok?'ok':'bad'}">${ok ? (res.msg || 'Dobrze!') : 'Nie tym razem.'} ${tx(q.w || '')}${q.z ? `<div style="opacity:.6;font-size:15px;margin-top:4px">${esc(q.z)}</div>` : ''}</div>
       <button class="btn wide" id="nx">${res.next || 'Dalej'}</button>`;
     $('nx').onclick = () => { qLock = false; (res.then || closeSheet)(); };
   };
@@ -1059,7 +1070,7 @@ function openCard(c){
   const can = S.wiedza >= c.cost;
   if (!can){
     openSheet(`<button class="close" data-close>×</button><h2><span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}</h2>
-      <div class="concept">${esc(c.x)}</div>
+      <div class="concept">${tx(c.x)}</div>
       <div class="hint">Brakuje ci ${fmt(c.cost - S.wiedza)} wiedzy. Ale przeczytać możesz już teraz – za darmo.</div>
       <button class="btn sec wide" data-close>Wracam do klikania</button>`);
     return;
@@ -1083,7 +1094,7 @@ function review(){
   const c = CARD[mine[Math.random() * Math.min(3, mine.length) | 0]];
   ask(c, {title:'Powtórka: ' + esc(c.t), onResult: ok => {
     if (ok){ S.cards[c.id].at = Date.now(); save(); return {msg:'Naoliwione!', then:() => { closeSheet(); renderPanel(); }}; }
-    return {msg:'', next:'Okej', then:() => { openSheet(`<button class="close" data-close>×</button><h2>${esc(c.t)}</h2><div class="concept">${esc(c.x)}</div><button class="btn wide" data-close>Jasne</button>`); }};
+    return {msg:'', next:'Okej', then:() => { openSheet(`<button class="close" data-close>×</button><h2>${esc(c.t)}</h2><div class="concept">${tx(c.x)}</div><button class="btn wide" data-close>Jasne</button>`); }};
   }});
 }
 
