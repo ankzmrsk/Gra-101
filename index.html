@@ -259,11 +259,11 @@ const PEOPLE = [
   'Nie wolno mi nic tłumaczyć w zadaniach. Nawet znacząco mrugać.',
   'Wyjść z sali można tylko za zgodą komisji. I nie do kolegi.',
   'Polski 150 minut, matma 125, angielski 110. Pilnuję zegara za ciebie.',
-  'Przeczytaj instrukcję na pierwszej stronie arkusza. Ludzie ją pomijają, a potem płaczą.']},
+  'Przeczytaj instrukcję na pierwszej stronie arkusza. Ludzie ją pomijają, a potem się dziwią.']},
  {id:'zamkniete', name:'Pani Kamila Kratka', role:'układa zadania A, B, C, D', desc:'Krzyżówki rozwiązuje długopisem. Bez ołówka.', min:35, hair:'#d6362f', power:'kliknięcia ×2', lines:[
   'Za złą odpowiedź masz 0. Za pustą też 0. Nigdy nie zostawiaj pustych.',
   'Nie wiesz? Skreśl to, co na pewno złe. Zostaje mniej do zgadywania.',
-  'Utknęło? Zostaw, idź dalej, wróć na koniec. Za złą odpowiedź nie ma minusów.',
+  'Zadanie nie idzie? Zostaw, idź dalej, wróć na koniec.',
   'Czytaj polecenie do końca. Czasem pytają, co NIE jest prawdą.',
   'W matmie zadania zamknięte to mniej więcej połowa punktów. Połowa!',
   'W matmie i angielskim zamknięte to punkt albo zero. Bez punktu za „prawie”.']},
@@ -282,8 +282,7 @@ const PEOPLE = [
   'Polski i matma liczą się razy 0,35, angielski razy 0,3.',
   'Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.',
   'Szóstka na świadectwie to 18 punktów, piątka 17, czwórka 14.',
-  'Pasek na świadectwie to 7 punktów. Wolontariat wpisany na świadectwo to 3 punkty.',
-  'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
+  'Czerwony pasek na świadectwie to 7 punktów. Wolontariat wpisany na świadectwo to 3 punkty.',
   'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
   'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
  {id:'doradczyni', name:'Pani Izabela Kompas', role:'doradczyni zawodowa', desc:'Na biurku kompas. Mówi, że to nie żart.', min:80, hair:'#7a4fa0', power:'wszystko +20%', lines:[
@@ -298,10 +297,10 @@ const PEOPLE = [
   'Masz 180 słów albo mniej? Wtedy za język, ortografię i kompozycję daję zero.',
   'Samo imię bohatera to za mało. Opisz scenę, która coś udowadnia.',
   'Akapity to punkty za kompozycję. Enter jest za darmo.',
-  'Sprawdzaj swoje arkusze z zasadami oceniania CKE, nie tylko z kluczem.',
-  'Zostaw sobie kilka minut na kartę odpowiedzi. Ten czas jest w egzaminie.',
+  'Sprawdzaj swoje arkusze z zasadami oceniania CKE. Tam widać, za co jest punkt.',
+  'Odpowiedzi przenosisz na kartę w czasie egzaminu. Zostaw na to kilka minut.',
   'List zamiast rozprawki? Zero za temat to zero za wszystko.',
-  'Opowiadanie na 5 punktów? Co najmniej 6 elementów: dialog, zwrot akcji, puenta… I mają coś robić.',
+  'Opowiadanie na 5 punktów? Co najmniej 6 elementów: dialog, zwrot akcji, puenta… I każdy coś wnosi do historii.',
   'Gra komputerowa to nie lektura. Wiem, szkoda.',
   'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
  {id:'nawias', name:'Pani Lucyna Nawias', role:'egzaminatorka z matematyki', desc:'Zawsze domyka nawiasy. Też w rozmowie (serio).', min:125, hair:'#3a7bd5', power:'maszyny +2% za każde pojęcie z matmy', lines:[
@@ -314,7 +313,7 @@ const PEOPLE = [
   'W poleceniu są trzy punkty. Napisz o każdym, najlepiej po dwa szczegóły.',
   '„Very nice” nic mi nie mówi. „Big screen and soft seats” – to rozumiem.',
   'Nie skacz po czasach. Wczoraj to przeszły, jutro to przyszły.',
-  'Za treść 4 punkty, za resztę po 2. Razem 10.']},
+  'Treść 4 punkty, spójność, słownictwo i poprawność po 2. Razem 10.']},
  {id:'ministra', name:'Pani Ministra Agata Setna', role:'edukacji (całkiem zmyślona)', desc:'Zaangażowana na 101%. Zawsze ma zeszyt w kratkę.', min:220, hair:'#2e5e46', power:'wszystko ×2', lines:[
   'Nie pytam, czy dasz radę. Pytam, którą szkołę wybierasz.',
   'Arkusze, odpowiedzi i zasady oceniania są jawne. Każdy może je przeczytać.',
@@ -322,7 +321,7 @@ const PEOPLE = [
   '100% to sufit arkusza. 101. procent to twój własny plan.',
   'Kawałek dziennie wystarczy. Mózg lubi powtórki, nie maratony.',
   'Zrób w domu cały arkusz z zegarkiem. W maju nic cię nie zaskoczy.',
-  'Zacznij od łatwiejszych arkuszy. Trudne zostaw na później.',
+  'Na egzaminie zacznij od łatwych zadań. Trudne zostaw na koniec.',
   'Ostatni tydzień: więcej snu, mniej wkuwania. Wkuwanie na niewyspaniu nie działa.',
   'Szybsze serce to nie panika. To organizm, który się szykuje.',
   'Zrób sobie przerwę. Wypoczęta głowa liczy szybciej.',
@@ -375,7 +374,7 @@ const MSGS = [
  {id:'mapa',   from:'Lisek', c:() => ownedCount() >= 6,
   text:"Pytanie kontrolne: czym się różni liceum od technikum? Jeśli nie wiesz – spoko, większość ósmoklasistów nie wie. Zajrzyj do zakładki Przyszłość. Tam liczymy, do czego są te wszystkie procenty."},
  {id:'probny', from:'Lisek', c:probnyReady,
-  text:"Z archiwum arkuszy CKE da się złożyć próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus. Z nauką naprawdę jest dokładnie tak samo."},
+  text:"Z archiwum arkuszy CKE da się złożyć próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus."},
  {id:'zwierz', from:'Lisek', c:() => S.clicks >= 60,
   text:"Nie musisz być lisem. W zakładce Lisek wybierasz swoje zwierzątko. Ja dalej prowadzę grę."},
  {id:'ikona',  from:'Lisek', c:() => S.clicks >= 120,
@@ -391,7 +390,7 @@ const MSGS = [
  {id:'strato', from:'Lisek', c:() => S.gens.strato >= 1,
   text:"Ze stratosfery widać szkoły w innych miastach. Czasem ta, która uczy tego, co cię naprawdę kręci, jest godzinę autobusem dalej. Albo ma internat. Nie musisz jej wybrać. Warto tylko wiedzieć, że istnieje."},
  {id:'kosmos', from:'Lisek', c:() => S.gens.kosmos >= 1,
-  text:"Kosmiczna fabryka. Wszystko, co zbudowane, pracuje naraz – od zeszytu w kratkę po orbitę. Z głową jest tak samo: na egzaminie przydaje się każdy mały kawałek, którego się nauczysz. Ostatnia prosta."},
+  text:"Kosmiczna fabryka. Wszystko, co zbudujesz, pracuje naraz – od zeszytu w kratkę po orbitę. Z głową jest tak samo: na egzaminie przydaje się każdy mały kawałek, którego się nauczysz. Ostatnia prosta."},
  {id:'orbita', from:'Lisek', c:() => S.gens.orbita >= 1,
   text:"Z orbity widać, że świat jest dużo większy niż twoja szkoła, twoje miasto i ten egzamin. Egzamin to drzwi, nie cel. Ale warto samemu wybrać, które drzwi."},
  {id:'sto',    from:'Lisek', c:() => ownedCount() === CARDS.length,
@@ -770,7 +769,7 @@ function renderPoj(){
   h += avail.length ? avail.slice(0, 8).map(c => `<button class="card" data-card="${c.id}">
       <span class="tag t-${c.s}">${SUBJ[c.s]}</span>${esc(c.t)}
       <div class="eff">${effText(c)} · <span class="cost" data-ccost="${c.id}">koszt: ${fmt(c.cost)}</span></div></button>`).join('')
-    : `<div class="box hint">Na razie nic nowego. Nowe pojęcia odblokowują maszyny – kup kolejne.</div>`;
+    : `<div class="box hint">Na razie nic nowego. Kolejne pojęcia pojawią się, gdy kupisz więcej maszyn.</div>`;
   h += `<h3>Smarowanie maszyn</h3><div class="box">
      <div>Nadbieg: <b style="font-weight:normal;font-size:22px">×${nb.toLocaleString('pl-PL',{maximumFractionDigits:2})}</b></div>
      <div class="hint">Pojęcie powtórzone w ciągu ostatnich 20 godzin jest „naoliwione” i daje maszynom kopa. Nic nie tracisz, gdy zardzewieje – po prostu nadbieg słabnie. Tak działa pamięć: powtórka po przerwie utrwala najlepiej.</div>
@@ -814,7 +813,7 @@ function renderPrz(){
   <div class="hint">Żadna nie jest „dla gorszych”. Gorzej jest tylko wtedy, gdy trafiasz gdzieś przypadkiem, bo nikt ci nie powiedział, że można wybrać.</div>
   <div class="box school"><h3>Liceum ogólnokształcące</h3><p><b style="font-weight:normal">4 lata · kończysz maturą</b></p><p>Uczysz się ogólnie, z rozszerzeniami z wybranych przedmiotów (to jest twój „profil”). Nie dostajesz zawodu. To najprostsza droga na studia.</p><p>Dla kogo: jeśli chcesz iść na studia albo jeszcze nie wiesz, co dalej – i chcesz mieć czas, żeby to sprawdzić.</p></div>
   <div class="box school"><h3>Technikum</h3><p><b style="font-weight:normal">5 lat · matura + zawód</b></p><p>Rok dłużej, ale wychodzisz z dwoma rzeczami: maturą (możesz iść na studia) i tytułem technika – np. informatyka, mechatronika, logistyka, technika weterynarii. Po drodze zdajesz egzaminy zawodowe i masz praktyki.</p><p>Dla kogo: jeśli coś cię konkretnie kręci i chcesz mieć zawód w ręku, nie zamykając sobie studiów.</p></div>
-  <div class="box school"><h3>Szkoła branżowa I stopnia</h3><p><b style="font-weight:normal">3 lata · zawód</b></p><p>Najszybciej do zawodu: elektryk, fryzjer, mechanik, kucharz. Dużo praktyki, często u pracodawcy. Potem możesz pójść do branżowej szkoły II stopnia i zdać maturę – droga na studia nie jest zamknięta, jest po prostu dłuższa.</p><p>Dla kogo: jeśli chcesz szybko robić coś konkretnego rękami i zarabiać.</p></div>`;
+  <div class="box school"><h3>Szkoła branżowa I stopnia</h3><p><b style="font-weight:normal">3 lata · zawód</b></p><p>Najszybciej do zawodu: elektryk, fryzjer, mechanik, kucharz. Dużo praktyki, często u pracodawcy. Potem możesz pójść do branżowej szkoły II stopnia i zdać maturę – droga na studia nie jest zamknięta, jest po prostu dłuższa.</p><p>Dla kogo: jeśli chcesz szybko robić coś konkretnego i zarabiać.</p></div>`;
   $('panel').innerHTML = h;
   calcPts();
 }
@@ -1146,7 +1145,7 @@ function probny(){
   const qs = shuffle([...pick('mat'), ...pick('pol'), ...pick('ang')]);
   let i = 0, score = 0;
   openSheet(`<button class="close" data-close>×</button><h2>Próbny egzamin</h2>
-    <div class="concept">${qs.length} pytań: matma, polski, angielski. Po każdym zobaczysz, czy dobrze. Na końcu zdecydujesz, czy zaczynasz nowy rocznik z bonusem.</div>
+    <div class="concept">${qs.length} pytań: matma, polski, angielski. Po każdym zobaczysz, czy dobrze. Na końcu zdecydujesz, czy zaczynasz nowy rocznik, czyli nową rundę z bonusem.</div>
     <button class="btn wide" id="go">Zaczynam</button>`);
   $('go').onclick = next;
   function next(){
@@ -1318,7 +1317,7 @@ setInterval(() => {
   }
   if (Date.now() - sessionStart > BREAK_MS * (breaks + 1)){
     breaks++;
-    toast('Siedzisz tu już ' + (BREAK_MS / 60000 * breaks) + ' minut. Przerwa to nie lenistwo: mózg w twoim wieku dużo przebudowuje i potrzebuje odpoczynku. Maszyny pracują też bez ciebie.');
+    toast((BREAK_MS / 60000 * breaks) + ' minut minęło. Mózg potrzebuje chwili, w której nikt nic od niego nie chce. Maszyny pracują dalej.');
   }
 }, 1000);
 setInterval(save, 5000);

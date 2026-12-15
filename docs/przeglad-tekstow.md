@@ -123,3 +123,10 @@ Oznaczenia: ✔ sprawdzone w źródle, ◐ do sprawdzenia, bez znaczka – spraw
 `tresci-nowe.js` (gra go nie wczytuje, idzie przez sprawdzarkę), `prywatnosc.html`, `regulamin.html`, `dla-doroslych.html`, `sprawdzarka.html`.
 
 Źródła sprawdzone przy przeglądzie: [gov.pl – ortografia od 1.01.2026](https://www.gov.pl/web/uw-pomorski/od-1-stycznia-2026-r---ortografia-i-interpunkcja-po-nowemu), [se.pl – komunikat CKE o egzaminie ósmoklasisty i reformie](https://www.se.pl/bydgoszcz/egzamin-osmoklasisty-a-zmiany-w-ortografii-cke-wydalo-komunikat-aa-1Qqn-xgMW-vSND.html), [OKE Warszawa – zasady oceniania, polski](https://oke.waw.pl/wp-content/uploads/OKE_WARSZAWA/E8/Materiały_dodatkowe/Przykładowe_arkusze_egzaminacyjne_egzamin_ósmoklasisty/Język_polski/Pokaz_zasady_oceniania_EO_7_polski.pdf).
+
+## Decyzje autorki (15.12.2026)
+
+- Wdrożone: przerwa („45 minut minęło…”), Pani Kratka („Zadanie nie idzie?…”), Akapitowski (karta odpowiedzi, zasady oceniania), Pani Ministra („Na egzaminie zacznij od łatwych zadań…”), czerwony pasek, Pani Słówko (punkty za e-mail), „Wszystko, co zbudujesz”, pusta lista pojęć, „nowy rocznik, czyli nową rundę z bonusem”, branżówka bez „rękami”, w tresci.js: kalkulator w telefonie, wykładnik, przyprostokątne, „przed słowami” (przecinek), orzeczenie, didaskalia, „ok. 0,67”.
+- Zostaje: „Badania mówią…” (wiadomość o małych próbach).
+- Później (test): długość wiadomości o Kuratorium i Centrali CKE.
+- Po pokazaniu kontekstu wdrożone: „I każdy coś wnosi do historii” (Akapitowski), usunięta kwestia Pani Kurator o progach (zostaje u Pani Kompas), „a potem się dziwią” (Cichoń), bez morału w wiadomości o próbnym egzaminie, krótsze pytanie x30.
