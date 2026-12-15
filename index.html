@@ -255,7 +255,7 @@ const PEOPLE = [
   'Nie wolno mi nic tłumaczyć w zadaniach. Nawet znacząco mrugać.',
   'Wyjść z sali można tylko za zgodą komisji. I nie do kolegi.',
   'Polski 150 minut, matma 125, angielski 110. Pilnuję zegara za ciebie.',
-  'Przeczytaj instrukcję na pierwszej stronie arkusza. Ludzie ją pomijają, a potem płaczą.']},
+  'Przeczytaj instrukcję na pierwszej stronie arkusza. Ludzie ją pomijają, a potem się dziwią.']},
  {id:'zamkniete', name:'Pani Kamila Kratka', role:'układa zadania A, B, C, D', desc:'Krzyżówki rozwiązuje długopisem. Bez ołówka.', min:35, hair:'#d6362f', power:'kliknięcia ×2', lines:[
   'Za złą odpowiedź masz 0. Za pustą też 0. Nigdy nie zostawiaj pustych.',
   'Nie wiesz? Skreśl to, co na pewno złe. Zostaje mniej do zgadywania.',
@@ -279,7 +279,6 @@ const PEOPLE = [
   'Ze świadectwa liczą się oceny z polskiego, matmy i dwóch przedmiotów wybranych przez szkołę.',
   'Szóstka na świadectwie to 18 punktów, piątka 17, czwórka 14.',
   'Czerwony pasek na świadectwie to 7 punktów. Wolontariat – 3.',
-  'Progi z zeszłego roku są publiczne. Sprawdź, zanim się zamartwisz.',
   'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
   'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.']},
  {id:'doradczyni', name:'Pani Izabela Kompas', role:'doradczyni zawodowa', desc:'Na biurku kompas. Mówi, że to nie żart.', min:80, hair:'#7a4fa0', power:'wszystko +20%', lines:[
@@ -297,7 +296,7 @@ const PEOPLE = [
   'Sprawdzaj swoje arkusze z zasadami oceniania CKE. Tam widać, za co jest punkt.',
   'Odpowiedzi przenosisz na kartę w czasie egzaminu. Zostaw na to kilka minut.',
   'List zamiast rozprawki? Zero za temat to zero za wszystko.',
-  'Opowiadanie na 5 punktów? Co najmniej 6 elementów: dialog, zwrot akcji, puenta… I mają coś robić.',
+  'Opowiadanie na 5 punktów? Co najmniej 6 elementów: dialog, zwrot akcji, puenta… I każdy coś wnosi do historii.',
   'Gra komputerowa to nie lektura. Wiem, szkoda.',
   'Jeden błąd ortograficzny – nadal 2 punkty. Cztery błędy – zero.']},
  {id:'nawias', name:'Pani Lucyna Nawias', role:'egzaminatorka z matematyki', desc:'Zawsze domyka nawiasy. Też w rozmowie (serio).', min:125, hair:'#3a7bd5', power:'maszyny +2% za każde pojęcie z matmy', lines:[
@@ -371,7 +370,7 @@ const MSGS = [
  {id:'mapa',   from:'Lisek', c:() => ownedCount() >= 6,
   text:"Pytanie kontrolne: czym się różni liceum od technikum? Jeśli nie wiesz – spoko, większość ósmoklasistów nie wie. Zajrzyj do zakładki Przyszłość. Tam liczymy, do czego są te wszystkie procenty."},
  {id:'probny', from:'Lisek', c:probnyReady,
-  text:"Z archiwum arkuszy CKE da się złożyć próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus. Z nauką naprawdę jest dokładnie tak samo."},
+  text:"Z archiwum arkuszy CKE da się złożyć próbny egzamin (zakładka Fabryka). Wiedza i maszyny się wyzerują, ale pojęcia zostają – są w twojej głowie, nie w fabryce. Za wynik dostajesz stały bonus."},
  {id:'zwierz', from:'Lisek', c:() => S.clicks >= 60,
   text:"Nie musisz być lisem. W zakładce Lisek wybierasz swoje zwierzątko. Ja dalej prowadzę grę."},
  {id:'ikona',  from:'Lisek', c:() => S.clicks >= 120,

@@ -129,4 +129,4 @@ Oznaczenia: ✔ sprawdzone w źródle, ◐ do sprawdzenia, bez znaczka – spraw
 - Wdrożone: przerwa („45 minut minęło…”), Pani Kratka („Zadanie nie idzie?…”), Akapitowski (karta odpowiedzi, zasady oceniania), Pani Ministra („Na egzaminie zacznij od łatwych zadań…”), czerwony pasek, Pani Słówko (punkty za e-mail), „Wszystko, co zbudujesz”, pusta lista pojęć, „nowy rocznik, czyli nową rundę z bonusem”, branżówka bez „rękami”, w tresci.js: kalkulator w telefonie, wykładnik, przyprostokątne, „przed słowami” (przecinek), orzeczenie, didaskalia, „ok. 0,67”.
 - Zostaje: „Badania mówią…” (wiadomość o małych próbach).
 - Później (test): długość wiadomości o Kuratorium i Centrali CKE.
-- Do decyzji po pokazaniu kontekstu: „I mają coś robić” (Akapitowski), dubel o progach (Kurator/Kompas), „a potem płaczą” (Cichoń), morał w wiadomości o próbnym egzaminie, długość pytania x30.
+- Po pokazaniu kontekstu wdrożone: „I każdy coś wnosi do historii” (Akapitowski), usunięta kwestia Pani Kurator o progach (zostaje u Pani Kompas), „a potem się dziwią” (Cichoń), bez morału w wiadomości o próbnym egzaminie, krótsze pytanie x30.
