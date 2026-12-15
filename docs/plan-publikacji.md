@@ -201,7 +201,7 @@ Kadry: zrzuty 1170 × 2079 (proporcje 9:16) i krótkie filmy 1080 × 1920 z gry 
 1. Okładka: „Przecieków E8 nie ma. Prawdziwe zadania z E8 – są.” Układ: kratka z zeszytu, ikona z liskiem w ramce i czerwone „101%”.
 2. Kadr 01 (wiadomość „Hej. Mam przeciek…”): „Tak zaczyna się gra.”
 3. Kadr 03 (złoty arkusz leci): „Łapiesz złoty arkusz…”
-4. Złoty arkusz z zadaniem z arkusza CKE, zrzut po dobrej odpowiedzi (źródło gra pokazuje dopiero pod wyjaśnieniem): „…odpowiadasz na zadanie z E8…”. Zadanie: „Między którymi liczbami leży √60?” – 7 i 8 (dobra) / 3 i 4 / 8 i 9 / 6 i 7; wyjaśnienie: „7² = 49, a 8² = 64. 60 jest pomiędzy, więc √60 leży między 7 a 8.”; źródło „Egzamin ósmoklasisty, maj 2022, zad. 8” zakreślone czerwonym kółkiem. Zadanie czeka w `tresci-nowe.js`, więc zrzut zrobiono z lokalnej kopii gry, z tym zadaniem wstawionym do złotego arkusza – tak, jak będzie wyglądać w grze po przeniesieniu do `EXTRA`.
+4. Złoty arkusz z zadaniem z arkusza CKE, zrzut po dobrej odpowiedzi (źródło gra pokazuje dopiero pod wyjaśnieniem): „…odpowiadasz na zadanie z E8…”. Zadanie: „Między którymi liczbami leży √60?” – 4 i 5 / 7 i 8 (dobra) / 3 i 4 / 8 i 9 – jak w arkuszu z maja 2022 (zmiana 15.12.2026: „4 i 5” zamiast „6 i 7”); wyjaśnienie: „7² = 49, a 8² = 64. 60 jest pomiędzy, więc √60 leży między 7 a 8.”; źródło „Egzamin ósmoklasisty, maj 2022, zad. 8” zakreślone czerwonym kółkiem. Zrzut (15.12.2026) z gry z `main` – to samo zadanie, które gra ma już wśród zatwierdzonych; kolejność odpowiedzi ustawiona na stałe na czas zrzutu.
 5. Kadr 06 (pasek „Przeciek ×7”): „…i fabryka pracuje 7 razy szybciej. Zła odpowiedź nic nie kosztuje.”
 6. Plansza końcowa: „gra101.app · za darmo · bez reklam · prawdziwe zadania z E8” (autorka, 14.12.2026: zamiast „bez pisania na pv”).
 
