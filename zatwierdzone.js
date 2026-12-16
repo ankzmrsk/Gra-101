@@ -1,5 +1,5 @@
 /* Zadania z tresci-nowe.js (NOWE) już sprawdzone przez autorkę w sprawdzarce („OK”) – gra je pokazuje.
-   Numery n… jak w sprawdzarce. Na koniec sprawdzania wszystkie trafią na koniec EXTRA, a ta lista zniknie. */
+   Numery n… jak w sprawdzarce. Nie przenosimy ich do EXTRA – zmiana id skasowałaby graczom historię zadań. */
 const ZATW = [ // 15.12.2026: wszystkie 219 zadań NOWE sprawdzone przez autorkę
   'n0', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'n11', 'n12', 'n13', 'n14',
   'n15', 'n16', 'n17', 'n18', 'n19', 'n20', 'n21', 'n22', 'n23', 'n24', 'n25', 'n26', 'n27', 'n28', 'n29',
