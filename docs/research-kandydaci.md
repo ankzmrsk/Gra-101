@@ -1,6 +1,8 @@
 # Research: czego potrzebują kandydaci do szkół ponadpodstawowych
 
-Stan: 17.12.2026, wersja 3. Co nowego w wersji 3: sekcja 5 „Twarde liczby o szkołach”. Napisałem ją na prośbę autorki przekazaną z czatu audytu, po zmianie zasady na „nie straszymy, ale nie ukrywamy faktów”. Sprawdzam w niej, co dokładnie znaczą liczby o branżówkach z raportu NIK, i szukam porównywalnych danych dla liceum, technikum i branżówki. Sekcje 1–4 są bez zmian.
+Stan: 17.12.2026, wersja 4. Co nowego w wersji 4: do sekcji 5 doszły dane z raportów IBE o losach absolwentów (monitoring karier z rejestrów dla roczników 2019, 2020 i 2022 oraz panel LAMPA) – podrozdziały 5.7–5.10 – z jednakowym porównaniem branżówki, technikum i liceum; poprawiłem też 5.1, 5.2, 5.4 i streszczenie.
+
+Wersja 3: sekcja 5 „Twarde liczby o szkołach”. Napisałem ją na prośbę autorki przekazaną z czatu audytu, po zmianie zasady na „nie straszymy, ale nie ukrywamy faktów”. Sprawdzam w niej, co dokładnie znaczą liczby o branżówkach z raportu NIK, i szukam porównywalnych danych dla liceum, technikum i branżówki. Sekcje 1–4 są bez zmian.
 
 Uzupełnia `docs/research-motywacja.md` (tam: mózg nastolatka i motywacja; tu: wybór szkoły, rekrutacja, różnice wieś–miasto).
 
@@ -22,6 +24,8 @@ Najważniejszym doradcą są rodzice, nie szkoła. W badaniu z okolic Konina 65%
 Szkoła daje na wybór 10 godzin doradztwa rocznie w klasie, często na zastępstwach, prowadzonych przez osobę, która ma na to kilka godzin w miesiącu (✔ IBE 2026). Kontrole NIK w pięciu szkołach świętokrzyskich pokazały programy doradztwa kopiowane z roku na rok, bez diagnozy potrzeb uczniów i bez udziału rodziców; w liceum doradztwo ruszyło z trzyletnim opóźnieniem (✔ NIK 2024, I/24/002). Starsze dane uczniów szkół zawodowych: większość uczestników zajęć z doradztwa mówi, że nie miały wpływu na ich wybór (✔ LAMPA 2023).
 
 Miejsce zamieszkania waży niezależnie od wyniku. Przy takich samych wynikach egzaminu uczeń z dużego miasta ma 7–10 razy większe szanse na najbardziej oblegane liceum niż uczeń ze szkoły na wsi; dzieci z małych i średnich miast są tylko trochę w lepszej sytuacji (✔ Dolata i in. 2025). To samo widać w dojazdach: małe miasta wyglądają jak wieś, a nie jak miasto. 16% ósmoklasistów bierze pod uwagę tylko najbliższą szkołę, w małych miastach 24% (✔ UNICEF 2024). Średnie wyniki egzaminu na wsi i w małych miastach są podobne, wyraźnie wyżej są tylko miasta powyżej 100 tys. (✔ CKE 2026).
+
+Twarde liczby o drogach po szkole (sekcja 5.7–5.8; dane rejestrowe IBE, rocznik 2022, liczone od wszystkich absolwentów): maturę ma 91% absolwentów liceów i 71% absolwentów techników. Dyplom zawodowy ma 72% absolwentów techników i 66% absolwentów branżówek, którzy uczyli się zawodu w szkole. Bez żadnego dokumentu zawodowego kończy 10% absolwentów techników i ok. 25% absolwentów branżówek. W tym drugim przypadku to górna granica, bo część izb rzemieślniczych nie przekazuje danych. Rejestry nie odróżniają „nie zdał” od „nie podszedł”, a dla tych roczników egzamin zawodowy nie był jeszcze obowiązkowy. Półtora roku po szkole studiuje 82% absolwentów liceów i 45% absolwentów techników. Po branżówce dalej uczy się jesienią po szkole ok. co trzeci absolwent, a półtora roku później ok. co czwarty, najczęściej w liceum dla dorosłych. Ile osób odpada ze szkoły przed jej ukończeniem, nadal nie wiadomo: wszystkie te raporty liczą tylko absolwentów (✔ IBE 2024).
 
 Gra i krótkie filmiki mogą realnie zmniejszyć lukę informacyjną (zasady, punkty, progi, terminy, „wybór nie jest na zawsze”, lista szkół z bezpiecznym wyborem), bo trafiają też tam, gdzie doradcy brakuje czasu, a do rodziców i tak trafia pytanie dziecka. Nie zastąpią rozmowy z kimś, kto zna dziecko, ani nie zmienią dojazdów, sieci szkół i postaw rodziców. ✖ Gra powinna raczej dawać dziecku coś do zaniesienia rodzicom niż udawać, że ich zastąpi.
 
@@ -76,7 +80,7 @@ Brakuje narzędzi do poznania siebie. Na zpe.gov.pl jest kilkaset prezentacji o 
 
 Rodzice często wybierają za dziecko. 47% doradców zgadza się, że zauważalna część rodziców narzuca dzieciom ścieżkę, 42% – że zawiesza poprzeczkę za wysoko, 12% – że za nisko. Narzucanie wyboru rośnie z wielkością miejscowości: od 44% wskazań we wsiach do 71% w największych miastach (✔ IBE 2026, s. 50–52). Działa to w obie strony – jest przykład chłopca uzdolnionego matematycznie, którego rodzice widzieli tylko w zawodówce, bo „szkoła zawodowa to był jedyny świat, jaki znali” (✔ s. 51–52). Rodzice z niższym wykształceniem nie zawsze potrafią ocenić umiejętności dziecka i opierają się na własnym doświadczeniu (✔ LAMPA 2023, s. 19). Doradcy obejmują wsparciem rodziców tylko w połowie szkół z okolic Konina (✔ Wielkopolska Wschodnia 2023, s. 8).
 
-Branżówka to „słoń w pokoju”. IBE pisze wprost, że wielu uczniów trafia do szkoły branżowej „tylko i wyłącznie na skutek słabych wyników w nauce”, a zły wybór branżówki bardziej zawęża dalszą drogę niż zły wybór liceum (✔ IBE 2026, s. 53–54). Wśród tych uczniów doradcy widzą najwięcej osób o niskim poczuciu własnej wartości i postawę „tak jakoś wyszło” (✔ s. 54–55). NIK potwierdza to od strony skutków: ok. 30% absolwentów branżówek I stopnia z 2020 r. nie zdobyło żadnej kwalifikacji, a w roczniku 2021 – według niepełnych danych – 48%. Pracodawcy (Krajowa Izba Gospodarcza) mówili NIK, że wybór branżówki jest często „przypadkowy”, a Związek Rzemiosła Polskiego wymieniał ambicje rodziców, brak wiedzy o zawodach i „namowę kolegi” (✔ NIK P/23/025, „Szkolnictwo zawodowe”, 2024, rozdz. o wynikach kontroli i opiniach). Z drugiej strony uczniowie sami zadowoleni są z branżówek: 84% wybrałoby tę samą szkołę, 80% ten sam zawód (✔ LAMPA 2023, s. 47–48). ✖ Dla gry: zasada „żadna szkoła nie jest dla gorszych” jest dobra, ale dziecko, które idzie do branżówki, potrzebuje wyboru konkretnego zawodu i szkoły, a nie „tej, co została”.
+Branżówka to „słoń w pokoju”. IBE pisze wprost, że wielu uczniów trafia do szkoły branżowej „tylko i wyłącznie na skutek słabych wyników w nauce”, a zły wybór branżówki bardziej zawęża dalszą drogę niż zły wybór liceum (✔ IBE 2026, s. 53–54). Wśród tych uczniów doradcy widzą najwięcej osób o niskim poczuciu własnej wartości i postawę „tak jakoś wyszło” (✔ s. 54–55). NIK potwierdza to od strony skutków: ok. 30% absolwentów branżówek I stopnia z 2020 r. nie zdobyło żadnej kwalifikacji, a w roczniku 2021 – według niepełnych danych – 48% (wersja 4: co dokładnie znaczą te liczby i nowsze dane – sekcje 5.1 i 5.7). Pracodawcy (Krajowa Izba Gospodarcza) mówili NIK, że wybór branżówki jest często „przypadkowy”, a Związek Rzemiosła Polskiego wymieniał ambicje rodziców, brak wiedzy o zawodach i „namowę kolegi” (✔ NIK P/23/025, „Szkolnictwo zawodowe”, 2024, rozdz. o wynikach kontroli i opiniach). Z drugiej strony uczniowie sami zadowoleni są z branżówek: 84% wybrałoby tę samą szkołę, 80% ten sam zawód (✔ LAMPA 2023, s. 47–48). ✖ Dla gry: zasada „żadna szkoła nie jest dla gorszych” jest dobra, ale dziecko, które idzie do branżówki, potrzebuje wyboru konkretnego zawodu i szkoły, a nie „tej, co została”.
 
 Wybór zawodu idzie za płcią. W branżówkach z 2021 r. w branży budowlanej nie było w badaniu ani jednej dziewczyny, we fryzjersko-kosmetycznej było 94% dziewczyn, a w technikach w branży teleinformatycznej 5% (✔ LAMPA 2023, s. 24). Wśród stu ósmoklasistów z Opolszczyzny chłopcy wybierali zawody elektryczne, informatyczne i mechaniczne, dziewczyny – fryzjerskie, handlowe i medyczne (✔ Skałbania i Pietruk 2021, s. 179–181; mała próba). Dziewczyny częściej niż chłopcy mówią, że transport wpływa na ich wybór szkoły (✔ UNICEF 2024, policy paper, s. 24). ✖ Gra nie powinna niczego tu sugerować, ale postacie i przykłady zawodów warto mieszać (dziewczyna-informatyczka, chłopak-pielęgniarz).
 
@@ -167,16 +171,20 @@ Odpowiedzi na pytania:
 1. Niezdany czy niepodjęty egzamin? Tekst NIK tego nie rozróżnia (✔). „Bez kwalifikacji” znaczy: w rejestrach nie ma żadnego z trzech dokumentów. Mogło to wynikać z oblania egzaminu, z niepodejścia do niego albo z braku danych. ✖ To liczba „nie ma dokumentu w rejestrze”, a nie „oblało egzamin”.
 2. Mianownik: absolwenci, czyli osoby, które ukończyły BS I (✔ „spośród absolwentów BS I”). Osoby, które odpadły ze szkoły, nie są w tej liczbie w ogóle.
 3. Dlaczego 2021 jest „niepełne”: według NIK z dwóch powodów (✔ cytat wyżej). Rocznik 2021 obserwowano krócej, a część izb czeladniczych nie przekazała danych. Świadectwa czeladnicze (ścieżka uczniów-pracowników młodocianych w rzemiośle) wydaje izba rzemieślnicza, nie OKE. ✖ Dlatego 48% jest prawie na pewno zawyżone i nie powinno trafić do gry.
-4. Uwaga przy podziale na grupy (◐, za wynikami wyszukiwania; raportu IBE nie otworzyłem, bo losyabsolwentow.ibe.edu.pl jest tu zablokowany): IBE podaje osobne liczby dla absolwentów, którzy byli pracownikami młodocianymi, i dla pozostałych. Według opisu w wyszukiwarce wśród niemłodocianych z 2020 r. 55% zdobyło dyplom, a 36% nie miało dyplomu. Liczby różnią się też między wydaniami raportu. Przed użyciem trzeba przeczytać rozdział 6 raportu z kwietnia 2023 r.
+4. Uwaga przy podziale na grupy (w wersji 3 ◐, w wersji 4 sprawdzone na innych wydaniach raportu, szczegóły w 5.7): IBE podaje osobne liczby dla absolwentów, którzy byli pracownikami młodocianymi, i dla pozostałych. W wydaniu z kwietnia 2022 r. dyplom miało 54% niemłodocianych absolwentów z 2020 r. (✔ IBE 2022, s. 76). W wydaniu z listopada 2024 r. (rocznik 2022) – 66% (✔ IBE 2024, s. 186). Wydania z kwietnia 2023 r., z którego korzysta NIK, nadal nie czytałem.
 5. Inne źródło, inny wynik: w panelu LAMPA posiadanie co najmniej jednego zdanego egzaminu zawodowego zadeklarowało 93–94% absolwentów branżówek i techników. Według danych rejestrowych z OKE półtora roku po szkole dokument miało 89% (✔ LAMPA 2023, s. 12 i 57). Autorzy zastrzegają, że w ankiecie brakuje słabszych uczniów, a część mogła odpowiadać „społecznie pożądanie” (✔ s. 12). ✖ Różnica wynika głównie z tego, że LAMPA łączy branżówki z technikami i liczy dokumenty z OKE, bez izb czeladniczych.
 
 ✖ Jak tego używać: jeśli w ogóle, to „mniej więcej co trzeci absolwent branżówki z 2020 r. nie miał w rejestrach dokumentu potwierdzającego zawód”, z podaniem źródła. Nie „co trzeci oblał” i nie 48%.
+
+Aktualizacja w wersji 4: są nowsze dane (rocznik 2022) i lepiej opisana definicja, patrz 5.7. W skrócie: „brak dokumentu” to również niepodejście do egzaminu, który dla tych roczników nie był obowiązkowy. Do gry lepiej brać rocznik 2022 i tylko absolwentów uczących się zawodu w szkole (26% bez dokumentu), bo tej grupy nie dotyczą braki danych z izb rzemieślniczych.
 
 ### 5.2. Ile osób nie kończy szkoły
 
 Nie znalazłem polskiego źródła, które podawałoby odsetek uczniów porzucających branżówkę, technikum i liceum w porównywalny sposób, czyli z rocznika uczniów, a nie z badania osób dorosłych. Poszlaka: według GUS („Osoby młode na rynku pracy w 2024 r.”, badanie osób w wieku 15–34 lat) naukę w branżówce lub zasadniczej szkole zawodowej przerwało ok. 94 tys. osób (16,0% w tej grupie). Na poziomie technikum, liceum zawodowego i branżówki II stopnia było to 70 tys. osób, czyli 11,9% (◐, opis w wynikach wyszukiwania; stat.gov.pl jest tu zablokowany, liczby dla liceum nie widziałem). ✖ To wskaźnik dla całego pokolenia 15–34 lat, a nie dla dzisiejszych szkół. Nie nadaje się do gry, dopóki nie przeczytamy tablicy i definicji (czy „przerwało” liczy też zmianę szkoły).
 
 Ważne dla wszystkich liczb o absolwentach (LAMPA, monitoring IBE, matura): pomijają tych, którzy odpadli. LAMPA mówi to wprost o swojej próbie (✔ s. 12).
+
+Wersja 4: trzy przeczytane raporty IBE też nie podają, ilu uczniów nie kończy szkoły (szczegóły w 5.10). Monitoring karier liczy tylko osoby, które „uzyskały status absolwentów szkoły objętej monitoringiem tzn. uzyskały świadectwo ukończenia szkoły” (✔ IBE 2024, s. 14).
 
 ### 5.3. Zdawalność egzaminu zawodowego: branżówka a technikum
 
@@ -192,7 +200,7 @@ Dla tego samego standardu przy liceum: maturę w terminie głównym 2026 r. zda�
 
 Egzamin zawodowy: niektóre okręgowe komisje egzaminacyjne publikują zdawalność kwalifikacji w poszczególnych szkołach. Przykład: OKE w Jaworznie, „Zdawalność kwalifikacji w szkołach”, z podziałem na sesje (◐, wynik wyszukiwania; strony OKE są tu zablokowane). Nie wiem, czy robią to wszystkie OKE.
 
-Monitoring karier IBE: raporty z danymi o losach absolwentów konkretnej szkoły udostępniono szkołom w SIO (◐, wpis z 19.07.2022 na losyabsolwentow.ibe.edu.pl). Wynika z tego, że szkoła ma takie dane, ale nie wiem, czy są publiczne.
+Monitoring karier IBE: raporty z danymi o losach absolwentów konkretnej szkoły udostępniono szkołom w SIO (◐, wpis z 19.07.2022 na losyabsolwentow.ibe.edu.pl). Potwierdza to sam raport IBE: IBE odpowiadało za „sporządzane automatycznie raporty przekazywane szkołom” (✔ IBE 2022, s. 7). Szkoła ma więc takie dane, ale nie wiem, czy są publiczne. ✖ Na dniu otwartym można zapytać: „Czy macie raport IBE o losach waszych absolwentów? Ilu ma dyplom zawodowy i maturę?”.
 
 Matura: wskaźniki edukacyjnej wartości dodanej (EWD) porównują wynik szkoły z wcześniejszymi wynikami jej uczniów. To lepsza miara szkoły niż sama średnia (◐, ORE, „Wykorzystanie EWD”). Nie sprawdziłem, gdzie dziś są publicznie dostępne dla konkretnych szkół.
 
@@ -213,19 +221,120 @@ Nie znalazłem zestawienia liczby chętnych na miejsce w branżówkach. Pośredn
 
 ✖ Uczciwe zdanie do gry: „do wielu branżówek dostaje się prawie każdy, ale to nie znaczy, że każda klasa jest dobra. Sprawdź, czy szkoła ma praktyki u pracodawcy i ile osób zdaje egzamin”. To brzmi tak samo, jak powiedzielibyśmy o liceum z niskim progiem.
 
+### 5.7. Dokumenty po szkole: dyplom zawodowy i matura w jednym standardzie (wersja 4)
+
+Źródła: monitoring karier IBE, czyli dane z rejestrów (SIO, OKE/CKE, ZUS, POL-on) o wszystkich absolwentach danego rocznika. Najnowsze przeczytane wydanie dotyczy rocznika 2022 i jest z listopada 2024 r. (IBE 2024). Starsze dotyczy roczników 2019 i 2020 i jest z kwietnia 2022 r. (IBE 2022). Wydania z kwietnia 2023 r., z którego korzysta NIK, nie czytałem.
+
+Co znaczy „brak dokumentu”:
+1. Do listy absolwentów z SIO komisje egzaminacyjne dopisują, „czy i jakie dyplomy, świadectwa i certyfikaty dany absolwent zdobył”. Na tej podstawie IBE liczy, kto ma dyplom albo świadectwo czeladnicze, kto ma tylko część kwalifikacji, a kto „nie zdobył żadnego z tych dokumentów” (✔ IBE 2024, s. 14). Przy maturze IBE pisze wprost: „Nie pozyskiwano natomiast informacji o przystępowaniu przez absolwentów do egzaminu maturalnego ani o uzyskaniu przez nich wyniku negatywnego” (✔ IBE 2024, s. 14). ✖ Przy egzaminie zawodowym raport tego nie mówi tak wprost, ale opisane dane zawierają tylko zdobyte dokumenty. Dlatego „brak dokumentu” obejmuje oblanie, niepodejście i brak danych. Sam IBE w jednym miejscu pisze o technikach, że 10% „nie zdał[o] żadnego egzaminu zawodowego” (✔ IBE 2024, s. 112). ✖ To skrót myślowy, dane go nie potwierdzają.
+2. Egzamin zawodowy nie był dla tych roczników obowiązkowy: „Uczniowie i słuchacze realizujący podstawy programowe z 2012 r. i 2017 r. nie mieli obowiązku przystępowania do egzaminów potwierdzających kwalifikacje w zawodzie - taki obowiązek wprowadzono dla osób realizujących podstawy programowe z 2019 r.” (✔ IBE 2022, s. 15–16; to samo dla podstawy z 2017 r. w IBE 2024, s. 15). Technika z 2022 r. kończyli jeszcze uczniowie z podstawą z 2017 r. Branżówki – częściowo z podstawą z 2017 r., a częściowo z 2019 r. (✔ IBE 2024, s. 15). ✖ Dzisiejsi ósmoklasiści będą zdawać egzamin obowiązkowo, więc u nich „nie podszedł” powinno się zdarzać rzadziej. Trzeba to jeszcze sprawdzić w przepisach.
+3. Mianownik: wszyscy absolwenci, czyli osoby ze świadectwem ukończenia szkoły (✔ IBE 2024, s. 14). Nie są to przystępujący, jak w danych CKE. IBE samo ostrzega, że wskaźnik CKE ma inną „podstawę procentowania” (✔ s. 14). Kto nie skończył szkoły, nie jest liczony nigdzie.
+4. Świadectwa czeladnicze (uczniowie-pracownicy młodociani u rzemieślnika) zgłaszają izby rzemieślnicze, a wiele z nich tego nie robi. Do wydania z 2022 r. dane przekazało 14 z 41 izb (✔ IBE 2022, s. 16). W wydaniu z 2024 r. – „jedynie część izb” (✔ IBE 2024, s. 15). Dlatego wyniki dla młodocianych są zaniżone, a dla pozostałych absolwentów branżówek „nieobciążone” (✔ IBE 2022, s. 82). W województwach, gdzie izby przekazały dane, młodociani mieli dokument co najmniej tak samo często jak pozostali, np. w podlaskim 72% wobec 65% (✔ IBE 2022, s. 78).
+5. Ile kwalifikacji trzeba mieć: w branżówce zawody mają zwykle jedną kwalifikację, w technikum zwykle dwie. W technikum można więc mieć część kwalifikacji, ale bez dyplomu (✔ IBE 2024, s. 15). ✖ Uczciwiej jest porównywać „pełny dyplom zawodu” niż „jakikolwiek dokument”.
+
+Rocznik 2022 (✔ IBE 2024, podsumowanie s. 185–187, rozdziały s. 22, 47–48, 110–112):
+
+| Absolwenci 2022 | Dyplom zawodowy | Świadectwo czeladnicze | Tylko część kwalifikacji | Żaden dokument zawodowy | Matura (świadectwo dojrzałości) |
+|---|---|---|---|---|---|
+| Liceum ogólnokształcące | – | – | – | – | 91% |
+| Technikum | 72% | – | 18% | 10% | 71% |
+| Branżówka I st., ogółem | 43% | 28% | 5% | 25% (górna granica) | – |
+| – niebędący pracownikami młodocianymi (✖ czyli uczący się zawodu głównie w szkole, nie u pracodawcy) | 66% | poniżej 1% | 7% | 26% | – |
+| – młodociani pracownicy | 30% | 44% | 3% | 24% (zawyżone) | – |
+
+Cytaty: „Wśród absolwentów BS I ogółem 43% uzyskało dyplom zawodowy, 28% świadectwo czeladnicze, 5% certyfikat kwalifikacji, ale bez dyplomu zawodowego. Według dostępnych danych 25% nie uzyskało żadnego dokumentu potwierdzającego kwalifikacje. Prawdopodobnie odsetek ten jest zawyżony na skutek braku pełnych danych z izb rzemieślniczych” (✔ s. 185). „Około dwie trzecie (66%) absolwentów BS I, którzy nie byli młodocianymi pracownikami zdobyło dyplom zawodowy, 7% absolwentów uzyskało certyfikat, ale bez dyplomu zawodowego, niespełna 1% świadectwo czeladnicze, natomiast 26% nie uzyskało żadnego dokumentu” (✔ s. 186). O technikach: „Około 72% uzyskało dyplom zawodowy, 18% certyfikat kwalifikacji, ale bez dyplomu zawodowego, a 10% nie zdobyło żadnego potwierdzenia kwalifikacji zawodowych” (✔ s. 187). Matura: „91% zdało egzamin maturalny” (liceum, ✔ s. 184), „71%” (technikum, ✔ s. 187). Matura z poprawką w sierpniu 2022 r. i sesją główną 2023 r. jest wliczona (✔ s. 14).
+
+Starsze roczniki (✔ IBE 2022, s. 26–27, 76, 139): technika – dyplom 70% (2019) i 72% (2020). Bez żadnego dokumentu kończyło 7–8% mężczyzn i 6–7% kobiet (s. 97, 139). Niemłodociani z branżówek – dyplom 54% w obu rocznikach. Matura: licea 75% i 72%, technika 65% i 60%. W roczniku 2020 nie było jeszcze danych z poprawki (✔ s. 27). ✖ Matura w liceach skoczyła z 72–75% do 91% w roczniku 2022, a raport nie wyjaśnia dlaczego. Do gry bezpieczniej brać przedziały albo najnowszy rocznik z podanym rokiem. We wszystkich trzech rocznikach licea są wyżej od techników: o 10–12 punktów procentowych w latach 2019–2020 i o 20 w roczniku 2022. Różnica dyplomu zawodowego między technikum a branżówką (niemłodociani) zmalała z 16–18 do 6 punktów. ✖ Przyczyny nie znam. Rocznik 2022 w branżówkach był podwójny (absolwenci gimnazjów i ośmioletnich podstawówek, ✔ IBE 2024, s. 15).
+
+Różnice między zawodami i województwami są większe niż między typami szkół:
+1. Branżówka 2022: dyplom miało 82% sprzedawców, a 15% fryzjerów, 23% elektryków i 26% stolarzy. Fryzjerzy i stolarze najczęściej mieli za to świadectwo czeladnicze (60% i 53%). Bez żadnego dokumentu kończyło 35% elektryków i elektromechaników pojazdów (✔ IBE 2024, s. 48).
+2. Technikum 2022: dyplom miało 84% techników obsługi turystycznej, a 53% techników informatyków. Wśród informatyków co piąty nie miał żadnej kwalifikacji (✔ s. 112).
+3. Województwa (2019): w technikach bez dokumentu kończyło 19% absolwentów w świętokrzyskim i 3% w małopolskim. Dyplom w branżówkach (niemłodociani) miało 65% absolwentów w podlaskim i 34% w świętokrzyskim (✔ IBE 2022, s. 77 i 140).
+4. Płeć: w technikach dyplom miało 79% kobiet i 68% mężczyzn. W branżówkach bez dokumentu było 19% kobiet i 27% mężczyzn (✔ IBE 2024, s. 48 i 112). Maturę w technikach częściej zdawali mężczyźni (73% wobec 69%, ✔ s. 110).
+
+Ocena do gry i postów:
+- „Po liceum 9 na 10 absolwentów ma maturę, po technikum 7 na 10” – ✔ do gry. Proste, jeden standard, jedno źródło. Przypis: „IBE, absolwenci 2022”.
+- „Dyplom zawodowy ma ok. 7 na 10 absolwentów technikum i ok. 2 na 3 absolwentów branżówki, którzy uczyli się zawodu w szkole” – ✔ do gry, przypis jak wyżej. Pokazuje, że różnica między technikum a branżówką jest mała, a nie przepaść.
+- „Co czwarty absolwent branżówki kończy bez dokumentu zawodowego, a w technikum – co dziesiąty” – do posta tak, do gry ostrożnie. Prawdziwe, ale wymaga dopisku „w tym ci, którzy nie podeszli do egzaminu, wtedy nieobowiązkowego”. Bez dopisku brzmi jak „co czwarty oblał”.
+- ✖ Najlepszy przekaz z tych danych: „Sprawdź konkretną szkołę i zawód, nie typ szkoły”. Rozrzut między zawodami (15–82% dyplomów) i województwami (3–19% bez dokumentu) jest dużo większy niż między technikum a branżówką.
+
+### 5.8. Co dalej po szkole: nauka, praca, bezrobocie, zarobki (wersja 4)
+
+Rocznik 2022, obserwowany do marca 2024 r., czyli 21 miesięcy (✔ IBE 2024, s. 184–188 i rozdziały). Mianownik: wszyscy absolwenci danego typu szkoły.
+
+| Absolwenci 2022 | Liceum | Technikum | Branżówka I st. |
+|---|---|---|---|
+| Studia, grudzień 2022 → grudzień 2023 | 76% → 82% | 39% → 45% | – |
+| Uczy się w jakiejkolwiek formie, koniec obserwacji | 86% (III 2024) | 52–53% | ok. 23–26% (15% tylko nauka i 8–11% nauka z pracą) |
+| Pracuje, nie ucząc się, koniec obserwacji | 7–9% | 30–31% | 45% |
+| Zarejestrowani bezrobotni (wskaźnik) | nie więcej niż 4% | ok. 7% (XI 2023 – III 2024), szczyt 13% | 13% (III 2024), szczyt 19–20% |
+| Brak w rejestrach (ani nauki, ani pracy, ani bezrobocia) | ok. 6% | 12% | 21% |
+| Średni przychód brutto miesięcznie, I kw. 2024 | 3997 zł | 4534 zł | 4079 zł |
+
+Skąd liczby: liceum – s. 20 i 184. Technikum – s. 103 i 187–188. Branżówka – s. 185–186. Po branżówce najczęściej uczą się dalej w liceum dla dorosłych (22% w grudniu 2022, 19% w grudniu 2023) i w branżowej II stopnia (11% i 8%) (✔ s. 185). Maturę zdało 18% absolwentów liceów dla dorosłych z 2022 r. (✔ s. 185). ✖ To nie są ci sami ludzie co absolwenci branżówek, ale pokazuje, że droga „matura po branżówce” istnieje i jest trudna.
+
+Zastrzeżenia, bez których te liczby wprowadzają w błąd (✔ IBE 2022, s. 9–14; to samo w IBE 2024, s. 7–14):
+1. Bezrobocie: „udział bezrobotnych absolwentów wśród wszystkich absolwentów danej kategorii nie jest stopą bezrobocia rejestrowanego” (✔ IBE 2022, s. 14). Po liceum jest niski, bo większość studiuje (✔ IBE 2022, s. 25 i 192). Liczy się tylko rejestracja w urzędzie pracy.
+2. Zarobki: to przychody brutto z ZUS, bez informacji o etacie. Mogą obejmować pół miesiąca albo pół etatu. „Brak informacji o wymiarze etatu […] będzie prowadzić do systematycznego zaniżania prezentowanych wartości wynagrodzeń” (✔ IBE 2022, s. 13). Nie widać pracy na zleceniu uczniów i studentów do 26 lat, pracy za granicą, umów o dzieło ani pracy „na czarno” (✔ s. 13). ✖ Zarobki po liceum są więc zaniżone przez studentów pracujących dorywczo. Porównanie „która szkoła lepiej płaci” na tych danych jest nieuczciwe.
+3. „Brak w rejestrach” to nie jest „nic nie robi”. Może chodzić o pracę albo naukę za granicą, rolnika ubezpieczonego w KRUS, umowę o dzieło albo pracę „na czarno” (✔ IBE 2022, s. 11).
+4. Praca w zawodzie: rejestry tego nie pokazują. „[…] wielu z nich nie podejmuje pracy w wyuczonym zawodzie - w monitoringu karier nie dysponujemy informacją o zawodzie wykonywanym w danej pracy” (✔ IBE 2022, s. 26). Pracę w wyuczonym zawodzie w ciągu roku planowało lub rozważało 77% uczniów ostatnich klas techników, ale to plany, nie losy (✔ LAMPA 2023, s. 65).
+
+Nauka zawodu u pracodawcy (pracownik młodociany): po branżówce takie osoby częściej pracują – odsetek pracujących i nieuczących się był o 9–11 punktów procentowych wyższy niż u pozostałych (✔ IBE 2024, s. 186). Ale zwykle nie u tego samego pracodawcy: we wrześniu po szkole odsetek pracujących młodocianych spada o ponad połowę, bo umowy kończą się w sierpniu. IBE pisze, że ta umowa „nie przekłada się przeważnie na przedłużanie zatrudnienia młodocianego pracownika u danego pracodawcy”, ale „może skutecznie sprzyjać podejmowaniu kolejnych prac” (✔ IBE 2022, s. 23).
+
+Zawody (branżówka 2022, I kw. 2024): najwięcej zarabiali elektrycy (4689 zł) i ślusarze (4685 zł), najmniej fryzjerzy (3251 zł). Bezrobotnych w grudniu 2023 r. było 16% fryzjerów i sprzedawców, a 7% elektryków i ślusarzy (✔ IBE 2024, s. 185–186). Technikum: technik elektryk 5497 zł, technik hotelarstwa 3908 zł (✔ s. 187). Te same zawody były na górze i na dole już w rocznikach 2019 i 2020 (✔ IBE 2022, s. 26).
+
+Ocena do gry i postów:
+- „Po liceum ok. 8 na 10 osób idzie na studia, po technikum ok. 4–5 na 10” – ✔ do gry. Pokazuje przy okazji, że technikum też prowadzi na studia, czego dzieci często nie wiedzą (✖).
+- „Po branżówce można uczyć się dalej i zdać maturę: ok. 1 na 5 absolwentów idzie do liceum dla dorosłych, ok. 1 na 10 do branżowej II stopnia” – ✔ do gry, jeśli obok jest uczciwe zdanie, że to dodatkowe lata nauki. Liczbę 18% zdających maturę w liceach dla dorosłych zostawiłbym do postów dla dorosłych.
+- Bezrobocie – do postów z dopiskiem „zarejestrowani w urzędzie pracy, liczone od wszystkich absolwentów”. Do gry nie: bez dopisku liceum wygląda na „najbezpieczniejsze”, a to efekt studiowania.
+- Zarobki – ✖ nie do gry. Do posta tylko porównanie zawodów w obrębie jednej szkoły (elektryk a fryzjer) z dopiskiem „brutto, bez informacji o etacie”. ✖ Uwaga na zasadę z CLAUDE.md: porównanie zawodów to nie wartościowanie szkół, ale łatwo je tak odebrać.
+- „Nauka u pracodawcy częściej daje pracę po szkole, ale zwykle u kogoś innego” – ✔ do gry, konkretna i bez straszenia.
+
+### 5.9. Co wpływa na losy absolwentów (wersja 4)
+
+Podstawa: panel LAMPA (uczniowie ostatnich klas branżówek i techników w 2021 r., potem dwa razy jako absolwenci) i rejestry IBE. Uwaga do całego panelu: w badaniu wzięło udział 39% wylosowanych uczniów branżówek i 45% techników. W trzeciej fali zostało ok. 40% z nich (✔ LAMPA 2023, s. 11). Autorzy piszą, że słabsi uczniowie są niedoreprezentowani (✔ s. 12).
+
+Pochodzenie i dom:
+1. Plany dalszej nauki zależą od statusu rodziców głównie bezpośrednio, a nie przez zamożność. Autorzy tłumaczą to „raczej czynnikami kulturowymi i większą wagą jaką przykładają rodziny o wyższym SES do edukacji swoich dzieci, niż kapitałem finansowym” (✔ LAMPA 2023, s. 87–88).
+2. Przy tym „bezpośredni wpływ planów kontynuowania nauki na jej faktyczne kontynuowanie okazał się bardzo silny”. Podobnie przy podejmowaniu pracy (✔ s. 88). ✖ Dla gry: plan zrobiony w szkole średniej ma znaczenie. To dobrze pasuje do finału „101%”, ale to korelacja, nie dowód, że sam plan coś daje.
+3. Płatne korepetycje miało 33% uczniów techników i 4% uczniów branżówek. Obowiązki domowe przeszkadzały w nauce 17% uczniów branżówek i 10% techników. Wsparcie rodziny przez rok bez zarabiania za „całkowicie pewne” uważało 36% uczniów techników i 21% branżówek (✔ s. 84 i 86).
+4. Zdanie egzaminu zawodowego: status rodziców „nie ma znaczenia dla prawdopodobieństwa posiadania zdanego egzaminu”. Kobiety zdają częściej, głównie dlatego, że mają lepsze wyniki w szkole (✔ s. 58). W podsumowaniu autorzy piszą jednak, że w branżówkach wyższy status „sprzyja” zdaniu egzaminu (✔ s. 86). ✖ Te dwa miejsca raportu są niespójne. Pewne jest tylko to, że efekt jest mały.
+
+Miejsce:
+1. Branżówek i techników jest więcej na peryferiach, a licea dominują w większych ośrodkach (✔ LAMPA 2023, s. 84). W miastach na prawach powiatu jest średnio 15 zawodów do wyboru w branżówkach i 23 w technikach, w powiatach ziemskich – 12 i 10 (✔ s. 84).
+2. W lepiej rozwiniętych powiatach absolwenci techników częściej planują dalszą naukę (✔ s. 87).
+3. Zarejestrowani bezrobotni w grudniu po branżówce: 11–14% w dolnośląskim, śląskim, wielkopolskim i lubuskim, a 23–29% w świętokrzyskim, podkarpackim i lubelskim (✔ IBE 2022, s. 25). ✖ To samo dziecko z tym samym zawodem ma inne szanse w zależności od regionu. Gra tego nie zmieni, ale może podpowiedzieć „sprawdź, kogo szukają pracodawcy u ciebie”.
+
+Wybór „z przypadku” a „z wyboru”, motywacja, zostanie w zawodzie:
+1. Żaden z przeczytanych raportów nie sprawdza, czy osoby, które wybrały szkołę „za znajomymi” albo „bo świadectwo za słabe”, mają potem gorsze losy. Modele w LAMPA biorą pod uwagę pochodzenie, zamożność, płeć, osiągnięcia, plany, sytuację w powiecie i sieci znajomych w branży, ale nie powody wyboru szkoły (✔ LAMPA 2023, rozdz. 5–7). ✖ Hipotezy „z przypadku = gorzej” nie da się więc oprzeć na tych danych.
+2. Co wiadomo: zawód, który „szczególnie interesował”, był zasadniczym powodem wyboru dla 58% uczniów branżówek i 62% techników. „Tak wtedy wybierali znajomi” – dla 15% i 10% (✔ s. 42). Im słabszy uczeń w gimnazjum, tym częściej szedł za znajomymi albo w ślady rodziny (✔ s. 85).
+3. Zadowolenie: tę samą szkołę wybrałoby ponownie 84% uczniów ostatnich klas branżówek i 82% techników, a ten sam zawód – 80% i 77%. 11% i 14% wybrałoby zawód z innej branży (✔ s. 47–48). ✖ Pytano tylko tych, którzy doszli do ostatniej klasy i zgodzili się na badanie. Ci, którzy odpadli albo zmienili szkołę, mogą myśleć inaczej.
+4. Motywacja na lekcjach: „przeważnie zgłaszało się do odpowiedzi” 61% uczniów techników i 47% uczniów branżówek. W gimnazjum było to podobnie (60% i 40%) (✔ s. 55). ✖ Różnica jest więc w dużej mierze „przyniesiona” ze szkoły podstawowej, a nie wytworzona przez typ szkoły.
+5. Zostanie w zawodzie: brak danych (patrz 5.8, punkt 4).
+
+Ocena do gry: z tej części najlepsze są dwa zdania. „Większość uczniów technikum i branżówki wybrałaby tę samą szkołę jeszcze raz” – ✔, ale z uczciwym dopiskiem „pytano tych, którzy doszli do ostatniej klasy”. „Kto ma plan na po szkole, częściej go realizuje” – ✖ zbyt luźne przełożenie, raczej do tekstów Liska bez liczby. Liczby o korepetycjach i obowiązkach domowych nie nadają się do gry, bo dotyczą domu dziecka, na który nie ma ono wpływu.
+
+### 5.10. Porzucanie szkoły (wersja 4)
+
+W trzech przeczytanych dokumentach IBE (monitoring 2022, monitoring 2024 z aneksem, LAMPA 2023) nie ma danych o tym, ilu uczniów nie kończy branżówki, technikum albo liceum. To wynika z konstrukcji badań. Monitoring liczy osoby ze świadectwem ukończenia szkoły (✔ IBE 2024, s. 14), a LAMPA pytała uczniów ostatnich klas (✔ LAMPA 2023, s. 11). ✖ Nie liczyłem odsetka porzuceń z porównania liczby uczniów pierwszych klas i absolwentów. Rocznik 2022 w branżówkach był podwójny, część uczniów zmienia typ szkoły, a część powtarza klasę. Taka liczba byłaby zmyślona. Pytanie 4 zostaje otwarte (patrz 5.2 i „Co dalej”).
+
 ## Co dalej
 
 1. Pietruk W. (2021), „Źródła informacji zawodowej pośród uczniów szkół podstawowych”, „Edukacja Ustawiczna Dorosłych” 4 – autorce nie udało się go zdobyć; znamy go tylko z LAMPA 2023.
 2. Ogólnopolskie dane o tym, ilu kandydatów dostaje się do szkoły pierwszego wyboru – nie znalazłem. Może je mieć MEN albo kuratoria; lokalnie podają je niektóre miasta po rekrutacji.
 3. Kowalczyk i in. (IBE, 2026) – perspektywa uczniów, po publikacji.
 4. Zasady zmiany szkoły i klasy po rozpoczęciu nauki – sprawdzić w przepisach przed wpisaniem do gry (patrz sekcja 4, punkt 4).
-5. Do sekcji 5 (autorka może wkleić, bo tu się nie otwierają): raport IBE „Wyniki monitoringu karier absolwentów… Absolwenci z lat 2020 i 2021” (kwiecień 2023, rozdz. 6, s. 87–133), zwłaszcza definicja „bez dokumentu” i podział na młodocianych; raport tematyczny IBE „Znaczenie dyplomu zawodowego dla rozwoju wczesnych karier” (2025); GUS „Osoby młode na rynku pracy w 2024 r.” (tablica o przerwaniu nauki); strony OKE z zdawalnością w szkołach.
+5. Do sekcji 5 (autorka może wkleić, bo tu się nie otwierają): raport IBE „Wyniki monitoringu karier absolwentów… Absolwenci z lat 2020 i 2021” (kwiecień 2023, rozdz. 6, s. 87–133), zwłaszcza definicja „bez dokumentu” i podział na młodocianych; raport tematyczny IBE „Znaczenie dyplomu zawodowego dla rozwoju wczesnych karier” (2025); GUS „Osoby młode na rynku pracy w 2024 r.” (tablica o przerwaniu nauki); strony OKE z zdawalnością w szkołach. Stan w wersji 4: definicję „bez dokumentu” i podział na młodocianych wyjaśniają wydania z kwietnia 2022 r. i z listopada 2024 r. (5.7). Wydanie z kwietnia 2023 r. jest potrzebne już tylko do sprawdzenia liczb NIK. Najważniejsze, czego nadal brakuje: ilu uczniów nie kończy szkoły (5.10) i ilu absolwentów pracuje w wyuczonym zawodzie (5.8). Do tego drugiego może się przydać raport tematyczny IBE z 2025 r.
 6. Wyjaśnić rozbieżność w przypisie 109 raportu NIK (odsetki a liczby bezwzględne).
 7. ✖ Najtańsze źródło: grupa testowa. Kilka pytań do dzieci (bez danych osobowych): skąd wiesz, jak liczą się punkty? Ile szkół masz w zasięgu dojazdu? Z kim rozmawiasz o wyborze szkoły? Czego szukasz na TikToku o szkołach?
+8. Następne wydanie monitoringu (rocznik 2023) – sprawdzić, czy skok matury w liceach do 91% się utrzyma (5.7) i czy izby rzemieślnicze przekazują już pełne dane.
 
 ## Źródła
 
 Przeczytane (✔):
+
+- Humenny G., Kłobuszewska M., Płatkowski B., Płachecki T., Sitek M., Stasiowski J., Żółtak T. (2022). „Raport analityczny. Wyniki monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych. Absolwenci z lat 2019 i 2020”. IBE, kwiecień 2022. Dane rejestrowe (SIO, ZUS, CKE/OKE, POL-on), wszyscy absolwenci, obserwacja do maja 2021 r. (IBE 2022; tekst przepisany z PDF przez autorkę projektu, numery stron według druku)
+- IBE (2024). „Raport ogólnopolski z monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych z roku 2022” wraz z „Aneksem tabelarycznym”. IBE, listopad 2024. Dane rejestrowe, 443 769 absolwentów z 2022 r., obserwacja do marca 2024 r. (IBE 2024; tekst od autorki projektu, był w jednym pliku z LAMPA 2023; numery stron według druku raportu, aneksu nie cytuję)
 
 - Danielewicz M., Tulisow M. (2026). „Doradztwo zawodowe w szkołach podstawowych. Diagnoza”. IBE – PIB. Ankieta: 300 doradców i 300 dyrektorów, losowa próba szkół, wiosna 2025; 32 wywiady. https://ibe.edu.pl/files/BIBLIOTEKA/ZSK/doradztwo-zawodowe-w-szko-ach-podstawowych.pdf (IBE 2026)
 - Dolata R., Murawska B., Jasińska-Maciążek A. (2025). „Lokalizacja szkoły podstawowej na wsi a dostęp uczniów do prestiżowych liceów ogólnokształcących w Polsce”. „Edukacja” 4(175), IBE. https://ibe.edu.pl/images/EDUKACJA/NUMERY/2025_04/8_Edu_4_25_Dolata.pdf
