@@ -1,6 +1,8 @@
 # Research: czego potrzebują kandydaci do szkół ponadpodstawowych
 
-Stan: 17.12.2026, wersja 4. Co nowego w wersji 4: do sekcji 5 doszły dane z raportów IBE o losach absolwentów (monitoring karier z rejestrów dla roczników 2019, 2020 i 2022 oraz panel LAMPA) – podrozdziały 5.7–5.10 – z jednakowym porównaniem branżówki, technikum i liceum; poprawiłem też 5.1, 5.2, 5.4 i streszczenie.
+Stan: 17.12.2026, wersja 5. Co nowego w wersji 5: rocznik 2023 (w branżówkach już tylko absolwenci ośmioletniej podstawówki), przepis, który robi z egzaminu zawodowego warunek ukończenia szkoły, przykład danych dla powiatu (Siedlce) i pełna lista braków z dostępami – podrozdziały 5.11–5.12.
+
+Wersja 4: do sekcji 5 doszły dane z raportów IBE o losach absolwentów (monitoring karier z rejestrów dla roczników 2019, 2020 i 2022 oraz panel LAMPA) – podrozdziały 5.7–5.10 – z jednakowym porównaniem branżówki, technikum i liceum; poprawiłem też 5.1, 5.2, 5.4 i streszczenie.
 
 Wersja 3: sekcja 5 „Twarde liczby o szkołach”. Napisałem ją na prośbę autorki przekazaną z czatu audytu, po zmianie zasady na „nie straszymy, ale nie ukrywamy faktów”. Sprawdzam w niej, co dokładnie znaczą liczby o branżówkach z raportu NIK, i szukam porównywalnych danych dla liceum, technikum i branżówki. Sekcje 1–4 są bez zmian.
 
@@ -318,6 +320,68 @@ Ocena do gry: z tej części najlepsze są dwa zdania. „Większość uczniów 
 
 W trzech przeczytanych dokumentach IBE (monitoring 2022, monitoring 2024 z aneksem, LAMPA 2023) nie ma danych o tym, ilu uczniów nie kończy branżówki, technikum albo liceum. To wynika z konstrukcji badań. Monitoring liczy osoby ze świadectwem ukończenia szkoły (✔ IBE 2024, s. 14), a LAMPA pytała uczniów ostatnich klas (✔ LAMPA 2023, s. 11). ✖ Nie liczyłem odsetka porzuceń z porównania liczby uczniów pierwszych klas i absolwentów. Rocznik 2022 w branżówkach był podwójny, część uczniów zmienia typ szkoły, a część powtarza klasę. Taka liczba byłaby zmyślona. Pytanie 4 zostaje otwarte (patrz 5.2 i „Co dalej”).
 
+### 5.11. Rocznik 2023 i przepisy: czy „brak dokumentu” to już „nie zdał” (wersja 5)
+
+W pliku „ibe-monitoring-III-runda.txt” jest jeszcze czwarty dokument: „Raport cząstkowy z monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych z roku 2023” (IBE, listopad 2024; dalej IBE 2024c). Obserwacja jest krótka – 9 miesięcy, do marca 2024 r. (✔ s. 255). Pełny raport o roczniku 2023 (21 miesięcy) to dopiero następne wydanie, którego nie mamy.
+
+Przepis (✔ ustawa o systemie oświaty, tekst jednolity Dz.U. 2025 poz. 881, art. 44q ust. 1 i art. 44zzzb ust. 3; czytane na eli.gov.pl):
+1. „Uczeń kończy […] szkołę ponadpodstawową, jeżeli […] w przypadku technikum – przystąpił ponadto do egzaminu zawodowego ze wszystkich kwalifikacji wyodrębnionych w zawodzie”, a w branżówce – do egzaminu zawodowego albo, jeśli jest młodocianym pracownikiem u rzemieślnika, do egzaminu czeladniczego (art. 44q ust. 1 pkt 3–4).
+2. Wyjątki: zwolnienie z obowiązku przystąpienia na wniosek dyrektora szkoły (art. 44zzzb i dalsze, m.in. art. 44zzzga i 44zzzgb). Ilu uczniów jest zwalnianych, nie wiem.
+3. ✖ Wniosek: dla dzisiejszych ósmoklasistów (i dla absolwentów kształconych według podstawy z 2019 r., ✔ IBE 2022, s. 15–16) absolwent technikum albo branżówki z zasady podszedł do egzaminu. „Brak dokumentu” to u nich więc głównie „nie zdał”, a nie „nie podszedł”. Nie sprawdziłem przepisów przejściowych, czyli od którego dokładnie rocznika ten warunek obowiązuje – to do zrobienia przed wpisaniem do gry.
+
+Rocznik 2023 (✔ IBE 2024c, podsumowanie s. 255–262):
+
+| Absolwenci 2023 | Dyplom zawodowy | Świadectwo czeladnicze | Tylko część kwalifikacji | Żaden dokument | Matura |
+|---|---|---|---|---|---|
+| Liceum ogólnokształcące (159 850 osób) | – | – | – | – | 92% |
+| Technikum (117 309) | 78% | – | 16% | 6% | 70% |
+| Branżówka I st., ogółem (46 766) | 44% | 23% | 5% | 28% (zawyżone) | – |
+| – niebędący pracownikami młodocianymi (39%) | 66% | 0,4% | 8% | 25% | – |
+| – młodociani pracownicy (61%) | 29% | 37% | 3% | 31% (zawyżone) | – |
+
+Cytat o niemłodocianych: „znacznie większy był udział tych, którzy uzyskali dyplom zawodowy (66%), a także certyfikat, ale bez dyplomu zawodowego (8% absolwentów). […] Co czwarty nie uzyskał żadnego dokumentu potwierdzającego kwalifikacje (25%)” (✔ s. 260). IBE znowu zastrzega, że dane o świadectwach czeladniczych są zaniżone, a „brak dokumentów” – zawyżony (✔ s. 258–260).
+
+Co z tego wynika:
+1. ✖ W branżówkach rocznik 2023 składa się już wyłącznie z absolwentów ośmioletniej podstawówki (w 2022 r. były oba roczniki naraz, ✔ IBE 2024, s. 15), a więc z uczniów uczących się według podstawy z 2019 r., z obowiązkiem egzaminu. Mimo to wśród niemłodocianych bez dokumentu jest 25%, prawie tyle samo co w 2022 r. (26%). Obowiązek nie zmniejszył tej liczby. To mocny argument, że chodzi o niezdany egzamin, a nie o niepodejście. Dokładnego podziału „oblał / nie podszedł / zwolniony” nadal nie ma.
+2. W technikach rocznik 2023 wypada lepiej: 78% dyplomów, 6% bez dokumentu (w 2022 r.: 72% i 10%). Przyczyny nie znam (✖ może inna podstawa programowa albo zmiana egzaminu; niesprawdzone).
+3. Matura: 92% w liceach (✖ rocznik 2023 to według mojej wiedzy pierwsi absolwenci czteroletniego liceum po ośmioletniej podstawówce; raport tego nie mówi), 70% w technikach. Skok w liceach do ok. 91–92% utrzymał się drugi rok z rzędu.
+4. Te same pytania dla wszystkich dróg: dyplom zawodu w technikum 78%, w branżówce (niemłodociani) 66%. Matura po liceum 92%, po technikum 70%. Różnice w obrębie technikum między zawodami (np. w 2022 r. technik informatyk 53% dyplomów) są większe niż przeciętna różnica między typami szkół.
+
+Ocena do gry: zdanie „Mniej więcej co czwarty absolwent branżówki, który uczył się zawodu w szkole, kończy bez dyplomu – egzamin jest obowiązkowy, więc to znaczy, że go nie zdał” – ✖ jeszcze nie. Brakuje liczby zwolnionych i sprawdzenia przepisów przejściowych. Bezpieczne zdanie: „Do egzaminu zawodowego trzeba podejść, żeby skończyć technikum albo branżówkę” – ✔ do gry (przepis).
+
+Dane dla powiatu – przykład Siedlec (✔ IBE 2024c, aneks tabelaryczny w raporcie, tabele 9, 32, 66 i 83; status w grudniu 2023 r., po pół roku od szkoły; ◐ raport nie mówi, czy powiat to miejsce szkoły czy zamieszkania – zakładam szkołę):
+
+| Siedlce, absolwenci 2023 | N | Tylko nauka | Nauka i praca | Tylko praca | Bezrobocie | Brak danych |
+|---|---|---|---|---|---|---|
+| Liceum | 779 | 80,7% | 6,3% | 5,9% | 1,7% | 5,4% |
+| Technikum | 598 | 49,3% | 9,5% | 24,6% | 4,9% | 11,7% |
+| Branżówka I st. | 214 | 38,8% | 9,8% | 21,5% | 7,5% | 22,4% |
+| – niemłodociani | 175 | 42,3% | 10,3% | 20,6% | 6,3% | 20,6% |
+| – młodociani | 39 | 23,1% | 7,7% | 25,6% | 12,8% | 30,8% |
+
+Tabele są dla ok. 360 powiatów, ale tylko dla statusu (nauka, praca, bezrobocie). Dyplomów i matury w podziale na powiaty w raporcie nie ma. ✖ Dla gry to klucz do „realnych danych z miasta gracza” (punkt z CLAUDE.md): można by pokazać jedno zdanie o powiecie, ale przy małych liczbach (39 osób) procenty skaczą, więc tylko dla powiatów z dużą liczbą absolwentów.
+
+### 5.12. Czego nam brakuje i do czego nie mam dostępu (wersja 5)
+
+Sprawdzone 17.12.2026 z tego środowiska. Otwierają się: ibe.edu.pl, cke.gov.pl, eli.gov.pl (przepisy). Nie otwierają się (blokada sieci środowiska, nie stron): losyabsolwentow.ibe.edu.pl, stat.gov.pl, bdl.stat.gov.pl, dane.gov.pl, gov.pl, nik.gov.pl, strony OKE (np. oke.krakow.pl, oke.waw.pl, oke.jaworzno.pl), ewd.edu.pl, rspo.gov.pl, cie.gov.pl, zrp.pl, radon.nauka.gov.pl. Wyszukiwarki internetowej z tego środowiska też nie mam.
+
+Braki według wagi dla gry:
+
+| Brak | Dlaczego ważny | Gdzie prawdopodobnie jest | Dostęp |
+|---|---|---|---|
+| 1. Ilu uczniów nie kończy szkoły (osobno liceum, technikum, branżówka) | Wszystkie liczby wyżej liczą tylko absolwentów. Jeśli z branżówki odpada np. co piąty, to „75% ma dokument” jest liczone od już przesianej grupy | Dane SIO: liczba uczniów w klasach 1 i w ostatnich klasach dla kolejnych roczników (dane.gov.pl, BDL GUS); GUS „Osoby młode na rynku pracy” (tablica o przerwaniu nauki); ewentualne opracowania IBE/MEN o przedwczesnym kończeniu nauki | brak (dane.gov.pl, stat.gov.pl, bdl.stat.gov.pl) |
+| 2. „Nie zdał” a „nie podszedł” a „zwolniony” | Rozstrzyga, czy wolno w grze powiedzieć „co czwarty nie zdaje” | Sprawozdania CKE/OKE z egzaminu zawodowego (zdający wg typu szkoły – w sprawozdaniu ogólnym go nie ma, 5.3); dane SIOEZ; przepisy przejściowe | częściowo (cke.gov.pl tak, OKE nie) |
+| 3. Świadectwa czeladnicze | Bez nich młodociani wyglądają gorzej, niż jest | Związek Rzemiosła Polskiego, izby rzemieślnicze – statystyki egzaminów czeladniczych | brak (zrp.pl) |
+| 4. Praca w wyuczonym zawodzie i zostanie w nim | Rejestry tego nie mają (5.8) | IBE, raport tematyczny „Znaczenie dyplomu zawodowego dla rozwoju wczesnych karier” (2025); dalsze tomy LAMPA; GUS BAEL | ibe.edu.pl działa – mogę spróbować znaleźć, jeśli leży tam, a nie na losyabsolwentow |
+| 5. Dane o konkretnej szkole | Najlepszy przekaz to „sprawdź szkołę”, ale dziecko musi wiedzieć gdzie | losyabsolwentow.ibe.edu.pl (wyniki dla szkół/powiatów?), OKE – zdawalność w szkołach, EWD | brak |
+| 6. Liceum w tym samym standardzie co szkoły zawodowe | LAMPA bada tylko branżówki i technika – nie mamy dla liceów powodów wyboru, zadowolenia, motywacji ani „wyboru z przypadku”. To łamie zasadę jednego standardu | Badania IBE o liceach (np. panel uczniów szkół ponadpodstawowych), „Młode Głowy” | częściowo (ibe.edu.pl) |
+| 7. Losy po dłuższym czasie (5–10 lat) | Monitoring patrzy 9–21 miesięcy; po liceum większość jeszcze studiuje, więc porównanie zarobków jest bez sensu | ELA (absolwenci uczelni), GUS BAEL, IBE – starsze rundy LAMPA | brak (radon, stat.gov.pl) |
+| 8. Ilu kandydatów dostaje się do szkoły pierwszego wyboru | Pokazuje realne ryzyko rekrutacji | kuratoria, urzędy miast | brak (gov.pl) |
+| 9. Pełny raport o roczniku 2023 (21 miesięcy) i wydanie z kwietnia 2023 r. | Aktualność i weryfikacja liczb NIK | losyabsolwentow.ibe.edu.pl | brak |
+| 10. Dyplomy i matura w podziale na powiaty | Do „danych z miasta gracza” | możliwe w danych na losyabsolwentow | brak |
+
+✖ Najszybsza droga: odblokować w ustawieniach środowiska losyabsolwentow.ibe.edu.pl, stat.gov.pl, bdl.stat.gov.pl, dane.gov.pl i gov.pl (punkty 1, 5, 7, 8, 9, 10). Druga droga: autorka pobiera pliki na telefonie i wrzuca do folderu `zrodla/`, tak jak raporty IBE.
+
 ## Co dalej
 
 1. Pietruk W. (2021), „Źródła informacji zawodowej pośród uczniów szkół podstawowych”, „Edukacja Ustawiczna Dorosłych” 4 – autorce nie udało się go zdobyć; znamy go tylko z LAMPA 2023.
@@ -334,6 +398,8 @@ W trzech przeczytanych dokumentach IBE (monitoring 2022, monitoring 2024 z aneks
 Przeczytane (✔):
 
 - Humenny G., Kłobuszewska M., Płatkowski B., Płachecki T., Sitek M., Stasiowski J., Żółtak T. (2022). „Raport analityczny. Wyniki monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych. Absolwenci z lat 2019 i 2020”. IBE, kwiecień 2022. Dane rejestrowe (SIO, ZUS, CKE/OKE, POL-on), wszyscy absolwenci, obserwacja do maja 2021 r. (IBE 2022; tekst przepisany z PDF przez autorkę projektu, numery stron według druku)
+- IBE (2024c). „Raport cząstkowy z monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych z roku 2023” z aneksem tabelarycznym (tabele dla powiatów). IBE, listopad 2024. 403 485 absolwentów z 2023 r., obserwacja 9 miesięcy. (IBE 2024c; w tym samym pliku od autorki co LAMPA 2023; numery stron według druku, przy tabelach powiatowych podaję numer tabeli)
+- Ustawa z 7.09.1991 r. o systemie oświaty, tekst jednolity Dz.U. 2025 poz. 881, art. 44q i 44zzzb. https://eli.gov.pl/api/acts/DU/2025/881/text.pdf
 - IBE (2024). „Raport ogólnopolski z monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych z roku 2022” wraz z „Aneksem tabelarycznym”. IBE, listopad 2024. Dane rejestrowe, 443 769 absolwentów z 2022 r., obserwacja do marca 2024 r. (IBE 2024; tekst od autorki projektu, był w jednym pliku z LAMPA 2023; numery stron według druku raportu, aneksu nie cytuję)
 
 - Danielewicz M., Tulisow M. (2026). „Doradztwo zawodowe w szkołach podstawowych. Diagnoza”. IBE – PIB. Ankieta: 300 doradców i 300 dyrektorów, losowa próba szkół, wiosna 2025; 32 wywiady. https://ibe.edu.pl/files/BIBLIOTEKA/ZSK/doradztwo-zawodowe-w-szko-ach-podstawowych.pdf (IBE 2026)
