@@ -1,6 +1,8 @@
 # Research: czego potrzebują kandydaci do szkół ponadpodstawowych
 
-Stan: 16.12.2026, wersja 2. Uzupełnia `docs/research-motywacja.md` (tam: mózg nastolatka i motywacja; tu: wybór szkoły, rekrutacja, różnice wieś–miasto).
+Stan: 17.12.2026, wersja 3. Co nowego w wersji 3: sekcja 5 „Twarde liczby o szkołach”. Napisałem ją na prośbę autorki przekazaną z czatu audytu, po zmianie zasady na „nie straszymy, ale nie ukrywamy faktów”. Sprawdzam w niej, co dokładnie znaczą liczby o branżówkach z raportu NIK, i szukam porównywalnych danych dla liceum, technikum i branżówki. Sekcje 1–4 są bez zmian.
+
+Uzupełnia `docs/research-motywacja.md` (tam: mózg nastolatka i motywacja; tu: wybór szkoły, rekrutacja, różnice wieś–miasto).
 
 Oznaczenia:
 - ✔ – przeczytałem źródło sam (podaję stronę albo rozdział). Tekst w „…” to dosłowny cytat.
@@ -151,13 +153,75 @@ Czego gra ani posty nie rozwiążą i dlaczego:
 5. Lokalnej oferty i progów. Progi i lista zawodów zależą od powiatu. ✖ Bez danych lokalnych gra uczy metody („sprawdź progi z zeszłego roku i dojazd”), ale nie poda liczby za dziecko.
 6. Poważnych problemów psychicznych. Gra może nie dokładać presji, ale nie jest wsparciem w kryzysie. Zgodnie z CLAUDE.md nie odsyłamy w tekstach do poradni.
 
+## 5. Twarde liczby o szkołach (wersja 3)
+
+Zasada z prośby: liczby o szkołach mogą trafić do gry i postów, ale tylko twarde i według tego samego standardu dla liceum, technikum i branżówki. ✖ Wniosek z całej sekcji: każda z tych liczb ma inny mianownik (absolwenci, zdający, przystępujący do wszystkich przedmiotów). Żadnej nie da się wprost postawić obok drugiej jako „szkoła A gorsza od B”. Bezpiecznie porównywać można tylko liczby z tego samego źródła i z tą samą definicją.
+
+### 5.1. „Ok. 30% absolwentów branżówek bez kwalifikacji” – co to dokładnie znaczy
+
+Źródło liczb: NIK nie liczyła tego sama. Przytacza raport IBE z monitoringu karier absolwentów (dane rejestrowe, art. 26b Prawa oświatowego). W streszczeniu pisze: „z danych Instytutu Badań Edukacyjnych wynika, że: ok. 30% absolwentów szkół branżowych I stopnia nie uzyskiwało kwalifikacji” (✔ NIK P/23/025, rozdz. 2 „Ocena ogólna”, przypis 9: „Raport analityczny. Wyniki monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych”, IBE, kwiecień 2023, rozdz. 6, s. 87–133).
+
+Dokładne brzmienie w rozdziale „Ważniejsze wyniki kontroli” (✔ NIK P/23/025, s. 32–33 druku; cytat IBE w cudzysłowie NIK): „Spośród absolwentów BS I z 2020 r. dyplom potwierdzający kwalifikacje zawodowe zdobyła ponad jedna trzecia (36%), świadectwo czeladnicze ponad jedna czwarta (27%), a co dwudziesty jedynie świadectwo potwierdzające kwalifikację w zawodzie (5%). Blisko jedna trzecia zakończyła naukę w BS I nie uzyskując żadnego z tych dokumentów (32%).” O roczniku 2021 NIK pisze: „świadectwa czeladniczego, dyplomu potwierdzającego kwalifikacje zawodowe lub świadectwa potwierdzającego kwalifikację w zawodzie nie odnotowano w przypadku blisko połowy (48%) absolwentów. Należy zaznaczyć, że okres objęty badaniem był krótszy niż w przypadku absolwentów z 2020 r., jak również, że występująca różnica może wynikać częściowo z nieprzekazania danych za rok 2021 przez część izb czeladniczych”.
+
+Odpowiedzi na pytania:
+1. Niezdany czy niepodjęty egzamin? Tekst NIK tego nie rozróżnia (✔). „Bez kwalifikacji” znaczy: w rejestrach nie ma żadnego z trzech dokumentów. Mogło to wynikać z oblania egzaminu, z niepodejścia do niego albo z braku danych. ✖ To liczba „nie ma dokumentu w rejestrze”, a nie „oblało egzamin”.
+2. Mianownik: absolwenci, czyli osoby, które ukończyły BS I (✔ „spośród absolwentów BS I”). Osoby, które odpadły ze szkoły, nie są w tej liczbie w ogóle.
+3. Dlaczego 2021 jest „niepełne”: według NIK z dwóch powodów (✔ cytat wyżej). Rocznik 2021 obserwowano krócej, a część izb czeladniczych nie przekazała danych. Świadectwa czeladnicze (ścieżka uczniów-pracowników młodocianych w rzemiośle) wydaje izba rzemieślnicza, nie OKE. ✖ Dlatego 48% jest prawie na pewno zawyżone i nie powinno trafić do gry.
+4. Uwaga przy podziale na grupy (◐, za wynikami wyszukiwania; raportu IBE nie otworzyłem, bo losyabsolwentow.ibe.edu.pl jest tu zablokowany): IBE podaje osobne liczby dla absolwentów, którzy byli pracownikami młodocianymi, i dla pozostałych. Według opisu w wyszukiwarce wśród niemłodocianych z 2020 r. 55% zdobyło dyplom, a 36% nie miało dyplomu. Liczby różnią się też między wydaniami raportu. Przed użyciem trzeba przeczytać rozdział 6 raportu z kwietnia 2023 r.
+5. Inne źródło, inny wynik: w panelu LAMPA posiadanie co najmniej jednego zdanego egzaminu zawodowego zadeklarowało 93–94% absolwentów branżówek i techników. Według danych rejestrowych z OKE półtora roku po szkole dokument miało 89% (✔ LAMPA 2023, s. 12 i 57). Autorzy zastrzegają, że w ankiecie brakuje słabszych uczniów, a część mogła odpowiadać „społecznie pożądanie” (✔ s. 12). ✖ Różnica wynika głównie z tego, że LAMPA łączy branżówki z technikami i liczy dokumenty z OKE, bez izb czeladniczych.
+
+✖ Jak tego używać: jeśli w ogóle, to „mniej więcej co trzeci absolwent branżówki z 2020 r. nie miał w rejestrach dokumentu potwierdzającego zawód”, z podaniem źródła. Nie „co trzeci oblał” i nie 48%.
+
+### 5.2. Ile osób nie kończy szkoły
+
+Nie znalazłem polskiego źródła, które podawałoby odsetek uczniów porzucających branżówkę, technikum i liceum w porównywalny sposób, czyli z rocznika uczniów, a nie z badania osób dorosłych. Poszlaka: według GUS („Osoby młode na rynku pracy w 2024 r.”, badanie osób w wieku 15–34 lat) naukę w branżówce lub zasadniczej szkole zawodowej przerwało ok. 94 tys. osób (16,0% w tej grupie). Na poziomie technikum, liceum zawodowego i branżówki II stopnia było to 70 tys. osób, czyli 11,9% (◐, opis w wynikach wyszukiwania; stat.gov.pl jest tu zablokowany, liczby dla liceum nie widziałem). ✖ To wskaźnik dla całego pokolenia 15–34 lat, a nie dla dzisiejszych szkół. Nie nadaje się do gry, dopóki nie przeczytamy tablicy i definicji (czy „przerwało” liczy też zmianę szkoły).
+
+Ważne dla wszystkich liczb o absolwentach (LAMPA, monitoring IBE, matura): pomijają tych, którzy odpadli. LAMPA mówi to wprost o swojej próbie (✔ s. 12).
+
+### 5.3. Zdawalność egzaminu zawodowego: branżówka a technikum
+
+CKE w sprawozdaniach rocznych nie dzieli zdających na branżówkę i technikum. Dzieli tylko na uczniów, absolwentów, eksternów i kursantów, z wynikami dla każdej kwalifikacji (✔ CKE, sprawozdanie za 2025 r., tabele 2, 4 i 6; za 2026 r. tabela na s. 8). Przykład z prośby nie da się rozdzielić: kucharz (branżówka) i technik żywienia i usług gastronomicznych (technikum) zdają tę samą kwalifikację HGT.02 „Przygotowanie i wydawanie dań”, opisaną w jednym wierszu tabeli (✔ sprawozdanie 2025, tabele 1 i 5). Dla uczniów zdawalność HGT.02 w sesji LATO 2025 wyniosła 88,2% za cały egzamin (część praktyczna 99,0%) (✔ sprawozdanie 2025, tabela 6). Nie wiadomo, ile z tego to uczniowie branżówek, a ile techników.
+
+Ogólnie w sesji ZIMA 2026 zdało 76,4% uczniów, którzy przystąpili do obu części egzaminu, a 49,2% absolwentów, czyli zwykle osób poprawiających (✔ sprawozdanie 2026, s. 8).
+
+Jedyny podział na typ szkoły, jaki znalazłem, jest u NIK (dane SIO, przypis 109). Absolwenci techników zdawali w latach 2019–2022 w 69–72%, absolwenci branżówek I stopnia w 52–68% (55,4%; 51,8%; 60,6%; 67,8%) (✔ NIK P/23/025, przypis 109). ✖ Te liczby nie zgadzają się z liczbami bezwzględnymi z tego samego przypisu. Na przykład 8 tys. zdających z 14,9 tys. przystępujących to 53,7%, a nie 60,6%. Do gry się nie nadają, dopóki nie wyjaśni się tej rozbieżności.
+
+Dla tego samego standardu przy liceum: maturę w terminie głównym 2026 r. zdało 85,9% absolwentów liceów i 71,3% absolwentów techników spośród tych, którzy przystąpili do wszystkich przedmiotów obowiązkowych (✔ CKE, wstępne informacje o wynikach EM 2026, s. 4, tabela 1). Część osób ma jeszcze poprawkę w sierpniu: 9,5% w liceach i 18,5% w technikach. W branżówkach II stopnia maturę zdało 15,4% z 1671 osób (✔ tamże, przypis 3). ✖ Mianownik to przystępujący, nie wszyscy uczniowie, a matura i egzamin zawodowy to różne egzaminy.
+
+### 5.4. Czy da się sprawdzić konkretną szkołę
+
+Egzamin zawodowy: niektóre okręgowe komisje egzaminacyjne publikują zdawalność kwalifikacji w poszczególnych szkołach. Przykład: OKE w Jaworznie, „Zdawalność kwalifikacji w szkołach”, z podziałem na sesje (◐, wynik wyszukiwania; strony OKE są tu zablokowane). Nie wiem, czy robią to wszystkie OKE.
+
+Monitoring karier IBE: raporty z danymi o losach absolwentów konkretnej szkoły udostępniono szkołom w SIO (◐, wpis z 19.07.2022 na losyabsolwentow.ibe.edu.pl). Wynika z tego, że szkoła ma takie dane, ale nie wiem, czy są publiczne.
+
+Matura: wskaźniki edukacyjnej wartości dodanej (EWD) porównują wynik szkoły z wcześniejszymi wynikami jej uczniów. To lepsza miara szkoły niż sama średnia (◐, ORE, „Wykorzystanie EWD”). Nie sprawdziłem, gdzie dziś są publicznie dostępne dla konkretnych szkół.
+
+✖ Rada „sprawdź tę szkołę, nie średnią” ma sens, ale dziecko powinno dostać konkretne miejsce, gdzie ma sprawdzić. Na dziś najpewniejsze jest zapytać na dniu otwartym: „ile osób z waszej szkoły zdaje egzamin zawodowy albo maturę?”. Dobra szkoła zwykle to wie. Przed wpisaniem do gry warto sprawdzić strony OKE w województwach graczy.
+
+### 5.5. Skład klasy, wybór „z przypadku” a motywacja i odpadanie
+
+Polskiego badania, które mierzyłoby, jak skład klasy (uczniowie z wyboru i z przypadku) wpływa na motywację albo pozostanie w zawodzie, nie znalazłem. Najbliższe polskie dane mówią o uczniach, nie o klasach. W branżówkach wybór szkoły „bo znajomi tak wybrali” częściej deklarowali słabsi wcześniej uczniowie (✔ LAMPA 2023, s. 44). Słabe świadectwo było zasadniczym powodem wyboru dla 8% uczniów branżówek i 4% techników (✔ s. 42). Jak słusznie zaznaczono w prośbie, LAMPA bada absolwentów. Tych, którzy odpadli, w próbie nie ma (✔ s. 12).
+
+Zagranica (inny system, ✖ ostrożnie z przenoszeniem): w Norwegii uczniowie, którzy nie dostali się do wybranego programu w szkole średniej, częściej odpadają. Słabsi uczniowie rzadziej dostają się do pierwszego wyboru tam, gdzie chętnych jest więcej niż miejsc. W roku 2017/2018 82% pierwszoklasistów dostało się do programu pierwszego wyboru (◐: artykuł o odpadaniu w Norwegii w „London Review of Education”, przegląd OECD „Learning for Jobs: Norway” z 2008 r., baza Cedefop; nie czytałem). W holenderskim kształceniu zawodowym prawie 80% rezygnacji przypada na pierwszy rok (◐, Springer 2018). ✖ Te badania mówią o tym, czy uczeń dostał się do wybranego programu, a nie o składzie klasy.
+
+### 5.6. Chętni na miejsce i progi w branżówkach
+
+Nie znalazłem zestawienia liczby chętnych na miejsce w branżówkach. Pośrednio:
+1. Dyrektorzy zamykają kierunki przede wszystkim z braku kandydatów (40–41 pkt ze 100 w ankiecie), a otwierają je z powodu zainteresowania kandydatów (31–32 pkt) (✔ LAMPA 2023, s. 38–39). ✖ Wynika z tego, że w wielu branżówkach miejsc jest raczej więcej niż chętnych, ale to wniosek pośredni.
+2. Progi w rekrutacji uzupełniającej w Gdańsku dla niektórych klas branżowych wynosiły ok. 25 pkt na 200. W Krakowie do klasy kucharza w jednej z branżówek przyjęto osoby z wynikiem od 28,6 do 105,4 pkt (◐, strony miasta i prasa lokalna; lata różne).
+3. W roku 2025/2026 do branżówek I stopnia chodziło ok. 191 tys. uczniów (1700 szkół), do techników ok. 685 tys. (1849 szkół) (◐, artykuł z danymi GUS).
+
+✖ Uczciwe zdanie do gry: „do wielu branżówek dostaje się prawie każdy, ale to nie znaczy, że każda klasa jest dobra. Sprawdź, czy szkoła ma praktyki u pracodawcy i ile osób zdaje egzamin”. To brzmi tak samo, jak powiedzielibyśmy o liceum z niskim progiem.
+
 ## Co dalej
 
 1. Pietruk W. (2021), „Źródła informacji zawodowej pośród uczniów szkół podstawowych”, „Edukacja Ustawiczna Dorosłych” 4 – autorce nie udało się go zdobyć; znamy go tylko z LAMPA 2023.
 2. Ogólnopolskie dane o tym, ilu kandydatów dostaje się do szkoły pierwszego wyboru – nie znalazłem. Może je mieć MEN albo kuratoria; lokalnie podają je niektóre miasta po rekrutacji.
 3. Kowalczyk i in. (IBE, 2026) – perspektywa uczniów, po publikacji.
 4. Zasady zmiany szkoły i klasy po rozpoczęciu nauki – sprawdzić w przepisach przed wpisaniem do gry (patrz sekcja 4, punkt 4).
-5. ✖ Najtańsze źródło: grupa testowa. Kilka pytań do dzieci (bez danych osobowych): skąd wiesz, jak liczą się punkty? Ile szkół masz w zasięgu dojazdu? Z kim rozmawiasz o wyborze szkoły? Czego szukasz na TikToku o szkołach?
+5. Do sekcji 5 (autorka może wkleić, bo tu się nie otwierają): raport IBE „Wyniki monitoringu karier absolwentów… Absolwenci z lat 2020 i 2021” (kwiecień 2023, rozdz. 6, s. 87–133), zwłaszcza definicja „bez dokumentu” i podział na młodocianych; raport tematyczny IBE „Znaczenie dyplomu zawodowego dla rozwoju wczesnych karier” (2025); GUS „Osoby młode na rynku pracy w 2024 r.” (tablica o przerwaniu nauki); strony OKE z zdawalnością w szkołach.
+6. Wyjaśnić rozbieżność w przypisie 109 raportu NIK (odsetki a liczby bezwzględne).
+7. ✖ Najtańsze źródło: grupa testowa. Kilka pytań do dzieci (bez danych osobowych): skąd wiesz, jak liczą się punkty? Ile szkół masz w zasięgu dojazdu? Z kim rozmawiasz o wyborze szkoły? Czego szukasz na TikToku o szkołach?
 
 ## Źródła
 
@@ -186,6 +250,10 @@ Przeczytane (✔):
 - Elgar F. J. i in. (2023). „Navigating uncharted territory: school closures and adolescent experiences during the COVID-19 pandemic in the WHO European Region” – streszczenie, HBSC 2021/2022. WHO Europe. https://apps.who.int/iris/handle/10665/369723 (HBSC 2023; czytałem tylko dwustronicowe streszczenie)
 - Ostręga W. (red.) (2019). „Nastolatki – komunikacja – media elektroniczne. Badania HBSC 2018”. Instytut Matki i Dziecka. (HBSC 2018)
 
+- CKE (2025). „Sprawozdanie z osiągnięć zdających egzamin zawodowy oraz egzamin potwierdzający kwalifikacje w zawodzie w 2025 roku”. http://cke.gov.pl/images/_EGZAMIN_ZAWODOWY/informacje_o_wynikach/2025/Sprawozdanie_EZ_EK_w_2025_roku.pdf
+- CKE (2026). To samo sprawozdanie za 2026 r. (sesje ZIMA i maj 2026). https://cke.gov.pl/images/_EGZAMIN_ZAWODOWY/informacje_o_wynikach/2026/Sprawozdanie_EZ_EK_w_2026_roku.pdf
+- CKE (2026). „Wstępne informacje o wynikach egzaminu maturalnego przeprowadzonego w terminie głównym w maju 2026 r.”, 8.07.2026. https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informacje_o_wynikach/2026/20260708%20Wst%C4%99pne%20informacje%20o%20wynikach%20EM26.pdf
+
 Przeczytane, ale bez znaczenia dla pytań tego dokumentu: Wierzejska J., Lada T. (2025), „Perspektywy i trudności w budowaniu ścieżki zawodowej przez młodych Polaków i Ukraińców”, „Edukacja Ustawiczna Dorosłych” 4 (badanie studentów); Piekarski M. (2025), „Doradztwo zawodowe i bilans kompetencji w Branżowym Centrum Umiejętności”, tamże (opis modelu z jednej szkoły w Krakowie); FRSE (2020), „Kształcenie zawodowe z eTwinningiem” (przykłady projektów).
 
 Tylko z drugiej ręki (◐, nie otworzyłem):
@@ -199,3 +267,19 @@ Tylko z drugiej ręki (◐, nie otworzyłem):
 - Eska (2026). „Przecieki arkuszy CKE na egzamin ósmoklasisty 2026”. https://www.eska.pl/news/przecieki-arkuszy-cke-na-egzamin-osmoklasisty-2026-co-mozna-znalezc-w-sieci-aa-ZWKE-dLor-m7h6.html
 - Radio Kraków. „Małopolska kurator oświaty: uczniowie nie dopasowali swoich wyników do progów” (rok nieznany). https://radiokrakow.pl/aktualnosci/krakow/malopolska-kurator-oswiaty-uczniowie-nie-dopasowali-swoich-wynikow-do-progow
 - Powiat legionowski – ankieta o wyborze szkół (data nieznana). https://powiat-legionowski.pl/d/51f20300c8ca45314a25ced2fa9d41b1
+
+Tylko z drugiej ręki – do sekcji 5 (◐, nie otworzyłem):
+
+- IBE (2023). „Raport analityczny. Wyniki monitoringu karier absolwentów szkół ponadpodstawowych i ponadgimnazjalnych. Absolwenci z lat 2020 i 2021” – za NIK P/23/025 i wynikami wyszukiwania. https://www.gov.pl/attachment/f7d85cec-eb34-4715-b943-6ea936aa71c9
+- IBE (2025). „Znaczenie dyplomu zawodowego dla rozwoju wczesnych karier”, raport tematyczny. https://losyabsolwentow.ibe.edu.pl/wp-content/uploads/2025/01/Raport-tematyczny-znaczenie-dyplomu-zawodowego.pdf
+- IBE (2022). „Raporty z danych rejestrowych, przedstawiające sytuację absolwentów, zostały udostępnione szkołom w SIO”. https://losyabsolwentow.ibe.edu.pl/2022/07/19/raporty-z-danych-rejestrowych-przedstawiajace-sytuacje-absolwentow-zostaly-udostepnione-szkolom-w-sio/
+- GUS (2025). „Osoby młode na rynku pracy w 2024 r.”. https://stat.gov.pl/files/gfx/portalinformacyjny/pl/defaultaktualnosci/5475/38/1/1/osoby_mlode_na_rynku_pracy_w_2024_r.pdf
+- OKE Jaworzno (2025). „Wyniki – egzamin zawodowy” (zdawalność kwalifikacji w szkołach). https://oke.jaworzno.pl/www3/2025/03/28/wyniki-egzamin-zawodowy/
+- ORE. „Wykorzystanie EWD” (E. Stożek). https://ore.edu.pl/wp-content/uploads/phocadownload/EFS/wykorzystanie_ewd_ewa-stozek.pdf
+- „Student dropout in upper secondary education in Norway”, „London Review of Education”. https://journals.uclpress.co.uk/lre/article/2956/galley/17708/view/
+- OECD (2008). „Learning for Jobs. OECD Reviews of Vocational Education and Training: Norway”. https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/10/oecd-reviews-of-vocational-education-and-training-a-learning-for-jobs-review-of-norway-2008_g1g13a68/9789264113947-en.pdf
+- Cedefop. „VET in Europe: Norway 2019”. https://www.cedefop.europa.eu/en/tools/vet-in-europe/systems/norway-2019
+- „Cognitive skills, personality traits and dropout in Dutch vocational education” (2018). https://link.springer.com/article/10.1186/s40461-018-0072-9
+- Gdańsk, rekrutacja uzupełniająca (progi). https://www.gdansk.pl/urzad-miejski/wiadomosci/rekrutacja-uzupelniajaca-do-gdanskich-szkol-ponadpodstawowych,a,247527
+- Miasto Pociech, „Progi punktowe do techników i szkół branżowych w Krakowie”. https://www.miastopociech.pl/aktualnosci/progi-punktowe-do-technikow-i-szkol-branzowych-w-krakowie-gdzie-jest-sie-najtrudniej-dostac
+- Edubaza, „Licea, technika, branżówki: ilu mają uczniów? Dane GUS 2025/26”. https://news.edubaza.pl/serwis.php?s=1777&pok=42203&id=6950190&rss=1
