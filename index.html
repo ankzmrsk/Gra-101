@@ -403,7 +403,9 @@ const MSGS = [
   text:"Z orbity widać, że świat jest dużo większy niż twoja szkoła, twoje miasto i ten egzamin. Egzamin to drzwi, nie cel. Ale warto samemu wybrać, które drzwi."},
  {id:'sto',    from:'Lisek', c:() => ownedCount() === CARDS.length,
   text:"Licznik stanął na 100%. Dalej się nie da – tak mówi system. Ale 101. procent nie stoi w żadnym arkuszu. Jest w zakładce Przyszłość. Chodź."},
- {id:'final101', from:'Lisek', c:() => finalDone(),
+ {id:'finalOpen', from:'Lisek', c:() => finalOpen() && !finalFull(),
+  text:"W zakładce Przyszłość czeka misja 101%. Trzy kroki: droga, próg, dzień otwarty. Dni otwarte są od marca, więc lepiej zacząć teraz."},
+ {id:'final101', from:'Lisek', c:() => finalDone() && finalFull(),
   text:"101%. Tego nie mierzy żaden arkusz: masz swój plan. Egzamin to drzwi, nie cel."},
  {id:'d67', from:'Lisek', c:() => Math.ceil((EXAM_DATE - Date.now()) / 864e5) === 67,
   text:"Do egzaminu zostało sześćdziesiąt siedem dni. Nic nie mówię."},
@@ -499,7 +501,9 @@ function masteryAll(){ return Math.round((mastery('mat') + mastery('pol') + mast
    Ostatnia misja w zakładce Przyszłość: trzy kroki, każdy jedno stuknięcie. 101. procent to świadomy wybór,
    co dalej – tego arkusz nie mierzy. Odblokowuje się przy 100% opanowania albo po pierwszej Rakiecie z zeszytami.
    Wybrana droga, próg i data dnia otwartego zostają w telefonie (na serwer idzie tylko „zrobione” – patrz payload()). */
-const finalOpen = () => ownedCount() === CARDS.length || S.gens.kosmos > 0;
+const finalFull = () => ownedCount() === CARDS.length || S.gens.kosmos > 0;   // koniec gry: dopiero wtedy licznik pokazuje 101%
+/* misja otwiera się wcześniej (audyt 16.12.2026): dni otwarte są od marca, a do Rakiety dzieci mogą nie dojść przed marcem. Od 80 min gry (Pani Kompas) albo od 1 lutego. */
+const finalOpen = () => finalFull() || S.playSec >= 80 * 60 || isoDay(new Date()) >= '2027-02-01';
 const finalDone = () => !!(S.final && S.final.droga && S.final.prog && S.final.dzien);
 function earn(n){ S.wiedza += n; S.total += n; S.allTime += n; }
 
@@ -810,13 +814,13 @@ function refreshPoj(){
 const GRADE_PTS = {'18':'celujący (18 pkt)','17':'bardzo dobry (17 pkt)','14':'dobry (14 pkt)','8':'dostateczny (8 pkt)','2':'dopuszczający (2 pkt)'};
 let sliders = null;
 function renderPrz(){
-  if (!sliders) sliders = {pol:mastery('pol'), mat:mastery('mat'), ang:mastery('ang')};
+  if (!sliders) sliders = Object.assign({pol:50, mat:50, ang:50}, S.grades.ex);   // audyt 16.12.2026: nie od opanowania – nowy gracz widział „egzamin 0 / 100”
   const sel = k => `<select data-grade="${k}">${Object.entries(GRADE_PTS).map(([v,l]) => `<option value="${v}" ${S.grades[k]===v?'selected':''}>${l}</option>`).join('')}</select>`;
   let h = (finalOpen() ? `<div id="finalWrap">${finalBox()}</div>` : '') + `<h2>Po co te procenty?</h2>
   <div class="hint">Po ósmej klasie wybierasz szkołę. Do szkoły dostajesz się za punkty – maksymalnie 200. Połowa to egzamin, połowa to świadectwo. Każda szkoła i każda klasa ma swój próg: ile punktów miała osoba, która dostała się jako ostatnia.</div>
   <div class="hint">Łatwiej się uczyć, gdy wiesz, po co. Tu widać, po co.</div>
   <div class="box"><h3 style="margin-top:0">Kalkulator punktów</h3>
-   <div class="hint">Suwaki startują od twojego opanowania w grze. Przesuń je i zobacz, co się zmienia.</div>
+   <div class="hint">Ustaw swój wynik z próbnego egzaminu albo taki, jaki chcesz mieć. Na start jest 50%.</div>
    ${['pol','mat','ang'].map(k => `<label>${SUBJ[k] === 'Matma' ? 'Matematyka' : SUBJ[k]} na egzaminie: <span data-sv="${k}">${sliders[k]}</span>%<input type="range" min="0" max="100" value="${sliders[k]}" data-sl="${k}"></label>`).join('')}
    <h3>Świadectwo</h3>
    <div class="grid2"><label>Polski ${sel('pol')}</label><label>Matematyka ${sel('mat')}</label><label>Przedmiot 1 ${sel('p1')}</label><label>Przedmiot 2 ${sel('p2')}</label></div>
@@ -841,11 +845,11 @@ function finalBox(){
   const f = S.final || {};
   const step = (n, done, title, body) => `<div style="margin:10px 0;${done ? 'opacity:.6' : ''}"><b style="font-weight:normal;font-size:20px">${done ? '✓' : n + '.'} ${title}</b><div style="font-size:16px;margin:2px 0 8px;color:#555">${body}</div></div>`;
   const drogi = [['lo','Liceum'],['tech','Technikum'],['bran','Branżówka'],['nie','Jeszcze nie wiem']];
-  let h = `<div class="box" style="background:#fff7d1"><h2 style="margin-top:0">Ostatnia misja: 101%</h2>`;
+  let h = `<div class="box" style="background:#fff7d1"><h2 style="margin-top:0">Misja: 101%</h2>`;
   if (finalDone()){
     const dr = (drogi.find(d => d[0] === f.droga) || [])[1];
     const plan = [dr, typeof f.prog === 'number' ? `cel: ${f.prog} pkt` : '', typeof f.dzien === 'string' ? 'dzień otwarty: ' + new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'}) : ''].filter(Boolean).join(' · ');
-    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. Licznik pokazuje 101%. Tego nie mierzy żaden arkusz: masz swój plan. Egzamin to drzwi, nie cel. Mózg dojrzewa mniej więcej do 21.–25. roku życia – masz czas na zmiany.</div>
+    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. ${finalFull() ? 'Licznik pokazuje 101%.' : 'Licznik pokaże 101%, gdy dojdziesz do końca fabryki.'} Tego nie mierzy żaden arkusz: masz swój plan. Egzamin to drzwi, nie cel. Mózg dojrzewa mniej więcej do 21.–25. roku życia – masz czas na zmiany.</div>
       <button class="report" data-final="reset">zmień plan</button></div>`;
   }
   h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki.</div>`;
@@ -909,7 +913,7 @@ function checkDzien(){
 }
 $('panel').addEventListener('input', e => {
   const t = e.target;
-  if (t.dataset.sl){ sliders[t.dataset.sl] = +t.value; document.querySelector(`[data-sv="${t.dataset.sl}"]`).textContent = t.value; calcPts(); }
+  if (t.dataset.sl){ sliders[t.dataset.sl] = +t.value; S.grades.ex = Object.assign({}, sliders); save(); document.querySelector(`[data-sv="${t.dataset.sl}"]`).textContent = t.value; calcPts(); }
   if (t.dataset.grade){ S.grades[t.dataset.grade] = t.value; calcPts(); }
   if (t.dataset.chk){ S.grades[t.dataset.chk] = t.checked; calcPts(); }
   if (t.id === 'calcCel'){   // cel z kalkulatora = krok 2 finału (ten sam S.final.prog)
@@ -1298,7 +1302,7 @@ function updateHeader(){
   const d = Math.max(0, Math.ceil((EXAM_DATE - Date.now()) / 864e5));
   $('days').textContent = d; $('days').classList.toggle('six7', d === 67);   // smaczek „six seven”
   const m = masteryAll();
-  const m101 = finalDone() ? 101 : m;
+  const m101 = finalDone() && finalFull() ? 101 : m;
   $('mP').textContent = m101 + '%'; $('mF').style.width = Math.min(100, m101) + '%';
   const bf = $('buff');
   if (buffOn()){ bf.style.display = 'block'; bf.textContent = `Przeciek ×7 · ${Math.ceil((S.buffUntil - Date.now())/1000)} s`; }
