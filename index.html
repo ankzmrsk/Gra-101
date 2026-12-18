@@ -288,15 +288,15 @@ const PEOPLE = [
   'Czerwony pasek na świadectwie to 7 punktów. Wolontariat wpisany na świadectwo to 3 punkty.',
   'Liceum trwa 4 lata, technikum 5, branżówka I stopnia 3.',
   'Nie ma szkół dla gorszych. Są szkoły, które do ciebie pasują albo nie.',
-  'Wpisujesz kilka szkół po kolei. Jedna niech będzie taka, do której wejdziesz na pewno.']},
+  'W rekrutacji wybierasz kilka szkół po kolei. Jedna niech będzie taka, do której na pewno się dostaniesz.']},
  {id:'doradczyni', name:'Pani Izabela Kompas', role:'doradczyni zawodowa', desc:'Na biurku kompas. Mówi, że to nie żart.', min:80, hair:'#7a4fa0', power:'wszystko +20%', lines:[
   'Liceum: 4 lata i matura. Technikum: 5 lat, matura i zawód.',
   'Branżówka I stopnia: 3 lata i zawód. Potem możesz iść dalej.',
   'Doradztwo zawodowe masz w 7. i 8. klasie po 10 godzin w roku.',
   'Sprawdź zeszłoroczne progi w swoim mieście. To liczby, nie wyroki.',
   'Rada jest po to, żeby złożyć z niej własny plan. Nie musisz jej kopiować.',
-  'Sprawdź też szkoły w sąsiednim mieście i dojazd. Czasem tam jest to, czego szukasz.',
-  'Na dniu otwartym zapytaj, ilu uczniów zdaje tu maturę albo egzamin zawodowy.']},
+  'Sprawdź też szkoły w sąsiednim mieście i jak tam dojechać. Czasem jest tam to, czego szukasz.',
+  'Na dniu otwartym zapytaj, ilu uczniów tej szkoły zdaje maturę albo egzamin zawodowy.']},
  {id:'egzaminator', name:'Pan Tadeusz Akapitowski', role:'egzaminator, sprawdza wypracowania', desc:'Tadeusz, ale nie Pan Tadeusz. Kocha akapity.', min:100, hair:'#999', power:'nadbieg do ×2', lines:[
   'Za wypracowanie daję do 20 punktów. To prawie połowa całego polskiego.',
   'Temat mówi, o jakiej lekturze pisać. Bez niej – zero za całość.',
@@ -825,7 +825,7 @@ function renderPrz(){
    <label style="margin-top:8px">Twój cel – próg wybranej szkoły: <input type="number" id="calcCel" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:90px" value="${S.final && typeof S.final.prog === 'number' ? S.final.prog : ''}"> pkt</label>
    <div class="pts" id="pts"></div><div class="hint" id="ptsD"></div>
    <div class="hint">Punkty to przepustka do konkretnej szkoły. Nie mówią nic o twojej wartości.</div>
-   <div class="hint">Zrób zrzut ekranu i pokaż go w domu albo na lekcji doradztwa zawodowego. Z liczbami łatwiej o konkretną rozmowę.</div>
+   <div class="hint">Zrób zrzut ekranu i pokaż go w domu albo na lekcji doradztwa zawodowego. Łatwiej rozmawiać, gdy masz liczby.</div>
    <div class="hint">Jak to się liczy: wynik z polskiego i matematyki × 0,35, z angielskiego × 0,3. Za konkursy można dostać jeszcze do 18 punktów – tu ich nie liczymy. „Przedmiot 1 i 2” wybiera szkoła, do której idziesz.</div>
   </div>
   <h2>Trzy drogi</h2>
@@ -854,7 +854,7 @@ function finalBox(){
   h += step(2, f.prog, 'Znajdź jedną szkołę i jej próg', f.prog ? (typeof f.prog === 'number' ? `Twój cel: ${f.prog} pkt. Kalkulator niżej pokazuje, ile ci brakuje.` : 'Sprawdzone.') + ' <button class="report" data-final="prog:">zmień</button>' :
     `Jedna szkoła, która ci pasuje. Wpisz w wyszukiwarkę „progi punktowe” i nazwę miasta. Znajdź, ile punktów miała ostatnia osoba przyjęta w zeszłym roku, i wpisz to tutaj:
     <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="number" id="fProg" min="20" max="200" inputmode="numeric" placeholder="np. 140" style="width:110px"> pkt <button class="btn sec" data-final="progIn">Zapisz</button></div><div class="err" id="fProgErr"></div>`);
-  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? (typeof f.dzien === 'string' ? `Dzień otwarty: ${new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'})}. Pójdź i popatrz, czy ludzie tam ze sobą gadają. To mówi najwięcej. Zapytaj też, ilu uczniów zdaje tu maturę albo egzamin zawodowy.` + KAL_BTN : 'Masz datę.') + ' <button class="report" data-final="dzien:">zmień</button>' :
+  h += step(3, f.dzien, 'Dzień otwarty', f.dzien ? (typeof f.dzien === 'string' ? `Dzień otwarty: ${new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'})}. Pójdź i popatrz, czy ludzie tam ze sobą gadają. To mówi najwięcej. Zapytaj też, ilu uczniów tej szkoły zdaje maturę albo egzamin zawodowy.` + KAL_BTN : 'Masz datę.') + ' <button class="report" data-final="dzien:">zmień</button>' :
     `Szkoły robią dni otwarte, zwykle od marca do maja. Znajdź datę na stronie tej szkoły i wpisz ją tutaj.
     <div style="display:flex;gap:8px;margin-top:6px;align-items:center"><input type="date" id="fDzien" min="${new Date().toISOString().slice(0,10)}" max="2027-08-31"> <button class="btn sec" data-final="dzienIn">Zapisz</button></div><div class="err" id="fDzienErr"></div>`);
   return h + `</div>`;
