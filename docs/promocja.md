@@ -22,123 +22,126 @@ Wspólne dla wszystkich pomysłów:
 - komentarze do akceptacji (ustawienia z `plan-publikacji.md`, 2.5),
 - ciocia jest sympatyczna: pyta, bo się interesuje. Żadnego wyśmiewania dorosłych, żadnych żartów „dla dorosłych”.
 
-### 1.0. Storytelling – zasady, według których piszę scenariusze (19.12.2026)
+### 1.0. Komu to pokazujemy i od czego zaczyna się historia (wersja 3, 19.12.2026)
 
-Pierwsza wersja pomysłów (pytania i odpowiedzi, lista życzeń, nagranie gry) była nudna – autorka miała rację. Każda z nich była listą faktów: slajdy dało się przestawić w dowolnej kolejności i nic by się nie zmieniło. Nikt w nich niczego nie chciał, nic nie stało na przeszkodzie i ostatni slajd niczego nie odwracał.
+Dwie pierwsze wersje (pytania cioci, list do Mikołaja) autorka odrzuciła jako nudne. Powód, który wskazała, jest ważniejszy niż technika: pisałem dla kogoś, kto już wie, że istnieje próg punktowy, i tylko chce go znać. Nasz widz tego nie wie. Zdanie „mam próg i datę dnia otwartego” jest dla niego tak samo puste jak „mam zdolność kredytową”.
 
-Zasady, których od teraz się trzymam:
+Widz (persona ✎ – z CLAUDE.md, przeglądu komentarzy z 14.12 i rozmów autorki z grupą testową):
 
-1. „Ale / więc”, nie „i potem”. Trey Parker i Matt Stone (twórcy „South Parku”) mówią, że sceny połączone słowami „i potem” to nuda, a połączone „ale” albo „więc” – historia ◐ (znam z ich wykładu dla studentów NYU z 2011 r., w tej sesji nie sprawdzałem źródła). Każdy kolejny slajd musi wynikać z poprzedniego albo mu przeczyć.
-2. Ktoś czegoś chce i coś mu przeszkadza. W 15 sekundach wystarczy jedna osoba (zwykle „ty”, widz) i jedna przeszkoda (ciocia, przeciek, wigilia).
-3. Otwarta pętla. Pierwszy slajd stawia pytanie albo pokazuje napięcie, ostatni je zamyka. Po zamknięciu nic już nie dopisujemy ◐ [TOK], [SOC].
-4. Najmocniejsza puenta na końcu, a slajd 2 mocniejszy od 3 – właśnie tam ludzie najczęściej przestają przewijać ◐ [SI], [RAMD]. Ostatni slajd ma zmieniać znaczenie pierwszego.
-5. Konkret zamiast hasła: „barszcz, ciocia odkłada łyżkę”, a nie „rodzinne pytania”; „17,5 punktu”, a nie „sprawdź swoje punkty”.
-6. Zaczynamy w środku sceny – bez wstępu „Hej, dziś pokażę…”.
-7. Widz wygrywa. W naszych historiach to dziecko odzyskuje kontrolę (zna liczbę, ma plan). Nikogo nie upokarzamy, z nikim go nie porównujemy.
+- ósmoklasista w małym mieście, 13–14 lat, grudzień – właśnie był próbny, za chwilę święta,
+- do podstawówki chodzi, „bo blisko”; zakłada, że po ósmej będzie podobnie: szkoła w mieście, tam gdzie kumple,
+- egzamin to coś strasznego w maju; oceny to sprawa między nim a rodzicami,
+- nie wie, że do szkoły po ósmej nie ma rejonu, że przy większej liczbie chętnych decydują punkty i że połowę punktów dają oceny na świadectwie,
+- pod filmami o punktach pyta: „120 to dużo?”, „46 – zawodówka?” (przegląd z 14.12) – czyli liczby nic mu jeszcze nie mówią.
+
+Wniosek: pierwszy film nie może mówić o progu, misji 101% ani o grze. Ma doprowadzić do jednego „aha”: „do następnej szkoły nie przyjmują z adresu”. Próg, dzień otwarty i misja 101% to kolejne odcinki, kiedy widz już wie, że jest o co grać.
+
+Fakt, na którym stoi to „aha”: do klasy I szkoły podstawowej z obwodem przyjmuje się dzieci z obwodu na podstawie zgłoszenia, z urzędu ✔ [PO] art. 133 ust. 1 i art. 130 ust. 2. Do liceum, technikum i branżówki przeprowadza się postępowanie rekrutacyjne, a gdy kandydatów jest więcej niż wolnych miejsc, liczą się łącznie wyniki egzaminu ósmoklasisty i oceny z polskiego, matematyki i dwóch przedmiotów wybranych przez szkołę, „wymienione na świadectwie ukończenia szkoły podstawowej” ✔ [PO] art. 130 ust. 1, art. 134 ust. 2.
+
+Od kogo się uczyłem (wszystko z omówień i streszczeń, nie z oryginałów ◐):
+
+1. Andrew Stanton (Pixar, „Gdzie jest Nemo”, „WALL-E”), wykład TED „The clues to a great story”: najważniejsze przykazanie to „spraw, żeby mi zależało”. Widzowi daje się „2 + 2”, a nie „4” – sam ma złożyć wniosek. Dobra historia jest nieunikniona, ale nieprzewidywalna [STANTON].
+2. Matthew Dicks („Storyworthy”, wielokrotny zwycięzca wieczorów opowieści The Moth): każda historia to „pięciosekundowa chwila” zmiany. Bez niej jest anegdota, nie historia. Początek ma być przeciwieństwem końca i zaczynać się jak najbliżej niego [DICKS].
+3. Jenny Hoyos (twórczyni YouTube Shorts, ok. 10 mln wyświetleń na film według vidIQ ◐): na złapanie widza jest jedna sekunda. Najpierw pisze się pierwsze i ostatnie zdanie, a środek łączy się przez „ale / więc”. Film kończy się zaraz po puencie [HOYOS].
+4. Eugene Schwartz („Breakthrough Advertising”, 1966) – tego nie szukałem w tej sesji, znam z pamięci ◐. Mówił o poziomach świadomości odbiorcy: kto nie wie, że ma problem, temu nie mówi się o rozwiązaniu ani o produkcie. Zaczyna się od jego świata i jego przekonań. To dokładnie uwaga autorki.
+
+Nikt z nich nie jest „najlepszy” – każdy zna się na czymś innym. Do naszego problemu najbardziej pasują Schwartz (komu i od czego zacząć) i Dicks (jedna chwila zmiany). Stanton mówi, jak tego nie wyłożyć łopatą, a Hoyos – jak to zmieścić w 30 sekundach.
 
 Test przed publikacją (każdy scenariusz):
 
-- Czy da się przestawić slajdy bez straty? Jeśli tak – to lista, nie historia.
-- Czy jest przynajmniej jedno „ale”?
-- Czy ostatni slajd zaskakuje albo coś odwraca?
-- Czy da się opowiedzieć całość jednym zdaniem: „ktoś chciał X, ale Y, więc Z”?
+- Jakie przekonanie widza jest na początku, a jakie na końcu? Muszą być przeciwne.
+- Gdzie jest pięciosekundowa chwila („aha”)? Jeśli jej nie ma, to anegdota.
+- Czy widz sam składa wniosek, czy go dostaje gotowy?
+- Czy w pierwszej sekundzie jest coś z jego świata (nie z naszego)?
+- Czy po puencie nic już nie ma, poza adresem gry?
 
-Źródła o pętlach i karuzelach to poradniki dla twórców, nie badania ◐. Liczby z nich (np. „karuzele mają 2,9 razy więcej komentarzy”) pomijam – nie da się ich sprawdzić.
+### Film A – „Przecież blisko” (film 25–30 s) – polecam jako główny
 
-### Pomysł A – „Ciocia odkłada łyżkę” (karuzela, 8 zdjęć) – polecam jako główny
+Jednym zdaniem: przy wigilii kuzynka z technikum pyta, do której szkoły idziesz, ty mówisz „do tej blisko, jak do podstawówki”, ale okazuje się, że tam adres nic nie daje, więc nagle twoja czwórka z matmy ma cenę.
 
-Jednym zdaniem: przy wigilii ciocia zaczyna przesłuchanie o próbny, ale dziecko odwraca pytanie, więc na koniec to rodzina liczy punkty, a dziecko ma plan.
+Przekonanie na początku: „pójdę tam, gdzie blisko, jak zawsze”. Na końcu: „szkoła wybiera po punktach, a połowa punktów to moje oceny – i wiem to już w grudniu”. Pięciosekundowa chwila: linijka 3 („Tam adres nic nie daje”). Słowa „próg” nie ma w filmie – widz sam składa „chętni + miejsca + punkty”.
 
-Wykonanie (ok. 1 h, telefon): prawdziwe zdjęcia przedmiotów, bez ludzi – talerz barszczu z łyżką, opłatek, półmisek pierogów, telefon z kalkulatorem z gry. Tekst duży, w dymkach jak w komiksie. Ostatni slajd – zrzut zakładki Przyszłość.
+Forma: format „kuzynka: / ty:”, znany z TikToka. Na ekranie stół wigilijny bez ludzi (barszcz, pierogi, opłatek, choinka, ręka z widelcem), na nim kolejne linijki tekstu. Bez twarzy i bez głosów. Można nagrać przy przygotowaniach do świąt, 5–6 ujęć po 3–5 s. Tekst dodany w edytorze TikToka albo CapCut, każda linijka ok. 2,5 s.
 
-| Slajd | Obraz | Napis |
+| # | Ujęcie | Tekst |
 |---|---|---|
-| 1 (okładka) | barszcz, łyżka odłożona na serwetkę | „Wigilia. Ciocia odkłada łyżkę. Wiesz, co się zaraz stanie.” |
-| 2 | ten sam talerz z bliska | „„No i jak tam ten próbny?”” |
-| 3 | pierogi | „Plan A: udawać, że masz pełne usta pieroga.” |
-| 4 | opłatek | „Plan B: zadać pytanie, na które ciocia nie zna odpowiedzi.” |
-| 5 | telefon na obrusie, kalkulator | „„Ciociu, a ile punktów do liceum daje 50% z matmy?”” |
-| 6 | dwa telefony na stole | „Cisza. Wujek wyciąga telefon. Liczą do makowca.” |
-| 7 | kalkulator z gry: wynik | „17,5 punktu. Z matmy liczy się 0,35 wyniku. A to dopiero jeden przedmiot.” |
-| 8 (puenta) | zakładka Przyszłość / finał 101% | „„A jaką szkołę wybierasz?” – „Mam próg i datę dnia otwartego. Ciociu, dokładka?”” + mały napis: „Misja 101% – gra101.app” |
+| 1 (0–1 s) | barszcz, łyżka | kuzynka: „Do której szkoły idziesz po ósmej?” |
+| 2 | pierogi | ty: „Do tej w mieście. Blisko. Jak do podstawówki.” |
+| 3 | opłatek w dłoni | kuzynka: „Do podstawówki wzięli cię z adresu. Tam adres nic nie daje.” |
+| 4 | ten sam kadr | ty: „To jak przyjmują?” |
+| 5 | choinka | kuzynka: „Jak chętnych jest więcej niż miejsc – po punktach. Od góry listy.” |
+| 6 | ten sam kadr | ty: „Jakich punktów?” |
+| 7 | talerz | kuzynka: „Połowa z egzaminu w maju. Połowa z ocen na świadectwie.” |
+| 8 | widelec odłożony na talerz | ty: „Czyli ta czwórka z matmy…” |
+| 9 | ten sam kadr | kuzynka: „…to 14 punktów. Piątka – 17.” |
+| 10 | ręka sięga po telefon | ty: „Czyli oceny to nie tylko sprawa między mną a mamą?” |
+| 11 (puenta) | telefon na obrusie | kuzynka: „Spokojnie. Ja to wiem od czerwca. Ty – już w grudniu.” |
+| 12 (1,5 s) | kalkulator w grze | „Ile masz punktów? gra101.app” |
 
-Fakty: 50% × 0,35 = 17,5 ✔ [R] § 3. Nic więcej liczbowego na slajdach, więc nie ma czego przekłamać. Slajd 8 to „pokaż, nie mów” dla misji 101%: 100% daje egzamin, a ten jeden procent to spokój przy stole, bo wiesz, dokąd idziesz.
+Fakty: 3 – ✔ [PO] art. 133 ust. 1 i art. 134; 5 – ✔ [PO] art. 134 ust. 2 („od góry listy” to uproszczenie: przyjmuje się kandydatów z największą liczbą punktów ◐ – w przepisie nie ma słowa „lista”, ale listy przyjętych z najniższą liczbą punktów są w art. 158 ust. 4 ✔); 7 – ✔ [R] § 3–7; 9 – ✔ [R] § 4 (dobry 14, bardzo dobry 17). Kuzynka jest z technikum, żeby technikum było zwykłą drogą starszej osoby, bez komentarza.
 
-Dlaczego to działa (moja hipoteza ✎): pierwszy slajd to sytuacja, którą zna każdy ósmoklasista, i pytanie „co się zaraz stanie?”. „Ale” jest na slajdzie 4 (plan B), odwrócenie ról na 5–6, a puenta na 8 zamyka pętlę z 1 – ciocia pyta dalej, a odpowiedź jest gotowa. Ciocia i wujek nie są wyśmiani, tylko wciągnięci w liczenie.
+Dlaczego tak, a nie inaczej: zaczynamy od zdania, które widz mógłby powiedzieć sam (2). Puenta (11) nie straszy: to, że wiesz w grudniu, a nie w czerwcu, jest właśnie tym jednym procentem przewagi – bez porównań z innymi dziećmi. Ostatnie słowo należy do kuzynki, nie do gry; gra jest tylko adresem.
 
 Opis:
 
-> Ciocia pyta o próbny? Masz pytanie zwrotne. Liczby sprawdzone w rozporządzeniu o rekrutacji. Kalkulator: gra101.app, zakładka Przyszłość
+> Do podstawówki wzięli cię z adresu. Do następnej szkoły – nie. Kalkulator punktów: gra101.app (za darmo, bez reklam, bez konta)
 
-Hasztagi: `#e8 #egzaminósmoklasisty #8klasa #wigilia #ciocia #dc`
+Hasztagi: `#e8 #8klasa #egzaminósmoklasisty #wigilia #rekrutacja2027 #dc`
 
-Tytuł na YouTube: „Ciocia pyta o próbny. Plan B #e8”
+Tytuł na YouTube: „Do liceum z adresu? Nie. #e8”
 
-Dźwięk ✎: spokojna kolęda instrumentalna z biblioteki aplikacji, z dźwiękiem łyżki o talerz na pierwszym slajdzie (jeśli nagranie, a nie zdjęcia).
+Dźwięk ✎: prawdziwe dźwięki stołu (sztućce, talerze) nagrane razem z ujęciami + bardzo cicho kolęda instrumentalna z biblioteki. Opcjonalnie dwa głosy syntezatora mowy z TikToka (kuzynka i ty) ◐ – nie sprawdzałem, czy polskie głosy są teraz dostępne. Między 8 a 9 sekunda ciszy.
 
 Kiedy: niedziela 20.12, 18:00. Zapas: poniedziałek 21.12, 17:00.
 
-### Pomysł B – „List do Mikołaja. Odpisuje Lisek” (film 20–25 s)
+### Film B – „Adres nie ma znaczenia” (film 12–15 s) – zapasowy albo drugi
 
-Jednym zdaniem: ósmoklasista pisze list do Mikołaja z życzeniami na egzamin, ale odpisuje Lisek – lojalny wobec gracza, trochę cyniczny wobec systemu – i ostatnie życzenie, „101%”, okazuje się możliwe, tylko nie tam, gdzie się szuka.
+Jednym zdaniem: to samo „aha” bez dialogu, w samych obrazach – krótsze i łatwiejsze do nagrania, za to mniej ciepłe.
 
-Wykonanie (ok. 45 min): nagranie z góry, kartka w kratkę. Życzenia pisane czarnym długopisem, odpowiedzi Liska czerwonym, innym charakterem pisma, z małym rysunkiem liska w rogu (może być krzywy – pasuje do gry). Każde życzenie i odpowiedź to osobne ujęcie po 3–4 s.
+| # | Ujęcie | Tekst |
+|---|---|---|
+| 1 (0–1 s) | ulica z domami, małe miasto, bez nazw i tablic | „Do podstawówki przyjęli cię, bo mieszkasz trzy ulice dalej.” |
+| 2 | ogrodzenie albo drzwi większej szkoły, bez nazwy i logo | „Do szkoły po ósmej adres nie ma znaczenia.” |
+| 3 | czarny ekran, 1 s ciszy | „Ma znaczenie coś, co zbierasz od września.” |
+| 4 | zeszyt w kratkę, czerwony długopis pisze „4” | „Czwórka z matmy na świadectwie = 14 punktów. Do tego egzamin w maju.” |
+| 5 | kalkulator w grze | „Ile to razem? gra101.app” |
 
-1. (0–2 s) Nagłówek na kartce: „Drogi Mikołaju, w tym roku tylko 4 rzeczy:”
-2. „1. Żeby egzamin był łatwy.” → czerwonym: „Łatwego nie obiecam. Przewidywalny już jest – arkusze z poprzednich lat są jawne. – L.”
-3. „2. Żeby wiedzieć, ile mam punktów.” → „To masz w zasięgu ręki. Kalkulator, 30 sekund.”
-4. „3. Żeby nie musieć wybierać szkoły już teraz.” → „Nie musisz dziś. Plan może się jeszcze zmienić – to normalne.”
-5. „4. Żeby dostać 101%.” → dłuższa pauza, potem: „Da się. Tylko nie na egzaminie.”
-6. Plansza: zrzut finału z gry + „Misja 101%: gra101.app”
+Fakty jak w filmie A ([PO] art. 133–134, [R] § 4). Ujęcia szkół bez nazw – żeby nie zdradzić miejscowości (decyzja autorki o anonimowości).
 
-Fakty: arkusze, odpowiedzi i zasady oceniania z lat poprzednich są publiczne, a egzamin co roku sprawdza te same umiejętności w podobny sposób ✔ ([O] PDF s. 8; stały opis arkusza w informatorach – `docs/fakty-2027.md`). Zdanie o zmianie planów – z `docs/research-motywacja.md` (główny przekaz w CLAUDE.md).
+Opis: „Adres był ważny tylko raz. gra101.app” · `#e8 #8klasa #egzaminósmoklasisty #dc`
 
-Dlaczego to działa ✎: postać (Lisek) z wyraźnym głosem, rosnące życzenia od zwykłego do niemożliwego, a ostatnia odpowiedź otwiera pętlę, którą zamyka dopiero gra. Odpowiedzi Liska nie moralizują i nie każą – mówią, co jest możliwe.
+Dźwięk ✎: jeden spokojny utwór fortepianowy z biblioteki, cisza na ujęciu 3.
 
-Opis:
+Kiedy: wtorek 22.12, 15:30–16:00 (po ostatnich lekcjach) albo zamiast A, jeśli nie będzie ujęć stołu.
 
-> Napisane do Mikołaja. Odpisał ktoś inny. Czwarte życzenie da się spełnić: gra101.app
+### Co dalej – seria zamiast pojedynczych filmów
 
-Hasztagi: `#e8 #listdomikołaja #8klasa #egzaminósmoklasisty #dc`
+Każdy kolejny film zaczyna się tam, gdzie widz skończył poprzedni:
 
-Dźwięk ✎: skrobanie długopisu (nagranie na żywo) + ciche dzwoneczki z biblioteki; przed odpowiedzią na życzenie 4 – sekunda ciszy.
+1. „Adres nic nie daje” (A albo B) – grudzień.
+2. „Ile to punktów?” – przerobiony film „120 punktów to dużo?” (nowe nagranie kalkulatora, suwaki od 50%) – po świętach.
+3. „Każda szkoła ma swoją liczbę – i jest publiczna” (próg) – styczeń, po wynikach próbnego.
+4. „Liceum, technikum, branżówka” – karuzela 3.
+5. „Dzień otwarty” i misja 101% – luty–marzec, kiedy szkoły ogłaszają terminy ✎.
 
-Kiedy: wtorek 22.12, 15:30–16:00 ✎ – po ostatnich lekcjach. Zapas: środa 23.12, 12:00.
+Dopiero przy 5. słowa „101%” i „wiesz, dokąd idziesz” mają dla widza znaczenie.
 
-### Pomysł C – „Gra, która cię wygania” (film 12 s, nagranie ekranu) – na przerwę
-
-Jednym zdaniem: zostawiasz fabrykę na całą wigilię i spodziewasz się straty jak w każdej grze, ale wracasz, a fabryka pracowała i jeszcze mówi, że nie musisz siedzieć przy telefonie.
-
-1. (0–2 s) Stukanie w zeszyt, napis: „24 grudnia, 15:58. Mama woła do stołu.”
-2. Napis na czarnym tle: „W każdej innej grze to oznacza stratę.”
-3. Napis: „Pięć godzin później.” (zegar / ekran telefonu)
-4. Powrót do gry, komunikat na ekranie: „Gdy cię nie było, fabryka zrobiła … wiedzy. Nie musisz tu siedzieć non stop.”
-5. Napis (puenta): „A po 45 minutach Lisek sam proponuje przerwę. Serio.”
-6. Plansza: „gra101.app – za darmo, bez reklam”
-
-Fakty: maszyny pracują offline do 8 h na pół gwizdka, komunikat po powrocie i przerwa co 45 min ✔ (`index.html:204–205`, `:1578`; CLAUDE.md). „Mama woła” – zamiennie „Ktoś woła do stołu”, jeśli autorka woli nie zakładać, kto gotuje.
-
-Opis: „Pierwsza gra, która nie chce całych twoich świąt. gra101.app” · `#e8 #święta #8klasa #gry #dc`
-
-Kiedy: czwartek 24.12, 11:00 ✎.
-
-Do nagrania: komunikat pokazuje się, gdy nieobecność trwa ponad 60 s i fabryka coś zrobiła (`index.html:1578`). Wystarczy mieć choć jedną maszynę i wyjść z gry na kilka minut. „Pięć godzin później” to napis – nie trzeba czekać pięciu godzin, ale liczba wiedzy będzie wtedy mniejsza niż po prawdziwych pięciu.
+Odrzucone wersje 1 i 2 („Pytania cioci”, „List do Mikołaja”, „Gra, która cię wygania”) są w historii gałęzi `promocja` (commity 88fa677 i 7fc1ef4).
 
 ### Karuzela 3 („Liceum, technikum czy branżówka?”) – przesuwać czy nie?
 
-Nie przesuwałbym jej przed wtorek, jeśli powstanie pomysł A. Dwa posty z „ciocią” w odstępie dnia konkurują ze sobą, a karuzela 3 to treść „na wiosnę” (zapisania), która nie potrzebuje szkolnego nastroju ✎. Zostaje poniedziałek 28.12, 17:00, z opisem nawiązującym do świąt: „Ciocia pytała o szkołę? Tu różnice w 3 slajdach.”
+Nie przesuwałbym jej przed wtorek. W serii (1.0, „Co dalej”) to odcinek 4 – ma sens dopiero, gdy widz wie, że szkoła wybiera po punktach. Dwa posty z „ciocią” w odstępie dnia konkurują ze sobą, a karuzela 3 to treść „na wiosnę” (zapisania), która nie potrzebuje szkolnego nastroju ✎. Zostaje poniedziałek 28.12, 17:00, z opisem nawiązującym do świąt: „Ciocia pytała o szkołę? Tu różnice w 3 slajdach.”
 
 Uwaga według zasad z 1.0: karuzela 3 to też lista (liceum, technikum, branżówka – można przestawić). Najtańsza poprawka bez nowych plansz: opis jako mini-historia, np. „Ciocia: »A ty do liceum?« Ty: »Albo technikum. Albo branżówka. Z każdej można iść dalej – tu różnice.«”. Lepsza, ale droższa: nowa okładka z pytaniem, na które odpowiada dopiero ostatni slajd.
 
-Wyjątek: jeśli w weekend nie ma czasu na A, puść karuzelę 3 w poniedziałek 21.12 o 17:00 z opisem „Ciocia przy stole pyta…”. Jest gotowa (`promo/plansze/post3/` na gałęzi `plan-publikacji`), więc to najtańsze, co trafi przed przerwę.
+Plansze są gotowe: `promo/plansze/post3/` na gałęzi `plan-publikacji`.
 
 Kolejność, którą polecam:
 
-1. Nd 20.12, 18:00 – A („Ciocia odkłada łyżkę”)
-2. Wt 22.12, ok. 15:30 – B („List do Mikołaja”), jeśli starczy sił
-3. Czw 24.12, 11:00 – C („Gra, która cię wygania”), opcjonalnie
-4. Pon 28.12, 17:00 – karuzela 3
-5. 7–10.01 – „120 punktów to dużo?” (patrz niżej)
+1. Nd 20.12, 18:00 – film A („Przecież blisko”)
+2. Wt 22.12, ok. 15:30 – film B („Adres nie ma znaczenia”), jeśli starczy sił
+3. Pon 28.12, 17:00 – karuzela 3
+4. 7–10.01 – „120 punktów to dużo?” (patrz niżej)
 
 ### Film „120 punktów to dużo?” – nieaktualne nagranie
 
@@ -175,11 +178,14 @@ Czym się wyróżnić ✎:
 - [H] Komunikat dyrektora CKE o harmonogramie egzaminów w 2027 r. – https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/2026_2027/komunikaty/20260820_E8_EM_Komunikat_o_harmonogramie_2027_fin.pdf ✔ (za `docs/fakty-2027.md`)
 - [O] Informator o egzaminie ósmoklasisty – część ogólna od 2026 ✔ (za `docs/fakty-2027.md`)
 - [R] Rozporządzenie w sprawie postępowania rekrutacyjnego, Dz.U. 2025 poz. 464 ✔ (za `docs/fakty-2027.md`)
-- [PO] Prawo oświatowe, Dz.U. 2026 poz. 820 ✔ (za `docs/fakty-2027.md`)
+- [PO] Prawo oświatowe, Dz.U. 2026 poz. 820 – https://api.sejm.gov.pl/eli/acts/DU/2026/820/text.pdf ✔ (art. 130, 133, 134 przeczytane w tej sesji)
 - [UOKiK-CMS] https://cms.law/en/pol/legal-updates/no-more-hidden-advertising-of-products-by-influencers-recommendations-of-the-polish-competition-authority-on-the-labelling-of-social-media-adverti ◐
 - [UOKiK-GP] https://www.gazetaprawna.pl/firma/artykuly/10936252,uokik-wytyczne-dla-influencerow-tresci-reklamowe.html ◐
 - [TOK] https://tokcount.com/blog/scripting-for-retentive-attention-using-the-narrative-open-loop-strategy ◐ (otwarta pętla, puenta na końcu)
 - [SOC] https://www.socialync.io/blog/short-form-video-structure-guide-2026.md ◐ (hak – treść – puenta)
 - [SI] https://www.socialinsider.io/blog/tiktok-carousel ◐ (karuzele, puenta na ostatnim slajdzie)
 - [RAMD] https://creators.ramd.am/creator-school/how-to-create-a-great-carousel-for-tiktok-and-instagram ◐ (slajd 2 najmocniejszy)
+- [STANTON] https://www.ted.com/talks/andrew_stanton_the_clues_to_a_great_story, https://fs.blog/2014/11/andrew-stanton-a-great-story/ ◐
+- [DICKS] https://www.artofmanliness.com/articles/how-to-tell-better-stories/, https://www.supersummary.com/storyworthy/summary/ ◐
+- [HOYOS] https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/, https://podcast.creatorscience.com/jenny-hoyos/, https://vidiq.com/blog/post/how-jenny-hoyos-gets-10m-views-per-youtube-short ◐
 - Inne kalkulatory: https://calcforlife.com/pl/kalkulator-punktow-do-liceum/, https://www.otouczelnie.pl/kalkulator/osmoklasista ◐
