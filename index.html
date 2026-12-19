@@ -814,6 +814,24 @@ function refreshPoj(){
 
 /* --- panel: Przyszłość --- */
 const GRADE_PTS = {'18':'celujący (18 pkt)','17':'bardzo dobry (17 pkt)','14':'dobry (14 pkt)','8':'dostateczny (8 pkt)','2':'dopuszczający (2 pkt)'};
+/* „Co cię kręci?” (audyt 16.12.2026): stuknięcie pokazuje przykłady w każdej drodze. Nic nie zapisujemy – wybór żyje tylko do zamknięcia zakładki.
+   Nazwy zawodów sprawdzone 19.12.2026 w klasyfikacji zawodów szkolnictwa branżowego (Dz.U. 2024 poz. 611 ze zm. do 2026 poz. 404):
+   w technikum / w branżowej szkole I stopnia, bez zawodów wygaszanych od 1.09.2026 (np. ogrodnik, technik ogrodnik). */
+const KRECI = [
+  ['rece', 'Robić coś rękami', 'rozszerzona matematyka i fizyka – np. potem politechnika', 'technik mechatronik, technik pojazdów samochodowych, technik budownictwa', 'elektryk, mechanik pojazdów samochodowych, stolarz'],
+  ['ludzie', 'Ludzie', 'rozszerzona biologia i chemia (np. potem medycyna) albo historia i WOS (np. potem prawo)', 'technik hotelarstwa, technik usług fryzjerskich, technik żywienia i usług gastronomicznych', 'fryzjer, sprzedawca, kelner'],
+  ['liczby', 'Liczby i komputery', 'rozszerzona matematyka i informatyka', 'technik informatyk, technik programista, technik ekonomista', 'elektronik, mechatronik'],
+  ['tworzyc', 'Tworzyć', 'rozszerzony polski albo języki obce', 'technik grafiki i poligrafii cyfrowej, technik reklamy, technik fotografii i multimediów', 'fotograf, kucharz, cukiernik, krawiec'],
+  ['natura', 'Przyroda i zwierzęta', 'rozszerzona biologia i geografia', 'technik weterynarii, technik leśnik, technik rolnik', 'rolnik, pszczelarz, jeździec']
+];
+let kreci = null;
+function kreciBox(){
+  const k = KRECI.find(x => x[0] === kreci);
+  return `<div class="box"><h3 style="margin-top:0">Co cię kręci?</h3><div class="hint">Stuknij. To podpowiedź, nie test.</div>
+   ${KRECI.map(x => `<button class="btn ${x[0] === kreci ? '' : 'sec'}" style="margin:4px 4px 0 0" data-kreci="${x[0]}">${x[1]}</button>`).join('')}
+   ${k ? `<p><b style="font-weight:normal">Liceum:</b> ${k[2]}.</p><p><b style="font-weight:normal">Technikum:</b> ${k[3]}.</p><p><b style="font-weight:normal">Branżówka:</b> ${k[4]}.</p>
+   <div class="hint">To tylko kilka przykładów, zawodów jest dużo więcej. Zapytaj na doradztwie, gdzie w okolicy ich uczą.</div>` : ''}</div>`;
+}
 let sliders = null;
 function renderPrz(){
   if (!sliders) sliders = Object.assign({pol:50, mat:50, ang:50}, S.grades.ex);   // audyt 16.12.2026: nie od opanowania – nowy gracz widział „egzamin 0 / 100”
@@ -839,6 +857,7 @@ function renderPrz(){
   <div class="box school"><h3>Liceum ogólnokształcące</h3><p><b style="font-weight:normal">4 lata · kończysz maturą</b></p><p>Uczysz się ogólnie, z rozszerzeniami z wybranych przedmiotów (to jest twój „profil”). Nie dostajesz zawodu. To najprostsza droga na studia.</p><p>Dla kogo: jeśli chcesz iść na studia albo jeszcze nie wiesz, co dalej – i chcesz mieć czas, żeby to sprawdzić.</p></div>
   <div class="box school"><h3>Technikum</h3><p><b style="font-weight:normal">5 lat · matura + zawód</b></p><p>Rok dłużej, ale wychodzisz z dwoma rzeczami: maturą (możesz iść na studia) i tytułem technika – np. informatyka, mechatronika, logistyka, technika weterynarii. Po drodze zdajesz egzaminy zawodowe i masz praktyki.</p><p>Dla kogo: jeśli coś cię konkretnie kręci i chcesz mieć zawód w ręku, nie zamykając sobie studiów.</p></div>
   <div class="box school"><h3>Szkoła branżowa I stopnia</h3><p><b style="font-weight:normal">3 lata · zawód</b></p><p>Najszybciej do zawodu: elektryk, fryzjer, mechanik, kucharz. Dużo praktyki, często u pracodawcy. Potem możesz pójść do branżowej szkoły II stopnia i zdać maturę – droga na studia nie jest zamknięta, jest po prostu dłuższa.</p><p>Dla kogo: jeśli chcesz szybko robić coś konkretnego i&nbsp;zarabiać.</p></div>`;
+  h += `<div id="kreci">${kreciBox()}</div>`;
   $('panel').innerHTML = h;
   calcPts();
 }
@@ -968,6 +987,8 @@ $('panel').addEventListener('click', e => {
   if (pe){ personTap(pe.dataset.person); return; }
   const c = e.target.closest('[data-card]');
   if (c){ openCard(CARD[c.dataset.card]); return; }
+  const kr = e.target.closest('[data-kreci]');
+  if (kr){ kreci = kreci === kr.dataset.kreci ? null : kr.dataset.kreci; $('kreci').innerHTML = kreciBox(); return; }
   const fn = e.target.closest('[data-final]');
   if (fn){
     let [k, v] = fn.dataset.final.split(':');
