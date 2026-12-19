@@ -22,87 +22,121 @@ Wspólne dla wszystkich pomysłów:
 - komentarze do akceptacji (ustawienia z `plan-publikacji.md`, 2.5),
 - ciocia jest sympatyczna: pyta, bo się interesuje. Żadnego wyśmiewania dorosłych, żadnych żartów „dla dorosłych”.
 
-### Pomysł A – „Pytania cioci przy wigilii. Odpowiedzi sprawdzone” (karuzela, 7 zdjęć) – polecam jako główny
+### 1.0. Storytelling – zasady, według których piszę scenariusze (19.12.2026)
 
-Dlaczego: format „na później” (zapisania) działa najlepiej w naszej niszy (`plan-publikacji.md`, 2.7: karuzela „liceum czy technikum” – 61% zapisań). Pytania cioci to dokładnie te, które dzieci zadają w komentarzach („120 to dużo?”, „czy próbny się liczy?”). Wigilia jest za 5 dni, więc zapisanie „na wigilię” ma sens.
+Pierwsza wersja pomysłów (pytania i odpowiedzi, lista życzeń, nagranie gry) była nudna – autorka miała rację. Każda z nich była listą faktów: slajdy dało się przestawić w dowolnej kolejności i nic by się nie zmieniło. Nikt w nich niczego nie chciał, nic nie stało na przeszkodzie i ostatni slajd niczego nie odwracał.
 
-Wykonanie (ok. 1 h, telefon): tło – zdjęcie kartki w kratkę albo obrusu / stołu z opłatkiem (bez twarzy, bez ludzi). Pytanie cioci w dymku u góry, odpowiedź odręczną czcionką niżej. Tekst można dodać w trybie zdjęć TikToka albo w CapCut/Canva i zapisać jako obrazy. Ostatni slajd – zrzut z gry (zakładka Przyszłość, finał 101%).
+Zasady, których od teraz się trzymam:
 
-| Slajd | Napis | Źródło faktu |
+1. „Ale / więc”, nie „i potem”. Trey Parker i Matt Stone (twórcy „South Parku”) mówią, że sceny połączone słowami „i potem” to nuda, a połączone „ale” albo „więc” – historia ◐ (znam z ich wykładu dla studentów NYU z 2011 r., w tej sesji nie sprawdzałem źródła). Każdy kolejny slajd musi wynikać z poprzedniego albo mu przeczyć.
+2. Ktoś czegoś chce i coś mu przeszkadza. W 15 sekundach wystarczy jedna osoba (zwykle „ty”, widz) i jedna przeszkoda (ciocia, przeciek, wigilia).
+3. Otwarta pętla. Pierwszy slajd stawia pytanie albo pokazuje napięcie, ostatni je zamyka. Po zamknięciu nic już nie dopisujemy ◐ [TOK], [SOC].
+4. Najmocniejsza puenta na końcu, a slajd 2 mocniejszy od 3 – właśnie tam ludzie najczęściej przestają przewijać ◐ [SI], [RAMD]. Ostatni slajd ma zmieniać znaczenie pierwszego.
+5. Konkret zamiast hasła: „barszcz, ciocia odkłada łyżkę”, a nie „rodzinne pytania”; „17,5 punktu”, a nie „sprawdź swoje punkty”.
+6. Zaczynamy w środku sceny – bez wstępu „Hej, dziś pokażę…”.
+7. Widz wygrywa. W naszych historiach to dziecko odzyskuje kontrolę (zna liczbę, ma plan). Nikogo nie upokarzamy, z nikim go nie porównujemy.
+
+Test przed publikacją (każdy scenariusz):
+
+- Czy da się przestawić slajdy bez straty? Jeśli tak – to lista, nie historia.
+- Czy jest przynajmniej jedno „ale”?
+- Czy ostatni slajd zaskakuje albo coś odwraca?
+- Czy da się opowiedzieć całość jednym zdaniem: „ktoś chciał X, ale Y, więc Z”?
+
+Źródła o pętlach i karuzelach to poradniki dla twórców, nie badania ◐. Liczby z nich (np. „karuzele mają 2,9 razy więcej komentarzy”) pomijam – nie da się ich sprawdzić.
+
+### Pomysł A – „Ciocia odkłada łyżkę” (karuzela, 8 zdjęć) – polecam jako główny
+
+Jednym zdaniem: przy wigilii ciocia zaczyna przesłuchanie o próbny, ale dziecko odwraca pytanie, więc na koniec to rodzina liczy punkty, a dziecko ma plan.
+
+Wykonanie (ok. 1 h, telefon): prawdziwe zdjęcia przedmiotów, bez ludzi – talerz barszczu z łyżką, opłatek, półmisek pierogów, telefon z kalkulatorem z gry. Tekst duży, w dymkach jak w komiksie. Ostatni slajd – zrzut zakładki Przyszłość.
+
+| Slajd | Obraz | Napis |
 |---|---|---|
-| 1 (okładka) | „Pytania cioci przy wigilii. Odpowiedzi do zapamiętania.” | – |
-| 2 | Ciocia: „Jak poszedł próbny?” → „Próbny to trening. Do szkoły liczy się egzamin w maju: 10–12 maja.” | daty ✔ [H] PDF s. 3; punkty z egzaminu ósmoklasisty ✔ [R] § 3. Że próbny nie wchodzi do rekrutacji – wniosek z tego, że przepis wymienia egzamin ósmoklasisty ◐, dlatego na slajdzie nie piszę „nie liczy się”, tylko co się liczy. |
-| 3 | „A egzamin można oblać?” → „Nie. Dostajesz wynik w procentach.” | ✔ [O] PDF s. 4 i 9 |
-| 4 | „Ile to punktów?” → „Do 200. Połowa z egzaminu, połowa ze świadectwa.” | ✔ [R] § 3–7 (wyliczenie w `docs/fakty-2027.md`) |
-| 5 | „A ile trzeba mieć?” → „Zależy od szkoły. Próg z zeszłego roku jest publiczny – wpisz: progi punktowe + twoje miasto.” | lista przyjętych zawiera najniższą liczbę punktów ✔ [PO] art. 158 ust. 4; publikacja w internecie to zwyczaj ◐ (stąd „wpisz w wyszukiwarkę”, a nie „każda szkoła publikuje”) |
-| 6 | „Jaką szkołę wybierasz?” → „Liceum, technikum albo branżówka. Z każdej można iść dalej. Jeszcze sprawdzam.” | 4 / 5 / 3 lata, branżowa II stopnia → matura ✔ [PO] art. 18–19. „Jeszcze sprawdzam” – zgodnie z `research-motywacja.md` (zmiana planów to normalne). |
-| 7 (plansza) | „100% daje egzamin. Ten 1% więcej: wiesz, dokąd idziesz. Misja 101% – gra101.app” | zdanie z gry (`index.html:407`) |
+| 1 (okładka) | barszcz, łyżka odłożona na serwetkę | „Wigilia. Ciocia odkłada łyżkę. Wiesz, co się zaraz stanie.” |
+| 2 | ten sam talerz z bliska | „„No i jak tam ten próbny?”” |
+| 3 | pierogi | „Plan A: udawać, że masz pełne usta pieroga.” |
+| 4 | opłatek | „Plan B: zadać pytanie, na które ciocia nie zna odpowiedzi.” |
+| 5 | telefon na obrusie, kalkulator | „„Ciociu, a ile punktów do liceum daje 50% z matmy?”” |
+| 6 | dwa telefony na stole | „Cisza. Wujek wyciąga telefon. Liczą do makowca.” |
+| 7 | kalkulator z gry: wynik | „17,5 punktu. Z matmy liczy się 0,35 wyniku. A to dopiero jeden przedmiot.” |
+| 8 (puenta) | zakładka Przyszłość / finał 101% | „„A jaką szkołę wybierasz?” – „Mam próg i datę dnia otwartego. Ciociu, dokładka?”” + mały napis: „Misja 101% – gra101.app” |
 
-Opis (TikTok i YouTube):
+Fakty: 50% × 0,35 = 17,5 ✔ [R] § 3. Nic więcej liczbowego na slajdach, więc nie ma czego przekłamać. Slajd 8 to „pokaż, nie mów” dla misji 101%: 100% daje egzamin, a ten jeden procent to spokój przy stole, bo wiesz, dokąd idziesz.
 
-> Ciocia pyta, a ty masz odpowiedzi. Każda liczba sprawdzona w przepisach i komunikatach CKE. Zapisz przed wigilią. Kalkulator punktów i misja 101% w grze: gra101.app (za darmo, bez reklam)
-
-Hasztagi: `#e8 #egzaminósmoklasisty #8klasa #wigilia #rekrutacja2027 #dc`
-
-Tytuł na YouTube: „Pytania cioci przy wigilii: próbny, punkty, szkoła #e8”
-
-Dźwięk ✎: spokojny, instrumentalny utwór świąteczny z biblioteki TikToka (szukać „christmas instrumental” / „lo-fi christmas”), cicho. Bez utworów z tekstem – napisy mają być czytane, nie zagłuszane. Na YouTube – dźwięk z biblioteki YouTube albo bez muzyki. Popularności dźwięków z kontenera nie sprawdzę.
-
-Kiedy: niedziela 20.12, 18:00. Zapas: poniedziałek 21.12, 17:00.
-
-Czego unikać na slajdach: „ciocia się nie zna”, „ile miał kuzyn” (porównania), „bez punktów nigdzie się nie dostaniesz”.
-
-### Pomysł B – „Życzenia z klasowej wigilii, które zależą od ciebie” (film 12–15 s albo karuzela 6 zdjęć)
-
-Dlaczego: klasowa wigilia jest w wielu szkołach właśnie w ostatnim dniu przed przerwą ✎. Życzenia przy opłatku to znany wszystkim rytuał, a trzy „życzenia, które da się spełnić” to dokładnie trzy kroki misji 101% (droga, próg, dzień otwarty). Element „realny” zamiast samych zrzutów: dłoń z czerwonym długopisem i kartka w kratkę.
-
-Wykonanie (ok. 45 min): nagranie z góry – kartka w kratkę, czerwony długopis pisze albo stawia ptaszki. Napisy dodane w edytorze. Ostatnie 3 s – zrzut ekranu finału 101% z gry.
-
-1. (0–2 s) „Życzenia na klasowej wigilii, które zależą tylko od ciebie”
-2. „Żeby egzamin był łatwy” – długopis skreśla. Napis: „to nie zależy od ciebie”
-3. „Żeby znać próg swojej szkoły” – ptaszek
-4. „Żeby dzień otwarty był w kalendarzu” – ptaszek
-5. „Żeby wiedzieć, co cię kręci. Może się jeszcze zmienić – to normalne.” – ptaszek
-6. Plansza: „To jest 101%. Misja w grze: gra101.app”
+Dlaczego to działa (moja hipoteza ✎): pierwszy slajd to sytuacja, którą zna każdy ósmoklasista, i pytanie „co się zaraz stanie?”. „Ale” jest na slajdzie 4 (plan B), odwrócenie ról na 5–6, a puenta na 8 zamyka pętlę z 1 – ciocia pyta dalej, a odpowiedź jest gotowa. Ciocia i wujek nie są wyśmiani, tylko wciągnięci w liczenie.
 
 Opis:
 
-> Trzy życzenia, które spełniasz bez czekania na cud. W grze to misja 101%: droga, próg, dzień otwarty. gra101.app
+> Ciocia pyta o próbny? Masz pytanie zwrotne. Liczby sprawdzone w rozporządzeniu o rekrutacji. Kalkulator: gra101.app, zakładka Przyszłość
 
-Hasztagi: `#e8 #klasowawigilia #8klasa #egzaminósmoklasisty #dc`
+Hasztagi: `#e8 #egzaminósmoklasisty #8klasa #wigilia #ciocia #dc`
 
-Dźwięk ✎: pstrykanie długopisu (`promo/dzwieki/` z gałęzi `plan-publikacji`) + ciche dzwoneczki z biblioteki aplikacji.
+Tytuł na YouTube: „Ciocia pyta o próbny. Plan B #e8”
 
-Kiedy: wtorek 22.12, 15:30–16:00 ✎ – po lekcjach, dzień klasowej wigilii. Zapas: środa 23.12, 12:00.
+Dźwięk ✎: spokojna kolęda instrumentalna z biblioteki aplikacji, z dźwiękiem łyżki o talerz na pierwszym slajdzie (jeśli nagranie, a nie zdjęcia).
 
-Uwaga: słowo „dzień otwarty” w grudniu brzmi wcześnie (dni otwarte są zwykle wiosną ✎). Dlatego slajd mówi „w kalendarzu”, nie „jutro idź”.
+Kiedy: niedziela 20.12, 18:00. Zapas: poniedziałek 21.12, 17:00.
 
-### Pomysł C – „Idziesz na wigilię? Fabryka pracuje bez ciebie” (film 10 s, czysty gameplay) – na przerwę
+### Pomysł B – „List do Mikołaja. Odpisuje Lisek” (film 20–25 s)
 
-Dlaczego: najtańszy (samo nagranie ekranu), pokazuje zasadę gry „bez presji” i pasuje do świąt. Fakt z gry: maszyny pracują offline do 8 h na pół gwizdka, a po powrocie gra pisze: „Gdy cię nie było, fabryka zrobiła … wiedzy. Nie musisz tu siedzieć non stop.” ✔ (`index.html:204–205`, `:1578`).
+Jednym zdaniem: ósmoklasista pisze list do Mikołaja z życzeniami na egzamin, ale odpisuje Lisek – lojalny wobec gracza, trochę cyniczny wobec systemu – i ostatnie życzenie, „101%”, okazuje się możliwe, tylko nie tam, gdzie się szuka.
 
-1. (0–2 s) Stukanie w zeszyt. Napis: „Idziesz na wigilię”
-2. Wyjście z gry (ekran główny telefonu). Napis: „Fabryka pracuje bez ciebie”
-3. Powrót po co najmniej minucie – widać komunikat „Gdy cię nie było…”. Napis: „Gra sama mówi: nie musisz tu siedzieć non stop.”
-4. Plansza: „gra101.app – za darmo, bez reklam”
+Wykonanie (ok. 45 min): nagranie z góry, kartka w kratkę. Życzenia pisane czarnym długopisem, odpowiedzi Liska czerwonym, innym charakterem pisma, z małym rysunkiem liska w rogu (może być krzywy – pasuje do gry). Każde życzenie i odpowiedź to osobne ujęcie po 3–4 s.
 
-Opis: „Gra, która nie każe siedzieć przy telefonie w święta. gra101.app” · `#e8 #święta #8klasa #gry #dc`
+1. (0–2 s) Nagłówek na kartce: „Drogi Mikołaju, w tym roku tylko 4 rzeczy:”
+2. „1. Żeby egzamin był łatwy.” → czerwonym: „Łatwego nie obiecam. Przewidywalny już jest – arkusze z poprzednich lat są jawne. – L.”
+3. „2. Żeby wiedzieć, ile mam punktów.” → „To masz w zasięgu ręki. Kalkulator, 30 sekund.”
+4. „3. Żeby nie musieć wybierać szkoły już teraz.” → „Nie musisz dziś. Plan może się jeszcze zmienić – to normalne.”
+5. „4. Żeby dostać 101%.” → dłuższa pauza, potem: „Da się. Tylko nie na egzaminie.”
+6. Plansza: zrzut finału z gry + „Misja 101%: gra101.app”
 
-Kiedy: czwartek 24.12, 11:00 ✎ – przed wigilią. To nie jest post „szkolny”, więc nie musi wyjść przed wtorkiem.
+Fakty: arkusze, odpowiedzi i zasady oceniania z lat poprzednich są publiczne, a egzamin co roku sprawdza te same umiejętności w podobny sposób ✔ ([O] PDF s. 8; stały opis arkusza w informatorach – `docs/fakty-2027.md`). Zdanie o zmianie planów – z `docs/research-motywacja.md` (główny przekaz w CLAUDE.md).
 
-Do nagrania: komunikat pokazuje się, gdy nieobecność trwa ponad 60 s i fabryka coś zrobiła (`index.html:1578`). Wystarczy mieć choć jedną maszynę i wyjść z gry na 2–3 minuty.
+Dlaczego to działa ✎: postać (Lisek) z wyraźnym głosem, rosnące życzenia od zwykłego do niemożliwego, a ostatnia odpowiedź otwiera pętlę, którą zamyka dopiero gra. Odpowiedzi Liska nie moralizują i nie każą – mówią, co jest możliwe.
+
+Opis:
+
+> Napisane do Mikołaja. Odpisał ktoś inny. Czwarte życzenie da się spełnić: gra101.app
+
+Hasztagi: `#e8 #listdomikołaja #8klasa #egzaminósmoklasisty #dc`
+
+Dźwięk ✎: skrobanie długopisu (nagranie na żywo) + ciche dzwoneczki z biblioteki; przed odpowiedzią na życzenie 4 – sekunda ciszy.
+
+Kiedy: wtorek 22.12, 15:30–16:00 ✎ – po ostatnich lekcjach. Zapas: środa 23.12, 12:00.
+
+### Pomysł C – „Gra, która cię wygania” (film 12 s, nagranie ekranu) – na przerwę
+
+Jednym zdaniem: zostawiasz fabrykę na całą wigilię i spodziewasz się straty jak w każdej grze, ale wracasz, a fabryka pracowała i jeszcze mówi, że nie musisz siedzieć przy telefonie.
+
+1. (0–2 s) Stukanie w zeszyt, napis: „24 grudnia, 15:58. Mama woła do stołu.”
+2. Napis na czarnym tle: „W każdej innej grze to oznacza stratę.”
+3. Napis: „Pięć godzin później.” (zegar / ekran telefonu)
+4. Powrót do gry, komunikat na ekranie: „Gdy cię nie było, fabryka zrobiła … wiedzy. Nie musisz tu siedzieć non stop.”
+5. Napis (puenta): „A po 45 minutach Lisek sam proponuje przerwę. Serio.”
+6. Plansza: „gra101.app – za darmo, bez reklam”
+
+Fakty: maszyny pracują offline do 8 h na pół gwizdka, komunikat po powrocie i przerwa co 45 min ✔ (`index.html:204–205`, `:1578`; CLAUDE.md). „Mama woła” – zamiennie „Ktoś woła do stołu”, jeśli autorka woli nie zakładać, kto gotuje.
+
+Opis: „Pierwsza gra, która nie chce całych twoich świąt. gra101.app” · `#e8 #święta #8klasa #gry #dc`
+
+Kiedy: czwartek 24.12, 11:00 ✎.
+
+Do nagrania: komunikat pokazuje się, gdy nieobecność trwa ponad 60 s i fabryka coś zrobiła (`index.html:1578`). Wystarczy mieć choć jedną maszynę i wyjść z gry na kilka minut. „Pięć godzin później” to napis – nie trzeba czekać pięciu godzin, ale liczba wiedzy będzie wtedy mniejsza niż po prawdziwych pięciu.
 
 ### Karuzela 3 („Liceum, technikum czy branżówka?”) – przesuwać czy nie?
 
 Nie przesuwałbym jej przed wtorek, jeśli powstanie pomysł A. Dwa posty z „ciocią” w odstępie dnia konkurują ze sobą, a karuzela 3 to treść „na wiosnę” (zapisania), która nie potrzebuje szkolnego nastroju ✎. Zostaje poniedziałek 28.12, 17:00, z opisem nawiązującym do świąt: „Ciocia pytała o szkołę? Tu różnice w 3 slajdach.”
 
+Uwaga według zasad z 1.0: karuzela 3 to też lista (liceum, technikum, branżówka – można przestawić). Najtańsza poprawka bez nowych plansz: opis jako mini-historia, np. „Ciocia: »A ty do liceum?« Ty: »Albo technikum. Albo branżówka. Z każdej można iść dalej – tu różnice.«”. Lepsza, ale droższa: nowa okładka z pytaniem, na które odpowiada dopiero ostatni slajd.
+
 Wyjątek: jeśli w weekend nie ma czasu na A, puść karuzelę 3 w poniedziałek 21.12 o 17:00 z opisem „Ciocia przy stole pyta…”. Jest gotowa (`promo/plansze/post3/` na gałęzi `plan-publikacji`), więc to najtańsze, co trafi przed przerwę.
 
 Kolejność, którą polecam:
 
-1. Nd 20.12, 18:00 – A (ciocia)
-2. Wt 22.12, ok. 15:30 – B (klasowa wigilia), jeśli starczy sił
-3. Czw 24.12, 11:00 – C (fabryka w święta), opcjonalnie
+1. Nd 20.12, 18:00 – A („Ciocia odkłada łyżkę”)
+2. Wt 22.12, ok. 15:30 – B („List do Mikołaja”), jeśli starczy sił
+3. Czw 24.12, 11:00 – C („Gra, która cię wygania”), opcjonalnie
 4. Pon 28.12, 17:00 – karuzela 3
 5. 7–10.01 – „120 punktów to dużo?” (patrz niżej)
 
@@ -144,4 +178,8 @@ Czym się wyróżnić ✎:
 - [PO] Prawo oświatowe, Dz.U. 2026 poz. 820 ✔ (za `docs/fakty-2027.md`)
 - [UOKiK-CMS] https://cms.law/en/pol/legal-updates/no-more-hidden-advertising-of-products-by-influencers-recommendations-of-the-polish-competition-authority-on-the-labelling-of-social-media-adverti ◐
 - [UOKiK-GP] https://www.gazetaprawna.pl/firma/artykuly/10936252,uokik-wytyczne-dla-influencerow-tresci-reklamowe.html ◐
+- [TOK] https://tokcount.com/blog/scripting-for-retentive-attention-using-the-narrative-open-loop-strategy ◐ (otwarta pętla, puenta na końcu)
+- [SOC] https://www.socialync.io/blog/short-form-video-structure-guide-2026.md ◐ (hak – treść – puenta)
+- [SI] https://www.socialinsider.io/blog/tiktok-carousel ◐ (karuzele, puenta na ostatnim slajdzie)
+- [RAMD] https://creators.ramd.am/creator-school/how-to-create-a-great-carousel-for-tiktok-and-instagram ◐ (slajd 2 najmocniejszy)
 - Inne kalkulatory: https://calcforlife.com/pl/kalkulator-punktow-do-liceum/, https://www.otouczelnie.pl/kalkulator/osmoklasista ◐
