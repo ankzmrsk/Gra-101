@@ -103,6 +103,40 @@ Nagrywanie krok po kroku (ok. 1–1,5 h, telefon):
 5. Zanim wrzucisz: obejrzeć raz bez dźwięku i sprawdzić, czy każdą linijkę da się przeczytać do końca. Jeśli nie – wydłużyć tę linijkę, nie skracać tekstu.
 6. Ten sam plik do TikToka i YouTube Shorts, przypięty komentarz: „gra101.app – kalkulator w zakładce Przyszłość. Za darmo, bez reklam, bez konta.”
 
+#### Wersja ze zdjęcia z Pexels + Adobe Firefly (21.12.2026, decyzja autorki)
+
+Zamiast nagrywać stół: zdjęcie z góry z Pexels (stół świąteczny, ręce bez twarzy) zamienione w krótkie klipy w Adobe Firefly (obraz → wideo), tekst dodany w Premiere / Premiere Rush / Adobe Express.
+
+Kadr (zrobiłem): `promo/film-a/kadr-9x16-pierwsza-klatka.jpg` – środkowy pas zdjęcia przycięty do 9:16 (882 × 1568 px). Dlaczego ten pas:
+
+- u góry ręce trzymające ciasto = kuzynka; na dole puste miejsce z talerzem = „ty” – dialog ma kierunek: dymki kuzynki z góry, twoje z dołu,
+- poza kadrem zostaje pieczeń z lewej. Mięso na wigilijnym stole w Polsce zauważy każde dziecko i komentarze pójdą w tę stronę ✎,
+- poza kadrem jest też telefon z prawej (zdjęcie jedzenia na ekranie) – nie jest potrzebny.
+
+Zdjęcie nadal nie wygląda jak polska wigilia (brak barszczu, pierogów, opłatka; granaty, szparagi). Tekst filmu jedzenia nie wymienia, więc to nie błąd, tylko mniejsze „to u mnie” ✎. Najtańsza poprawka: w Photoshopie (Generative Fill) dodać opłatek na dolnym talerzu – „ty” ma opłatek, to jeden polski sygnał. Albo sfotografować prawdziwy opłatek i wkleić.
+
+Licencja Pexels ◐ (z pamięci, strony pexels.com nie otwierałem): wolno używać za darmo i przerabiać bez podawania autora; nie wolno sprzedawać niezmienionej kopii ani sugerować, że osoby ze zdjęcia popierają produkt. Na zdjęciu są tylko ręce – moim zdaniem w porządku. Warto zapisać link do strony zdjęcia na wypadek pytań.
+
+Czytelność tekstu: sprawdziłem na kadrze – `promo/film-a/podglad-tekstu.jpg`. Na zdjęciu tekst bez tła ginie (ciepłe, jasne kolory, świece). Działa biały dymek jak kartka (#FFFDF5) z czarną ramką 6 px i twardym czarnym cieniem przesuniętym w prawo w dół – jak w grze. Czcionka Patrick Hand (`fonts/` w repo, licencja OFL; w Adobe Fonts jej raczej nie ma ◐ – w Express można wgrać własną czcionkę tylko w planie Premium ◐; zamiennik: dowolna odręczna z polskimi znakami). Rozmiar ok. 64 px na kadrze 1080 × 1920, etykieta „kuzynka:” czerwona, „ty:” czarna. Dymki kuzynki na wysokości ok. 620–880 px (nie zasłaniają jej rąk), twoje ok. 1150–1300 px – nad strefą opisu TikToka (dolne ok. 20% ekranu ✎).
+
+Firefly – ustawienia ◐ [FF]: obraz → wideo, pierwsza klatka = `kadr-9x16-pierwsza-klatka.jpg`, proporcje 9:16, 1080p. Ruch kamery: statyczny (bez zoomu, bez „handheld”). Długości klipu nie znalazłem w pomocy Adobe – jeśli klip wyjdzie krótszy niż potrzeba, zwolnić go w Premiere do 60–70% (płomienie świec w zwolnieniu wyglądają naturalnie) albo zatrzymać ostatnią klatkę.
+
+Prompty (po angielsku – modele zwykle lepiej je rozumieją ✎). Wszystkie z tej samej pierwszej klatki, żeby stół się nie zmieniał między klipami. Każdy wygenerować 2–3 razy i wybrać wersję z najmniej „rozpływającymi się” palcami.
+
+Klip 1 – linijki 1–3 (kuzynka pyta):
+
+> Static overhead top-down shot, locked-off camera, no camera movement. The two hands at the top of the frame slowly set the pie dish down on the table, then rest still next to it. Candle flames flicker gently. Everything else stays perfectly still. Realistic, warm evening light. No new objects, no text, no faces, no people entering the frame.
+
+Klip 2 – linijki 4–7 (ty dopytujesz):
+
+> Static overhead top-down shot, locked-off camera. A single hand slowly enters from the bottom edge of the frame and rests on the table beside the empty plate at the bottom. Candle flames flicker gently. The hands at the top stay still. Realistic, warm evening light. No new objects, no text, no faces.
+
+Klip 3 – linijki 8–11 (pauza i puenta): bez Firefly. Ostatnia klatka klipu 2 jako stop-klatka + w Premiere powolne przybliżenie (skala 100 → 115% przez ok. 6 s) na dolny talerz. Pauza przed „…to 14 punktów” robi napięcie, a przybliżenie jest pewniejsze niż kolejna ręka od AI.
+
+Plansza (1,5 s): zrzut kalkulatora z gry + „Ile masz punktów? gra101.app”.
+
+Oznaczenie AI: TikTok wymaga oznaczania realistycznych treści z AI i sam oznacza pliki z metadanymi Content Credentials (C2PA), które Adobe Firefly dodaje do plików ◐ [TT-AI]. Etykiety nadanej automatycznie nie da się zdjąć. Moja rada: przy publikacji samemu włączyć „Treść wygenerowana przez AI” w TikToku i odpowiednie pole w YouTube Studio ✎ – to uczciwe, tanie i zgodne z tym, że gra „sprawdza, nie ściemnia”. Etykieta zapewne nieco obniży zaufanie części widzów ✎, ale ukrycie jej i automatyczne oznaczenie byłoby gorsze.
+
 ### Film B – „Adres nie ma znaczenia” (film 12–15 s) – zapasowy albo drugi
 
 Jednym zdaniem: to samo „aha” bez dialogu, w samych obrazach – krótsze i łatwiejsze do nagrania, za to mniej ciepłe.
@@ -197,4 +231,6 @@ Czym się wyróżnić ✎:
 - [STANTON] https://www.ted.com/talks/andrew_stanton_the_clues_to_a_great_story, https://fs.blog/2014/11/andrew-stanton-a-great-story/ ◐
 - [DICKS] https://www.artofmanliness.com/articles/how-to-tell-better-stories/, https://www.supersummary.com/storyworthy/summary/ ◐
 - [HOYOS] https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/, https://podcast.creatorscience.com/jenny-hoyos/, https://vidiq.com/blog/post/how-jenny-hoyos-gets-10m-views-per-youtube-short ◐
+- [FF] Adobe Firefly – obraz → wideo, proporcje, ruch kamery: https://helpx.adobe.com/firefly/work-with-audio-and-video/work-with-video/generate-videos-using-images.html ◐ (z wyników wyszukiwania, strony nie otwierałem)
+- [TT-AI] TikTok – treści z AI i Content Credentials: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content, https://newsroom.tiktok.com/partnering-with-our-industry-to-advance-ai-transparency-and-literacy ◐ (komunikat z 2024 r.)
 - Inne kalkulatory: https://calcforlife.com/pl/kalkulator-punktow-do-liceum/, https://www.otouczelnie.pl/kalkulator/osmoklasista ◐
