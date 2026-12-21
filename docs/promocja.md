@@ -121,6 +121,8 @@ Czytelność tekstu: sprawdziłem na kadrze – `promo/film-a/podglad-tekstu.jpg
 
 Firefly – ustawienia ◐ [FF]: obraz → wideo, pierwsza klatka = `kadr-9x16-pierwsza-klatka.jpg`, proporcje 9:16, 1080p. Ruch kamery: statyczny (bez zoomu, bez „handheld”). Długości klipu nie znalazłem w pomocy Adobe – jeśli klip wyjdzie krótszy niż potrzeba, zwolnić go w Premiere do 60–70% (płomienie świec w zwolnieniu wyglądają naturalnie) albo zatrzymać ostatnią klatkę.
 
+Wybór modelu w Firefly (21.12.2026, lista ze zrzutu autorki): wielu wersji z listy (Kling 4.x, Gemini Omni Flash, Seedance 2.x, Flux 3 Video, HUMAIN, Ray3.2) nie znam – są nowsze niż moja wiedza, rankingów w tej sesji nie sprawdzałem. Rada ✎: (1) pierwsze próby na Veo 3.1 Lite (najtańszy wariant z tej rodziny – do sprawdzenia promptu), (2) najlepszą wersję wygenerować na Veo 3.1 Fast albo najnowszym Klingu bez dopisku „Preview” i porównać dłonie. Firefly Video jest „commercially safe” (trenowany na licencjonowanych materiałach), ale dla niekomercyjnego filmu to nie przesądza. Veo potrafi dodawać dźwięk – wyciszyć, dźwięk dokładamy sami. Edycję zdjęcia (opłatek) robi się modelem obrazkowym, np. Gemini Nano Banana: wgrać kadr 9:16 i ustawić proporcje 9:16, nie 1:1.
+
 Prompty (po angielsku – modele zwykle lepiej je rozumieją ✎). Wszystkie z tej samej pierwszej klatki, żeby stół się nie zmieniał między klipami. Każdy wygenerować 2–3 razy i wybrać wersję z najmniej „rozpływającymi się” palcami.
 
 Klip 1 – linijki 1–3 (kuzynka pyta):
