@@ -123,6 +123,17 @@ Firefly – ustawienia ◐ [FF]: obraz → wideo, pierwsza klatka = `kadr-9x16-p
 
 Wybór modelu w Firefly (21.12.2026, lista ze zrzutu autorki): wielu wersji z listy (Kling 4.x, Gemini Omni Flash, Seedance 2.x, Flux 3 Video, HUMAIN, Ray3.2) nie znam – są nowsze niż moja wiedza, rankingów w tej sesji nie sprawdzałem. Rada ✎: (1) pierwsze próby na Veo 3.1 Lite (najtańszy wariant z tej rodziny – do sprawdzenia promptu), (2) najlepszą wersję wygenerować na Veo 3.1 Fast albo najnowszym Klingu bez dopisku „Preview” i porównać dłonie. Firefly Video jest „commercially safe” (trenowany na licencjonowanych materiałach), ale dla niekomercyjnego filmu to nie przesądza. Veo potrafi dodawać dźwięk – wyciszyć, dźwięk dokładamy sami. Edycję zdjęcia (opłatek) robi się modelem obrazkowym, np. Gemini Nano Banana: wgrać kadr 9:16 i ustawić proporcje 9:16, nie 1:1.
 
+Długości (21.12.2026; liczone z tempa czytania ok. 3 słów na sekundę ✎):
+
+| Klip | Linijki | Czas na ekranie | Co generować |
+|---|---|---|---|
+| 1 | 1 (2 s), 2 (2,5 s), 3 (3,5 s) | 8 s | 8 s (Veo 3.1: najdłuższa opcja to zapewne 8 s ◐) |
+| 2 | 4 (1,5 s), 5 (3,5 s), 6 (1,5 s), 7 (3 s) | 9,5 s | 8 s; brakujące 1,5 s – zwolnić do ok. 85% albo przedłużyć ostatnią klatkę |
+| 3 | 8 (2 s), cisza (1 s), 9 (2 s), 10 (3,5 s), 11 (3 s) | 11,5 s | nic – stop-klatka z końca klipu 2 + przybliżenie 100 → 115% |
+| plansza | gra101.app | 1,5 s | zrzut z gry |
+
+Razem ok. 30,5 s.
+
 Prompty (po angielsku – modele zwykle lepiej je rozumieją ✎). Wszystkie z tej samej pierwszej klatki, żeby stół się nie zmieniał między klipami. Każdy wygenerować 2–3 razy i wybrać wersję z najmniej „rozpływającymi się” palcami.
 
 Klip 1 – linijki 1–3 (kuzynka pyta):
