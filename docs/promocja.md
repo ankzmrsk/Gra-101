@@ -92,7 +92,16 @@ Tytuł na YouTube: „Do liceum z adresu? Nie. #e8”
 
 Dźwięk ✎: prawdziwe dźwięki stołu (sztućce, talerze) nagrane razem z ujęciami + bardzo cicho kolęda instrumentalna z biblioteki. Opcjonalnie dwa głosy syntezatora mowy z TikToka (kuzynka i ty) ◐ – nie sprawdzałem, czy polskie głosy są teraz dostępne. Między 8 a 9 sekunda ciszy.
 
-Kiedy: niedziela 20.12, 18:00. Zapas: poniedziałek 21.12, 17:00.
+Kiedy (aktualizacja 21.12.2026 – autorka zatwierdziła punkt wyjścia): poniedziałek 21.12, 17:00–18:00, jeśli film zdąży powstać; inaczej wtorek 22.12, 15:30–16:00 (po ostatnich lekcjach). Po 22.12 film nadal ma sens do Wigilii (tekst dzieje się przy stole), ale traci „szkolny” moment ✎.
+
+Nagrywanie krok po kroku (ok. 1–1,5 h, telefon):
+
+1. Ujęcia (pion, 5–6 sztuk po 4–5 s, telefon nieruchomo albo oparty o kubek): barszcz z łyżką, pierogi, dłoń z opłatkiem, choinka albo światełka, talerz z widelcem – ręka odkłada widelec, telefon na obrusie. Bez twarzy, bez okien z widokiem na ulicę, bez rzeczy z nazwiskiem. Wystarczy namiastka stołu: obrus, świeca, jedno danie.
+2. Zrzut ekranu z gry: zakładka Przyszłość, kalkulator (ostatnie ujęcie, 1,5 s).
+3. CapCut albo edytor TikToka: ułożyć ujęcia w kolejności z tabeli, przy każdym linijka tekstu. Etykiety „kuzynka:” i „ty:” w dwóch kolorach (np. kuzynka – czerwony jak długopis nauczyciela, ty – czarny), tekst wysoko, żeby nie zasłaniał go opis TikToka.
+4. Tempo: ok. 2,5 s na linijkę, linijki 4 i 6 („To jak przyjmują?”, „Jakich punktów?”) – 1,5 s. Między 8 a 9 sekunda ciszy. Po linijce 11 od razu plansza – nic więcej.
+5. Zanim wrzucisz: obejrzeć raz bez dźwięku i sprawdzić, czy każdą linijkę da się przeczytać do końca. Jeśli nie – wydłużyć tę linijkę, nie skracać tekstu.
+6. Ten sam plik do TikToka i YouTube Shorts, przypięty komentarz: „gra101.app – kalkulator w zakładce Przyszłość. Za darmo, bez reklam, bez konta.”
 
 ### Film B – „Adres nie ma znaczenia” (film 12–15 s) – zapasowy albo drugi
 
@@ -112,7 +121,7 @@ Opis: „Adres był ważny tylko raz. gra101.app” · `#e8 #8klasa #egzaminósm
 
 Dźwięk ✎: jeden spokojny utwór fortepianowy z biblioteki, cisza na ujęciu 3.
 
-Kiedy: wtorek 22.12, 15:30–16:00 (po ostatnich lekcjach) albo zamiast A, jeśli nie będzie ujęć stołu.
+Kiedy: zamiast A, jeśli nie będzie ujęć stołu. Jeśli A wyjdzie, B nie wrzucać w tym samym tygodniu – to ta sama myśl; można go użyć w styczniu jako przypomnienie przed odcinkiem o progach.
 
 ### Co dalej – seria zamiast pojedynczych filmów
 
@@ -138,8 +147,8 @@ Plansze są gotowe: `promo/plansze/post3/` na gałęzi `plan-publikacji`.
 
 Kolejność, którą polecam:
 
-1. Nd 20.12, 18:00 – film A („Przecież blisko”)
-2. Wt 22.12, ok. 15:30 – film B („Adres nie ma znaczenia”), jeśli starczy sił
+1. Pon 21.12, 17:00–18:00 albo wt 22.12, 15:30 – film A („Przecież blisko”)
+2. Film B – tylko zamiast A (patrz wyżej)
 3. Pon 28.12, 17:00 – karuzela 3
 4. 7–10.01 – „120 punktów to dużo?” (patrz niżej)
 
