@@ -136,9 +136,11 @@ Razem ok. 30,5 s.
 
 Prompty (po angielsku – modele zwykle lepiej je rozumieją ✎). Wszystkie z tej samej pierwszej klatki, żeby stół się nie zmieniał między klipami. Każdy wygenerować 2–3 razy i wybrać wersję z najmniej „rozpływającymi się” palcami.
 
-Klip 1 – linijki 1–3 (kuzynka pyta):
+Klip 1 – linijki 1–3 (kuzynka pyta). Wersja 2 (21.12.2026): w wersji 1 model uznał, że osoba stoi i podaje ciasto, więc odeszła od stołu. Teraz osoba siedzi, cały czas jest w kadrze, a ruch jest minimalny. Opisy pozytywne („stays seated”), bo zakazy („no…”) modele często ignorują ✎.
 
-> Static overhead top-down shot, locked-off camera, no camera movement. The two hands at the top of the frame slowly set the pie dish down on the table, then rest still next to it. Candle flames flicker gently. Everything else stays perfectly still. Realistic, warm evening light. No new objects, no text, no faces, no people entering the frame.
+> Static overhead top-down shot of a dinner table, locked-off camera. At the top edge of the frame a person is sitting on a chair at the table, leaning slightly forward, with both forearms resting on the table. They stay seated in the same place for the whole clip, their torso and arms always visible at the top edge. Their hands rest on the rim of the pie dish and gently slide it a few centimetres closer, then stay relaxed on the table. Candle flames flicker softly. The rest of the table stays exactly as in the first frame. Calm, slow, realistic, warm evening light.
+
+Jeśli osoba dalej się rusza za bardzo: wgrać ten sam kadr także jako ostatnią klatkę (last frame / end frame, jeśli model ją ma). Wtedy model musi wrócić do pozycji z początku, więc nie może wyprowadzić osoby z kadru ◐ (w Firefly dodanie ostatniej klatki wyłącza ruch kamery – to nam nie przeszkadza).
 
 Klip 2 – linijki 4–7 (ty dopytujesz):
 
