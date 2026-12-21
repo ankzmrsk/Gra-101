@@ -222,7 +222,7 @@ Plansze są gotowe: `promo/plansze/post3/` na gałęzi `plan-publikacji`.
 
 Kolejność, którą polecam:
 
-1. Pon 21.12, 17:00–18:00 albo wt 22.12, 15:30 – film A („Przecież blisko”)
+1. Śr 23.12, ok. 18:00 – film A („Przecież blisko”, wersja z Firefly, v2). Zmiana 21.12.2026 (autorka): film dzieje się przy domowej wigilii, więc ma wyjść tuż przed nią, a nie przed klasową. Środa wieczór daje TikTokowi kilkanaście godzin na rozpędzenie filmu przed 24.12, a temat żyje do 26.12 (wizyty u rodziny) ✎. Zapas: czw 24.12, ok. 10:00. We wtorek 22.12 nic – film B niesie tę samą myśl i zjadłby zasięg filmu A.
 2. Film B – tylko zamiast A (patrz wyżej)
 3. Pon 28.12, 17:00 – karuzela 3
 4. 7–10.01 – „120 punktów to dużo?” (patrz niżej)
