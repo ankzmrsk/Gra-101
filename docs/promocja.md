@@ -65,7 +65,7 @@ Forma: format „kuzynka: / ty:”, znany z TikToka. Na ekranie stół wigilijny
 
 | # | Ujęcie | Tekst |
 |---|---|---|
-| 1 (0–1 s) | barszcz, łyżka | kuzynka: „Do której szkoły idziesz po ósmej?” |
+| 1 (0–1 s) | barszcz, łyżka | kuzynka: „Do której szkoły idziesz po ósmej?” (wersja 1 – aktualna wersja dialogu niżej, w części o Firefly) |
 | 2 | pierogi | ty: „Do tej w mieście. Blisko. Jak do podstawówki.” |
 | 3 | opłatek w dłoni | kuzynka: „Do podstawówki wzięli cię z adresu. Tam adres nic nie daje.” |
 | 4 | ten sam kadr | ty: „To jak przyjmują?” |
@@ -123,16 +123,38 @@ Firefly – ustawienia ◐ [FF]: obraz → wideo, pierwsza klatka = `kadr-9x16-p
 
 Wybór modelu w Firefly (21.12.2026, lista ze zrzutu autorki): wielu wersji z listy (Kling 4.x, Gemini Omni Flash, Seedance 2.x, Flux 3 Video, HUMAIN, Ray3.2) nie znam – są nowsze niż moja wiedza, rankingów w tej sesji nie sprawdzałem. Rada ✎: (1) pierwsze próby na Veo 3.1 Lite (najtańszy wariant z tej rodziny – do sprawdzenia promptu), (2) najlepszą wersję wygenerować na Veo 3.1 Fast albo najnowszym Klingu bez dopisku „Preview” i porównać dłonie. Firefly Video jest „commercially safe” (trenowany na licencjonowanych materiałach), ale dla niekomercyjnego filmu to nie przesądza. Veo potrafi dodawać dźwięk – wyciszyć, dźwięk dokładamy sami. Edycję zdjęcia (opłatek) robi się modelem obrazkowym, np. Gemini Nano Banana: wgrać kadr 9:16 i ustawić proporcje 9:16, nie 1:1.
 
-Długości (21.12.2026; liczone z tempa czytania ok. 3 słów na sekundę ✎):
+Dialog – wersja 2 (21.12.2026). Autorka: wersja 1 była sztywna i niezrozumiała. Co poprawiłem: „po ósmej” dało się przeczytać jak godzinę – teraz „po podstawówce”; „wzięli cię z adresu” to język urzędu – teraz „rejon”, słowo, które dzieci znają ze szkoły rejonowej ✎; jedna myśl na linijkę; „trója” zamiast „czwórki” – różnica 8 → 14 punktów robi większe „aha”; puenta to żart z ciastem, które kuzynka przysunęła w klipie 1 (rzecz pokazana na początku wraca na końcu), a nie zdanie do zrozumienia.
 
-| Klip | Linijki | Czas na ekranie | Co generować |
+| # | Kto | Tekst | Czas |
 |---|---|---|---|
-| 1 | 1 (2 s), 2 (2,5 s), 3 (3,5 s) | 8 s | 8 s (Veo 3.1: najdłuższa opcja to zapewne 8 s ◐) |
-| 2 | 4 (1,5 s), 5 (3,5 s), 6 (1,5 s), 7 (3 s) | 9,5 s | 8 s; brakujące 1,5 s – zwolnić do ok. 85% albo przedłużyć ostatnią klatkę |
-| 3 | 8 (2 s), cisza (1 s), 9 (2 s), 10 (3,5 s), 11 (3 s) | 11,5 s | nic – stop-klatka z końca klipu 2 + przybliżenie 100 → 115% |
-| plansza | gra101.app | 1,5 s | zrzut z gry |
+| 1 | kuzynka | „Gdzie idziesz po podstawówce?” | 1,5 s |
+| 2 | ty | „Tam, gdzie wszyscy. Do tej w mieście, blisko mam.” | 3 s |
+| 3 | kuzynka | „Wiesz, że tam nie biorą z rejonu?” | 3 s |
+| 4 | ty | „…a jak?” | 1,5 s |
+| 5 | kuzynka | „Za punkty. Jak chętnych jest więcej niż miejsc.” | 2,5 s |
+| 6 | ty | „Jakie punkty? Z egzaminu?” | 1,5 s |
+| 7 | kuzynka | „Połowa z egzaminu. Połowa ze świadectwa.” | 2,5 s |
+| 8 | ty | „Czekaj. Czyli moja trója z matmy…” | 2,5 s |
+| – | cisza | – | 1 s |
+| 9 | kuzynka | „…to 8 punktów. Czwórka – 14.” | 2,5 s |
+| 10 | ty | „…” | 1,5 s |
+| 11 | kuzynka | „Spokojnie. Jest grudzień. Świadectwo masz w czerwcu.” | 3 s |
+| 12 | ty | „Dobra. To najpierw ciasto.” | 2 s |
+| plansza | – | „Ile masz punktów? gra101.app” | 1,5 s |
 
-Razem ok. 30,5 s.
+Fakty: 3 i 5 – szkoła podstawowa przyjmuje z obwodu z urzędu, liceum, technikum i branżówka prowadzą rekrutację, a punkty liczą się, gdy kandydatów jest więcej niż miejsc ✔ [PO] art. 130, 133, 134 ust. 2 („rejon” to potoczna nazwa obwodu); 7 – ✔ [R] § 3–7 i [PO] art. 134 ust. 2; 9 – dostateczny 8, dobry 14 ✔ [R] § 4; 11 – zajęcia kończą się w najbliższy piątek po 20 czerwca (w 2027 r. 25.06) ✔ [ORS] § 2 ust. 1, a oceny liczone w rekrutacji to oceny „wymienione na świadectwie ukończenia” ✔ [PO] art. 134 ust. 2 pkt 2.
+
+Podział na klipy:
+
+| Klip | Linijki | Na ekranie | Skąd |
+|---|---|---|---|
+| 1 | 1–3 | 7,5 s | Firefly, 8 s (zrobiony) |
+| 2 | 4–7 | 8 s | Firefly, 8 s (zrobiony) |
+| stop-klatka | 8–10 (z ciszą) | 7,5 s | ostatnia klatka klipu 2, przybliżenie 100 → 115% na dolny talerz |
+| 3 | 11–12 | 5 s | Firefly, 6–8 s, przyciąć |
+| plansza | – | 1,5 s | zrzut z gry |
+
+Razem ok. 29,5 s.
 
 Prompty (po angielsku – modele zwykle lepiej je rozumieją ✎). Wszystkie z tej samej pierwszej klatki, żeby stół się nie zmieniał między klipami. Każdy wygenerować 2–3 razy i wybrać wersję z najmniej „rozpływającymi się” palcami.
 
@@ -146,7 +168,11 @@ Klip 2 – linijki 4–7 (ty dopytujesz):
 
 > Static overhead top-down shot, locked-off camera. A single hand slowly enters from the bottom edge of the frame and rests on the table beside the empty plate at the bottom. Candle flames flicker gently. The hands at the top stay still. Realistic, warm evening light. No new objects, no text, no faces.
 
-Klip 3 – linijki 8–11 (pauza i puenta): bez Firefly. Ostatnia klatka klipu 2 jako stop-klatka + w Premiere powolne przybliżenie (skala 100 → 115% przez ok. 6 s) na dolny talerz. Pauza przed „…to 14 punktów” robi napięcie, a przybliżenie jest pewniejsze niż kolejna ręka od AI.
+Klip 3 – linijki 11–12 (puenta z ciastem). Pierwsza klatka = ostatnia klatka klipu 2 (zrzut, jak przy klipie 2). Nie wgrywać ostatniej klatki – ciasto ma się przesunąć.
+
+> Static overhead top-down shot of a dinner table, locked-off camera. The person sitting at the top edge stays seated the whole time. With both hands they slowly slide the pie dish down the left side of the table toward the empty plate at the bottom of the frame. A hand at the bottom edge reaches in and takes hold of the pie dish. Candle flames flicker softly. Everything else on the table stays in place. Calm, slow, realistic, warm evening light.
+
+Plan B, jeśli AI przewraca świece albo ciasto „przenika” przez stroik: bez generowania – stop-klatka i szybkie przybliżenie na ciasto przy linijce 12. Żart i tak niesie tekst.
 
 Plansza (1,5 s): zrzut kalkulatora z gry + „Ile masz punktów? gra101.app”.
 
