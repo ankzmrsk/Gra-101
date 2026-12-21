@@ -84,11 +84,23 @@ Dlaczego tak, a nie inaczej: zaczynamy od zdania, które widz mógłby powiedzie
 
 Opis:
 
-> Do podstawówki wzięli cię z adresu. Do następnej szkoły – nie. Kalkulator punktów: gra101.app (za darmo, bez reklam, bez konta)
+> Do podstawówki był rejon. Po ósmej klasie go nie ma. Ile masz punktów? gra101.app – za darmo, bez reklam, bez konta
+
+(Opis zmieniony 21.12.2026 pod dialog v2 – „rejon” zamiast „adresu”.)
 
 Hasztagi: `#e8 #8klasa #egzaminósmoklasisty #wigilia #rekrutacja2027 #dc`
 
-Tytuł na YouTube: „Do liceum z adresu? Nie. #e8”
+Publikacja – lista kontrolna (21.12.2026):
+
+1. TikTok: plik `film-a-v2.mp4` z galerii (bez muzyki w pliku). Muzykę dodać w TikToku – z jego biblioteki (konto osobiste ma dostęp do pełnej biblioteki muzyki, firmowe tylko do „komercyjnej” ◐). Głośność: dodany dźwięk ok. 20–30%, oryginalny (pstryknięcia) 100% ✎.
+2. Okładka: klatka z dymkiem „Wiesz, że tam nie biorą z rejonu?” (ok. 5–7 s).
+3. Opis i hasztagi jak wyżej.
+4. Więcej opcji: kto może oglądać – wszyscy; Duet i Stitch – wyłączone; „Treść wygenerowana przez AI” – włączone; komentarze – zostają z filtrem (ustawienie konta).
+5. Planowanie: jeśli aplikacja pozwala – „Zaplanuj” na śr 23.12, 18:00; jeśli nie – TikTok Studio w przeglądarce albo ręcznie o 18:00 ◐.
+6. Po publikacji: komentarz „gra101.app – kalkulator w zakładce Przyszłość. Za darmo, bez reklam, bez konta.” i przypiąć.
+7. YouTube Shorts: ten sam plik bez muzyki; muzykę dodać w edytorze Shorts z biblioteki YouTube. Piosenki z TikToka nie wklejać do pliku – na YouTube zgłosi ją Content ID (wyciszenie albo blokada w części krajów) ◐. Tytuł: „Do liceum z rejonu? Nie. #e8”. „Przeznaczony dla dzieci”: nie (patrz `plan-publikacji.md`, 2.5). Treści zmienione lub syntetyczne: tak. Komentarze: wstrzymywane do sprawdzenia.
+
+Tytuł na YouTube: „Do liceum z rejonu? Nie. #e8”
 
 Dźwięk ✎: prawdziwe dźwięki stołu (sztućce, talerze) nagrane razem z ujęciami + bardzo cicho kolęda instrumentalna z biblioteki. Opcjonalnie dwa głosy syntezatora mowy z TikToka (kuzynka i ty) ◐ – nie sprawdzałem, czy polskie głosy są teraz dostępne. Między 8 a 9 sekunda ciszy.
 
