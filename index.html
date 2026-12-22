@@ -870,7 +870,7 @@ function finalBox(){
   if (finalDone()){
     const dr = (drogi.find(d => d[0] === f.droga) || [])[1];
     const plan = [dr, typeof f.prog === 'number' ? `cel: ${f.prog} pkt` : '', typeof f.dzien === 'string' ? 'dzień otwarty: ' + new Date(f.dzien + 'T12:00').toLocaleDateString('pl-PL', {day:'numeric', month:'long'}) : ''].filter(Boolean).join(' · ');
-    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. ${finalFull() ? 'Licznik pokazuje 101%.' : 'Licznik pokaże 101%, gdy dojdziesz do końca fabryki.'} Ten jeden procent to twoja przewaga: ${f.droga === 'nie' ? 'wiesz, jak szukać.' : 'wiesz, dokąd idziesz.'} Tego nie mierzy żaden arkusz. Egzamin to drzwi, nie cel. Mózg dojrzewa mniej więcej do 21.–25. roku życia – masz czas na zmiany.</div>
+    return h + `${plan ? `<div style="font-size:20px">Twój plan: ${plan}</div>` : ''}${typeof S.final.dzien === 'string' && S.final.dzien >= isoDay(new Date()) ? KAL_BTN : ''}<div class="hint">Zrobione. ${finalFull() ? 'Licznik pokazuje 101%.' : 'Licznik pokaże 101%, gdy dojdziesz do końca fabryki.'} Ten jeden procent to twoja przewaga: ${f.droga === 'nie' ? 'wiesz, jak szukać.' : 'wiesz, dokąd idziesz.'} Tego nie mierzy żaden arkusz. Egzamin to drzwi, nie cel.</div>
       <button class="report" data-final="reset">zmień plan</button></div>`;
   }
   h += `<div class="hint">Arkusz mierzy do 100%. Ostatni procent to wybór, co dalej. Trzy kroki.</div>`;
