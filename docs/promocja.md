@@ -291,3 +291,25 @@ Czym się wyróżnić ✎:
 - [FF] Adobe Firefly – obraz → wideo, proporcje, ruch kamery: https://helpx.adobe.com/firefly/work-with-audio-and-video/work-with-video/generate-videos-using-images.html ◐ (z wyników wyszukiwania, strony nie otwierałem)
 - [TT-AI] TikTok – treści z AI i Content Credentials: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content, https://newsroom.tiktok.com/partnering-with-our-industry-to-advance-ai-transparency-and-literacy ◐ (komunikat z 2024 r.)
 - Inne kalkulatory: https://calcforlife.com/pl/kalkulator-punktow-do-liceum/, https://www.otouczelnie.pl/kalkulator/osmoklasista ◐
+
+## 4. Kalendarz tematów – co działo się w roku 2025/2026 (22.12.2026)
+
+Cel: wiedzieć, w które dni dzieci same szukają danego tematu, i publikować wtedy, a nie losowo.
+
+Jak sprawdzałem: Google Trends i statystyki odsłon Wikipedii były najlepszym źródłem, ale z kontenera nie działają (Trends uznaje zapytania za automat i odsyła do captchy, Wikipedia odpowiada „za dużo zapytań”). Zamiast tego przejrzałem, o czym w danych dniach pisały portale (Eska, SE, Interia, RMF), bo piszą pod to, czego ludzie szukają ◐. To przybliżenie, nie pomiar.
+
+Co z tego wynika (rok 2025/2026):
+
+| Kiedy | Co się działo | Temat dla nas |
+|---|---|---|
+| 12–14.01.2026 | próbny CKE był wtedy w styczniu (w tym roku w grudniu) ◐ | w 2027 tego okna nie ma – próbny już był |
+| koniec stycznia | kurator mazowiecki ogłosił terminy rekrutacji 29.01.2026 ◐ | luty: „Kiedy składasz wniosek do szkoły” |
+| marzec–kwiecień | dni otwarte (np. Grodzisk Maz. i Milanówek: 26.03 i 22.04.2026; Katowice: 18.03–28.04) ◐ | marzec: „Dzień otwarty: o co zapytać” |
+| tuż przed egzaminem i w nocy przed nim | „przecieki” – największy szczyt wyszukiwań ✔ (już w `plan-publikacji.md`) | „Przecieków nie ma, arkusze z lat poprzednich są” – powtórka karuzeli 1 |
+| dni egzaminu (11–13.05.2026) | „co było na egzaminie”, emocje: „Ja w matematykę nie potrafię”, polski „trudniej niż rok temu”, angielski „łatwizna” ◐ | po matmie: przekaz z gry – „nie umiem matmy” to często etap, nie wyrok (z `research-motywacja.md`) |
+| 14–27.05.2026 | wnioski do szkół na Mazowszu (przykład powiatu pruszkowskiego) ◐ | 12.05: „I co dalej? Za dwa dni wnioski” – po sprawdzeniu terminów 2027 u kuratora |
+| 3.07.2026 | wyniki egzaminu ✔ (w 2027: 6.07 ✔) | poza planem do maja |
+
+Jak autorka może sprawdzić to dokładniej (telefon, 15 min): trends.google.com w przeglądarce → kraj Polska → zakres „niestandardowy”: 1.09.2025–15.07.2026 → porównać frazy: „egzamin ósmoklasisty”, „progi punktowe”, „dni otwarte”, „kalkulator punktów”, „liceum czy technikum”. Wykres pokaże tygodnie szczytów. Zrzut ekranu wystarczy – nanoszę go na tablicę.
+
+Źródła: wyniki wyszukiwania z 22.12.2026 – m.in. https://www.eska.pl/news/edukacja/probny-egzamin-osmoklasisty-matematyka-2026-arkusze-cke-jakie-byly-zadania-13-01-2026-aa-k9EB-dXBs-m4UU.html, https://samorzad.gov.pl/web/powiat-pruszkowski/informacje-o-zasadach-rekrutacji-do-szkol-ponadpodstawowych, https://powiat-grodziski.pl/pliki/dni%20otwarte.pdf, https://wydarzenia.interia.pl/egzamin-osmoklasisty/news-ja-w-matematyke-nie-potrafie-emocje-po-egzaminie,nId,23476776 (wszystkie ◐ – nie otwierałem dokumentów, tylko opisy z wyszukiwarki).
