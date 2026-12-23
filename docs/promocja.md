@@ -313,3 +313,27 @@ Co z tego wynika (rok 2025/2026):
 Jak autorka może sprawdzić to dokładniej (telefon, 15 min): trends.google.com w przeglądarce → kraj Polska → zakres „niestandardowy”: 1.09.2025–15.07.2026 → porównać frazy: „egzamin ósmoklasisty”, „progi punktowe”, „dni otwarte”, „kalkulator punktów”, „liceum czy technikum”. Wykres pokaże tygodnie szczytów. Zrzut ekranu wystarczy – nanoszę go na tablicę.
 
 Źródła: wyniki wyszukiwania z 22.12.2026 – m.in. https://www.eska.pl/news/edukacja/probny-egzamin-osmoklasisty-matematyka-2026-arkusze-cke-jakie-byly-zadania-13-01-2026-aa-k9EB-dXBs-m4UU.html, https://samorzad.gov.pl/web/powiat-pruszkowski/informacje-o-zasadach-rekrutacji-do-szkol-ponadpodstawowych, https://powiat-grodziski.pl/pliki/dni%20otwarte.pdf, https://wydarzenia.interia.pl/egzamin-osmoklasisty/news-ja-w-matematyke-nie-potrafie-emocje-po-egzaminie,nId,23476776 (wszystkie ◐ – nie otwierałem dokumentów, tylko opisy z wyszukiwarki).
+
+## 5. Film „120 punktów to dużo?” – nagrać jeszcze raz (23.12.2026)
+
+Prośba z głównego czatu: od pierwszego nagrania w grze zmieniły się suwaki (start od 50%), podpowiedzi i zdanie o progach. Stan gry sprawdziłem na `main` (commit a0be600): start kalkulatora = 50 / 50 / 50% i cztery oceny „dobry” → 50 + 56 = 106 pkt ✔ (`index.html`, `renderPrz`, `calcPts`, domyślne `grades`).
+
+Przygotowanie: nagrywać w karcie prywatnej (incognito) przeglądarki – gra startuje wtedy od zera, bez zapamiętanych suwaków, ocen i celu z telefonu autorki. Nagranie ekranu telefonu, pionowo.
+
+| # | Co robisz w grze | Wynik na ekranie | Napis na filmie |
+|---|---|---|---|
+| 0 | – (plansza) | – | „120 punktów to dużo?” |
+| 1 | Przyszłość → przewiń do kalkulatora | 106 / 200 | „Start: 50% z egzaminu i same czwórki.” |
+| 2 | „Twój cel”: wpisz 140 | brakuje 34 pkt | „Zależy od jednej liczby: progu szkoły.” |
+| 3 | suwaki: polski 60, angielski 70 (matma zostaje 50) | 115,5 · brakuje 24,5 | „Wynik z próbnego: 60 / 50 / 70%.” |
+| 4 | matematyka (świadectwo): dobry → bardzo dobry | 118,5 · brakuje 21,5 | „Czwórka → piątka z matmy: +3” |
+| 5 | zaznacz wolontariat | 121,5 · brakuje 18,5 | „121,5. Dużo? Do tej szkoły brakuje 18,5.” |
+| 6 | suwak matematyki 50 → 70 | 128,5 · brakuje 11,5 | „Matma na egzaminie 50 → 70%: +7” |
+| 7 | – (plansza) | – | „Progi z zeszłego roku często są w internecie. Wpisz: progi punktowe + nazwa szkoły.” |
+| 8 | – (plansza) | – | „Policz swoje: gra101.app – zakładka Przyszłość” |
+
+Liczby ✔ ([R] § 3–5, § 7): 60 × 0,35 + 50 × 0,35 + 70 × 0,3 = 59,5; oceny 4 × 14 = 56; piątka 17 (+3); wolontariat +3; 20 punktów procentowych z matmy × 0,35 = +7. Jeśli suwak nie trafi dokładnie w 60 albo 70 – nic nie szkodzi: przyślij nagranie, przeliczę napisy pod liczby z ekranu.
+
+Opis: „120 punktów to dużo? Zależy od progu twojej szkoły. Policz swoje: gra101.app (zakładka Przyszłość) – za darmo, bez reklam, bez konta. Zrób zrzut i pokaż w domu albo na doradztwie.” · `#e8 #8klasa #rekrutacja2027 #punktyrekrutacyjne #dc`
+
+Quiz „Co cię kręci?” (nowy w zakładce Przyszłość) – osobny post, nie w tym filmie: jeden film = jedno „aha”. Propozycja: karuzela „Lubisz robić coś rękami? Oto co możesz robić w liceum, technikum i branżówce” – 5 slajdów, po jednym przycisku quizu, w lutym (przed dniami otwartymi). Nazwy zawodów są w grze sprawdzone w klasyfikacji zawodów (komentarz przy `KRECI`).
