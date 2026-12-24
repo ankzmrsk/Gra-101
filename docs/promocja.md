@@ -12,6 +12,8 @@ Oznaczenia:
 
 Tablica z planem publikacji do maja (21.12.2026): https://claude.ai/artifact/GKmrqLUFaqkDYhtVPFhxaX – oś czasu: kalendarz szkolny, opublikowane, główna seria, „gra w akcji”, działania poza TikTokiem, otwarte pytania. Przy zmianach w planie aktualizować tablicę.
 
+Kierunek od autorki (24.12.2026, przez główny czat): najważniejsze jest pokazać, że to gra-clicker – stukasz w zeszyt, rośnie fabryka, rakieta, zwierzątka, złote arkusze – a nie aplikacja do nauki. Nauka w tle, „przy okazji”. Strony do nauki do E8 wyglądają „jak dla dorosłych”; my mamy wyglądać i brzmieć jak gra. Każdy kolejny film zaczyna się od rozgrywki (pierwsze sekundy = klikanie i coś, co rośnie); zadania CKE, kalkulator i misję pokazujemy dopiero potem albo jednym zdaniem. Do zrobienia: przebudować na tablicy proporcje pasów „Główna seria” i „Gra w akcji” (więcej rozgrywki, seria o rekrutacji jako dopiski do filmów z gry).
+
 Ferie zimowe 2027 (komunikat MEN, https://www.gov.pl/web/edukacja/terminy-ferii-zimowych-w-roku-szkolnym-20262027 ✔): 18–31.01 – podkarpackie, podlaskie, dolnośląskie, łódzkie, śląskie, opolskie; 1–14.02 – mazowieckie, pomorskie, świętokrzyskie, lubelskie; 15–28.02 – lubuskie, kujawsko-pomorskie, warmińsko-mazurskie, wielkopolskie, zachodniopomorskie, małopolskie. Opublikowane: 16.12 dwie karuzele (TikTok), 18.12 filmik z gry (TikTok i YouTube).
 
 ## 1. Przed wtorkiem 22.12 (stan na sobotę 19.12.2026)
