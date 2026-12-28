@@ -525,24 +525,26 @@ function earn(n){ S.wiedza += n; S.total += n; S.allTime += n; }
 
 /* ---------- rysunki ---------- */
 function foxHead(extra='', mood=''){
-  /* miny liska (19–26.12.2026, pomysł autorki: „humorki jak sowa w Duolingo”, ale bez wpędzania w poczucie winy) */
-  const wide = mood === 'wow' || mood === 'startle';
-  const brows = mood === 'sleep' ? '<path d="M66 94 Q78 92 90 96" fill="none"/><path d="M110 96 Q122 92 134 94" fill="none"/>'
-    : wide ? '<path d="M62 80 Q76 68 92 78" fill="none"/><path d="M108 78 Q124 68 138 80" fill="none"/>'
+  /* miny liska (pomysł autorki: „humorki jak sowa w Duolingo”, bez wpędzania w poczucie winy).
+     Bez ust – sama mimika oczu, brwi i uszu, „tajemniczo” (decyzja autorki 28.12.2026). */
+  const up = mood === 'wow' || mood === 'startle';
+  const brows = mood === 'sleep' ? '<path d="M66 93 Q78 91 90 94" fill="none"/><path d="M110 94 Q122 91 134 93" fill="none"/>'
+    : up ? '<path d="M64 82 Q77 74 90 82" fill="none"/><path d="M110 82 Q123 74 136 82" fill="none"/>'
     : '<path d="M64 92 Q78 84 90 94" fill="none"/><path d="M110 94 Q122 84 136 92" fill="none"/>';
   const dx = mood === 'look' ? 3 : 0;
-  const eyes = mood === 'blink' ? '<path d="M74 98 H86" fill="none"/><path d="M116 98 H128" fill="none"/>'
-    : mood === 'sleep' ? '<path d="M72 98 Q80 104 88 98" fill="none" stroke-width="4"/><path d="M114 98 Q122 104 130 98" fill="none" stroke-width="4"/>'
-    : wide ? '<circle cx="80" cy="97" r="12" fill="#fff" stroke-width="4"/><circle cx="122" cy="97" r="12" fill="#fff" stroke-width="4"/><circle cx="81" cy="98" r="5" fill="#1a1a1a" stroke="none"/><circle cx="121" cy="98" r="5" fill="#1a1a1a" stroke="none"/>'
+  const eyes = mood === 'blink' ? '<path d="M75 97 H85" fill="none"/><path d="M117 97 H127" fill="none"/>'
+    : mood === 'sleep' ? '<path d="M73 96 Q80 101 87 96" fill="none" stroke-width="4"/><path d="M115 96 Q122 101 129 96" fill="none" stroke-width="4"/>'
+    : mood === 'wow' ? '<circle cx="80" cy="96" r="7" fill="#1a1a1a"/><circle cx="122" cy="96" r="7" fill="#1a1a1a"/><circle cx="82" cy="94" r="2" fill="#fff" stroke="none"/><circle cx="124" cy="94" r="2" fill="#fff" stroke="none"/>'
+    : mood === 'startle' ? '<circle cx="80" cy="96" r="3" fill="#1a1a1a"/><circle cx="122" cy="96" r="3" fill="#1a1a1a"/>'
     : `<circle cx="${80+dx}" cy="97" r="5" fill="#1a1a1a"/><circle cx="${122+dx}" cy="97" r="5" fill="#1a1a1a"/>`;
-  const mouth = mood === 'wow' ? '<path d="M76 116 Q100 140 124 116 Z" fill="#fff" stroke-width="4"/><path d="M88 118 V126 M100 118 V130 M112 118 V126" stroke-width="2.5"/>'
-    : mood === 'startle' ? '<ellipse cx="100" cy="124" rx="6" ry="8" fill="#5a2d0c" stroke-width="3"/>' : '';
+  const earL = mood === 'wow' ? 'transform="rotate(-18 70 72)"' : mood === 'sleep' ? 'transform="rotate(8 70 72)"' : '';
+  const earR = mood === 'wow' ? 'transform="rotate(18 130 72)"' : mood === 'sleep' ? 'transform="rotate(-8 130 72)"' : '';
   return `<g ${extra} stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M48 78 L58 16 L98 56 Z" fill="#f28c28"/><path d="M60 62 L63 32 L84 54 Z" fill="#5a2d0c" stroke-width="3"/>
-    <path d="M152 78 L142 16 L102 56 Z" fill="#f28c28"/><path d="M140 62 L137 32 L116 54 Z" fill="#5a2d0c" stroke-width="3"/>
+    <g ${earL}><path d="M48 78 L58 16 L98 56 Z" fill="#f28c28"/><path d="M60 62 L63 32 L84 54 Z" fill="#5a2d0c" stroke-width="3"/></g>
+    <g ${earR}><path d="M152 78 L142 16 L102 56 Z" fill="#f28c28"/><path d="M140 62 L137 32 L116 54 Z" fill="#5a2d0c" stroke-width="3"/></g>
     <path d="M38 80 Q100 34 162 80 Q172 112 100 165 Q28 112 38 80 Z" fill="#f28c28"/>
     <path d="M44 98 Q78 112 100 165 Q54 134 44 98 Z" fill="#fff"/><path d="M156 98 Q122 112 100 165 Q146 134 156 98 Z" fill="#fff"/>
-    ${brows}${eyes}${mouth}
+    ${brows}${eyes}
     <ellipse cx="100" cy="152" rx="9" ry="6" fill="#1a1a1a"/>
   </g>`;
 }
