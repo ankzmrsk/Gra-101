@@ -671,7 +671,7 @@ let petMood = '', petMoodUntil = 0;
 function petProps(p){
   const [x1, x2, y] = p.eyes || [80, 122, 97];
   let h = '';
-  if (buffOn()) h += `<g stroke="${['pingwin','szop','panda'].includes(p.id) ? '#ccc' : '#1a1a1a'}" stroke-width="4" stroke-linejoin="round"><path d="M${x1-30} ${y-6} H${x2+30}" fill="none"/>
+  if (buffOn()) h += `<g stroke="${['pingwin','szop','panda'].includes(p.id) ? '#d6362f' : '#1a1a1a'}" stroke-width="4" stroke-linejoin="round"><path d="M${x1-30} ${y-6} H${x2+30}" fill="none"/>
     <rect x="${x1-18}" y="${y-12}" width="36" height="22" rx="8" fill="#1a1a1a"/><rect x="${x2-18}" y="${y-12}" width="36" height="22" rx="8" fill="#1a1a1a"/>
     <path d="M${x1-10} ${y-5} l8 -3 M${x2-10} ${y-5} l8 -3" stroke="#fff" stroke-width="3"/></g>`;
   if (petMood === 'sleep') h += `<g class="zzz" font-family="Patrick Hand" fill="#1a1a1a" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="150" y="44" font-size="30">z</text><text x="168" y="24" font-size="40">Z</text></g>`;
