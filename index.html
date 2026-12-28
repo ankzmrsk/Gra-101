@@ -671,9 +671,12 @@ let petMood = '', petMoodUntil = 0;
 function petProps(p){
   const [x1, x2, y] = p.eyes || [80, 122, 97];
   let h = '';
-  if (buffOn()) h += `<g stroke="${['pingwin','szop','panda'].includes(p.id) ? '#d6362f' : '#1a1a1a'}" stroke-width="4" stroke-linejoin="round"><path d="M${x1-30} ${y-6} H${x2+30}" fill="none"/>
-    <rect x="${x1-18}" y="${y-12}" width="36" height="22" rx="8" fill="#1a1a1a"/><rect x="${x2-18}" y="${y-12}" width="36" height="22" rx="8" fill="#1a1a1a"/>
-    <path d="M${x1-10} ${y-5} l8 -3 M${x2-10} ${y-5} l8 -3" stroke="#fff" stroke-width="3"/></g>`;
+  /* okulary przy przecieku: niebieskie lustrzanki w kształcie emotki 😎 (wybór autorki 28.12.2026) */
+  const lens = cx => `M${cx-20} ${y-11} H${cx+20} C${cx+20} ${y+5} ${cx+13} ${y+12} ${cx} ${y+12} C${cx-13} ${y+12} ${cx-20} ${y+5} ${cx-20} ${y-11} Z`;
+  if (buffOn()) h += `<defs><linearGradient id="lensB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8f2"/><stop offset="1" stop-color="#6a3fb5"/></linearGradient></defs>
+    <g stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"><path d="M${x1-30} ${y-10} H${x2+30}" fill="none" stroke-width="6"/>
+    <path d="${lens(x1)}" fill="url(#lensB)"/><path d="${lens(x2)}" fill="url(#lensB)"/>
+    <path d="M${x1-11} ${y-4} l9 -3 M${x2-11} ${y-4} l9 -3" stroke="#fff" stroke-width="3"/></g>`;
   if (petMood === 'sleep') h += `<g class="zzz" font-family="Patrick Hand" fill="#1a1a1a" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="150" y="44" font-size="30">z</text><text x="168" y="24" font-size="40">Z</text></g>`;
   return h;
 }
